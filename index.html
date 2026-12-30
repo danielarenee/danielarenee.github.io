@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FBFAF7">
-<meta name="description" content="I’m a data science undergraduate from Mexico, passionate about the interdisciplinary applications of statistics and mathematics, especially where they meet biology. Right now I’m a Data Science Intern at Pfizer U.S.; next summer, Québec.">
+<meta name="description" content="I’m a data science undergraduate from Mexico, passionate about the interdisciplinary applications of statistics and mathematics, especially where they meet biology, and about using them to tackle problems in public health and the environment. Right now I’m a Data Science Intern at Pfizer U.S.; next summer, I’ll be conducting research in Québec.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Daniela Renée Ramírez Gutiérrez — Research Portfolio">
 <meta property="og:description" content="Mathematical models and data-driven methods for biological, environmental, and infrastructure systems.">
@@ -47,6 +47,9 @@
 <script src="js/globe.js" defer></script>
 <script src="js/sheet.js" defer></script>
 <script src="js/tabs.js" defer></script>
+<script src="js/demos/dijkstra.js" defer></script>
+<script src="js/rows.js" defer></script>
+<script src="js/cursor.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -56,6 +59,9 @@
       <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
+    <symbol id="plane" viewBox="0 0 24 24">
+      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor"/>
+    </symbol>
     <symbol id="mx-outline" viewBox="0 0 576 382">
       <path d="M8.8 13.4 L52.8 9.6 L119.8 37.4 L172.2 37.4 L172.2 28.4 L203.0 28.4 L231.1 51.0 L241.2 72.0 L264.1 84.4 L275.1 69.0 L297.1 68.6 L305.4 77.0 L313.6 90.8 L331.6 114.0 L339.3 136.0 L355.8 143.0 L375.1 145.0 L369.6 172.0 L364.1 220.0 L374.2 250.0 L393.4 280.0 L411.8 290.0 L425.5 301.0 L443.9 295.0 L473.2 291.0 L487.9 280.0 L496.1 267.0 L499.8 244.0 L513.6 238.0 L539.2 233.0 L564.9 236.0 L564.0 247.0 L553.0 260.0 L551.2 280.0 L545.7 299.0 L537.4 294.0 L527.3 306.0 L521.8 307.6 L488.2 307.6 L488.2 319.0 L480.0 319.0 L498.5 342.0 L474.5 342.6 L465.9 359.0 L465.5 373.0 L443.9 352.0 L425.5 340.0 L410.8 341.0 L387.0 351.0 L359.5 340.0 L324.6 328.0 L293.5 312.0 L282.5 305.0 L258.6 298.0 L243.9 282.0 L225.6 256.0 L218.3 234.0 L226.5 225.0 L205.4 200.0 L183.4 174.0 L157.7 152.0 L148.6 130.0 L122.9 106.0 L99.0 84.0 L80.7 40.0 L52.3 29.0 L51.0 44.0 L56.9 60.0 L75.2 84.0 L97.2 119.0 L115.5 146.0 L127.5 168.0 L133.9 180.0 L149.5 200.0 L141.2 206.4 L133.9 192.0 L110.0 176.0 L100.9 168.0 L100.9 152.0 L93.5 139.0 L79.8 130.0 L60.5 121.0 L46.2 107.0 L63.3 109.0 L65.1 102.0 L58.7 91.0 L44.0 72.0 L33.9 62.0 L28.4 52.0 L18.3 40.0 L17.4 27.0 Z"/>
     </symbol>
@@ -69,6 +75,7 @@
       <a href="#abstract"><span class="sec">§0</span> <span class="nav-word">abstract</span></a>
       <a href="#research"><span class="sec">§1</span> <span class="nav-word">research</span></a>
       <a href="#beyond"><span class="sec">§2</span> <span class="nav-word">beyond</span></a>
+      <a href="#mentoring"><span class="sec">§3</span> <span class="nav-word">mentoring</span></a>
       <a class="nav-hola" href="#hola">say hola <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
@@ -80,7 +87,8 @@
       <h1 id="hero-title">Hola, I’m Daniela Renée!</h1>
       <div class="hero-text">
         <p class="label">Abstract</p>
-        <p class="abstract">I’m a data science undergraduate from Mexico, passionate about the interdisciplinary applications of statistics and mathematics, especially where they meet biology<sup class="fn"><a href="#note-1" id="ref-1" aria-label="Note 1">1</a></sup>. Right now I’m a Data Science Intern at Pfizer U.S.; next summer, Québec<sup class="fn"><a href="#note-2" id="ref-2" aria-label="Note 2">2</a></sup>.</p>
+        <p class="abstract">I’m a data science undergraduate from Mexico, passionate about the interdisciplinary applications of statistics and mathematics, especially where they meet biology<sup class="fn"><a href="#note-1" id="ref-1" aria-label="Note 1">1</a></sup>, and about using them to tackle problems in public health and the environment.</p>
+        <p class="abstract">Right now I’m a Data Science Intern at Pfizer&nbsp;U.S.; next summer, I’ll be conducting research in Québec<sup class="fn"><a href="#note-2" id="ref-2" aria-label="Note 2">2</a></sup>.</p>
 
         <p class="label">Questions I’m working on</p>
         <ul class="questions">
@@ -112,9 +120,9 @@
   <section class="kpis" aria-label="Academic profile">
     <div class="wrap">
       <dl class="kpi-grid reveal">
-        <div><dt>Degree</dt><dd class="kpi-value">B.Sc. Data Science</dd><dd class="kpi-note">UDLAP, Puebla</dd></div>
-        <div><dt>Expected</dt><dd class="kpi-value">2027</dd><dd class="kpi-note">graduation</dd></div>
+        <div><dt>Degree</dt><dd class="kpi-value">B.Sc. Data Science</dd><dd class="kpi-note">UDLAP · class of 2027</dd></div>
         <div><dt>GPA</dt><dd class="kpi-value">9.9 / 10</dd><dd class="kpi-note">cumulative</dd></div>
+        <div><dt>Rank</dt><dd class="kpi-value">1st</dd><dd class="kpi-note">in my cohort</dd></div>
         <div><dt>Honors Program</dt><dd class="kpi-value">Top 15%</dd><dd class="kpi-note">academic excellence</dd></div>
         <div><dt>Currently</dt><dd class="kpi-value">Pfizer U.S.</dd><dd class="kpi-note">Data Science Intern</dd></div>
       </dl>
@@ -131,18 +139,20 @@
         <li class="row reveal" id="row-fig-2" data-project="fig-2">
           <div class="row-art" aria-hidden="true">
             <svg class="art" viewBox="0 0 480 300" focusable="false">
-              <rect x="250" y="36" width="78" height="214" fill="currentColor" opacity=".11"/>
-              <text class="art-label" x="289" y="56" text-anchor="middle">instability band</text>
+              <g class="draw-fade d2"><rect x="250" y="36" width="78" height="214" fill="currentColor" opacity=".11"/>
+              <text class="art-label" x="289" y="56" text-anchor="middle">instability band</text></g>
               <g fill="none" stroke-linecap="round" stroke-linejoin="round">
                 <path class="art-grid" d="M60 210H420M60 170H420M60 130H420M60 90H420"/>
                 <path class="art-axis" d="M60 36V250H420" stroke-width="1.8"/>
+              </g>
+              <g class="draw-x" fill="none" stroke-linecap="round" stroke-linejoin="round">
                 <path class="art-muted" d="M60 58C112 60 140 172 192 192C236 208 300 198 420 178" stroke-width="2.6"/>
                 <path class="art-blue" d="M60 248C122 246 172 172 240 160C292 151 360 154 420 157" stroke-width="2.6" stroke-dasharray="7 7"/>
                 <path d="M60 248C80 220 100 108 130 108C160 108 176 206 206 206C236 206 252 118 282 118C308 118 322 190 347 190C372 190 386 148 406 148C413 148 418 156 420 160" stroke="currentColor" stroke-width="4.2"/>
               </g>
-              <text class="art-label art-label--ink" x="430" y="153">C</text>
+              <g class="draw-fade d3"><text class="art-label art-label--ink" x="430" y="153">C</text>
               <text class="art-label art-label--ink" x="430" y="168">I</text>
-              <text class="art-label art-label--ink" x="430" y="183">S</text>
+              <text class="art-label art-label--ink" x="430" y="183">S</text></g>
               <text class="art-label art-label--ink" x="414" y="272">t</text>
             </svg>
           </div>
@@ -154,22 +164,13 @@
           </div>
         </li>
         <li class="row reveal" id="row-fig-3" data-project="fig-3">
-          <div class="row-art" aria-hidden="true">
-            <svg class="art" viewBox="0 0 480 300" focusable="false">
-              <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
-                <path d="M112 196L184 124L240 52M184 124L304 170L380 92L436 178L362 214L304 170M112 196L230 226L304 170"/>
-              </g>
-              <g fill="currentColor">
-                <circle cx="112" cy="196" r="10"/><circle cx="184" cy="124" r="10"/><circle cx="240" cy="52" r="7"/>
-                <circle cx="380" cy="92" r="10"/><circle cx="436" cy="178" r="10"/><circle cx="362" cy="214" r="7"/><circle cx="230" cy="226" r="7"/>
-              </g>
-              <circle class="art-accent" cx="304" cy="170" r="13"/>
-            </svg>
+          <div class="row-art row-art--map" aria-hidden="true" data-row-map>
+            <svg class="art" viewBox="0 0 576 382" focusable="false"><use href="#mx-outline" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/></svg>
           </div>
           <div class="row-text">
-            <p class="row-meta"><span>Fig. 3 · UDLAP</span> <span class="row-status">Presented Oct 2026</span></p>
+            <p class="row-meta"><span>Fig. 3 · UDLAP</span> <span class="row-status">Presented Oct 2026 · manuscript in preparation</span></p>
             <h3><a class="row-link" href="#fig-3">Constructing inter-city road connectivity networks</a></h3>
-            <p class="row-short">Turning a detailed road graph of Mexico into a clean network of which cities connect to which. With Héctor Maravillo.</p>
+            <p class="row-short">Turning a detailed road graph of Mexico into a clean network of which cities connect to which.</p>
             <p class="row-open" aria-hidden="true">open fig. 3 <span class="arrow">→</span></p>
           </div>
         </li>
@@ -177,13 +178,14 @@
           <div class="row-art" aria-hidden="true">
             <svg class="art" viewBox="0 0 480 300" focusable="false">
               <g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
-                <path d="M240 72L150 140M240 72L330 140M150 158L100 236M150 158L196 236M330 158L284 236M330 158L380 236"/>
+                <path class="draw-pop d1" d="M240 72L150 140M240 72L330 140"/>
+                <path class="draw-pop d2" d="M150 158L100 236M150 158L196 236M330 158L284 236M330 158L380 236"/>
               </g>
-              <circle cx="240" cy="68" r="18" fill="currentColor"/>
-              <rect x="133" y="130" width="34" height="34" fill="var(--tint, #fff)" stroke="currentColor" stroke-width="4"/>
-              <rect x="313" y="130" width="34" height="34" fill="var(--tint, #fff)" stroke="currentColor" stroke-width="4"/>
-              <g fill="currentColor" opacity=".42"><circle cx="100" cy="240" r="11"/><circle cx="284" cy="240" r="11"/><circle cx="380" cy="240" r="11"/></g>
-              <circle class="art-accent" cx="196" cy="240" r="11"/>
+              <circle class="draw-pop" cx="240" cy="68" r="18" fill="currentColor"/>
+              <g class="draw-pop d1"><rect x="133" y="130" width="34" height="34" fill="var(--tint, #fff)" stroke="currentColor" stroke-width="4"/>
+              <rect x="313" y="130" width="34" height="34" fill="var(--tint, #fff)" stroke="currentColor" stroke-width="4"/></g>
+              <g class="draw-pop d2" fill="currentColor" opacity=".42"><circle cx="100" cy="240" r="11"/><circle cx="284" cy="240" r="11"/><circle cx="380" cy="240" r="11"/></g>
+              <circle class="art-accent draw-pop d3" cx="196" cy="240" r="11"/>
             </svg>
           </div>
           <div class="row-text">
@@ -196,13 +198,12 @@
         <li class="row reveal" id="row-fig-5" data-project="fig-5">
           <div class="row-art" aria-hidden="true">
             <svg class="art" viewBox="0 0 480 300" focusable="false">
-              <text class="art-label art-label--ink" x="90" y="46">water quality by station</text>
-              <path d="M40 214C92 196 148 198 200 214C252 230 300 222 350 202C392 186 424 192 450 214" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" opacity=".18"/>
-              <path d="M40 214C92 196 148 198 200 214C252 230 300 222 350 202C392 186 424 192 450 214" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+              <g class="draw-x"><path d="M40 214C92 196 148 198 200 214C252 230 300 222 350 202C392 186 424 192 450 214" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" opacity=".18"/>
+              <path d="M40 214C92 196 148 198 200 214C252 230 300 222 350 202C392 186 424 192 450 214" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></g>
               <g class="art-axis" fill="none" stroke-width="1.6"><path d="M96 140H150M206 140H266M332 140H386"/></g>
-              <g class="art-axis" fill="none" stroke-width="1.6" stroke-dasharray="4 4"><path d="M123 142V200M236 142V220M359 142V196"/></g>
-              <g fill="currentColor"><rect x="103" y="100" width="12" height="40"/><rect x="119" y="84" width="12" height="56"/><rect x="135" y="108" width="12" height="32"/><rect x="339" y="96" width="12" height="44"/><rect x="355" y="110" width="12" height="30"/><rect x="371" y="90" width="12" height="50"/></g>
-              <g class="art-accent"><rect x="214" y="72" width="12" height="68"/><rect x="230" y="56" width="12" height="84"/><rect x="246" y="78" width="12" height="62"/></g>
+              <g class="art-axis draw-fade d1" fill="none" stroke-width="1.6" stroke-dasharray="4 4"><path d="M123 142V200M236 142V220M359 142V196"/></g>
+              <g class="draw-grow d2" fill="currentColor"><rect x="103" y="100" width="12" height="40"/><rect x="119" y="84" width="12" height="56"/><rect x="135" y="108" width="12" height="32"/><rect x="339" y="96" width="12" height="44"/><rect x="355" y="110" width="12" height="30"/><rect x="371" y="90" width="12" height="50"/></g>
+              <g class="art-accent draw-grow d3"><rect x="214" y="72" width="12" height="68"/><rect x="230" y="56" width="12" height="84"/><rect x="246" y="78" width="12" height="62"/></g>
               <g class="art-ink"><circle cx="123" cy="201" r="7"/><circle cx="236" cy="221" r="7"/><circle cx="359" cy="198" r="7"/></g>
               <text class="art-label art-label--ink" x="123" y="268" text-anchor="middle">st. 1</text>
               <text class="art-label art-label--ink" x="236" y="268" text-anchor="middle">st. 2</text>
@@ -214,6 +215,27 @@
             <h3><a class="row-link" href="#fig-5">Wastewater treatment for the Río Atoyac basin</a></h3>
             <p class="row-short">A treatment design for the river that crosses Puebla, grounded in what the lab measured.</p>
             <p class="row-open" aria-hidden="true">open fig. 5 <span class="arrow">→</span></p>
+          </div>
+        </li>
+        <li class="row row--soon reveal" id="row-fig-6" data-project="fig-6">
+          <div class="row-art" aria-hidden="true">
+            <svg class="art" viewBox="0 0 480 300" focusable="false">
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path class="art-grid" d="M60 220H420M60 170H420M60 120H420M60 70H420"/>
+                <path class="art-axis" d="M60 40V250H420" stroke-width="1.8"/>
+                <path class="art-soon" d="M84 30H222V74H84Z" stroke-width="2" stroke-dasharray="6 6"/>
+              </g>
+              <g class="draw-x" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M60 196C104 188 132 150 176 142C220 134 244 170 290 158C334 146 360 92 420 80" stroke="currentColor" stroke-width="4.2"/>
+                <path class="art-muted" d="M60 214H120L136 186L152 232L168 204H232L248 176L264 226L280 196H344L360 168L376 222L392 190H420" stroke-width="2.4"/>
+              </g>
+              <text class="art-label" x="153" y="57" text-anchor="middle">coming soon</text>
+            </svg>
+          </div>
+          <div class="row-text">
+            <p class="row-meta"><span>Fig. 6 · INRS</span> <span class="row-status">Under construction · summer 2027</span></p>
+            <h3>Climate effects on public health</h3>
+            <p class="row-short">Next summer, through Mitacs Globalink, I’ll join the Data Science and Environmental Science lab with Prof. Fateh Chebana at INRS in Québec, using data science methods to study how climate affects public health.</p>
           </div>
         </li>
       </ol>
@@ -230,6 +252,66 @@
       </div>
     </div>
   </section>
+
+  <section class="mentoring" id="mentoring" aria-labelledby="mentoring-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="mentoring-title"><span class="sec">§3</span> Mentoring</h2>
+      </div>
+      <div class="mentor reveal">
+        <div class="mentor-intro">
+          <p class="mentor-lead">Starting out in research, or applying abroad from Latin America? I’ve been there, and I’d love to help.</p>
+          <p class="mentor-es" lang="es">Si estás en prepa o en la universidad y quieres empezar a investigar, o aplicar a internships, estancias de investigación o posgrados en el extranjero, con gusto te ayudo.</p>
+          <p class="mentor-cta"><a class="pill pill--ink" href="mailto:danielarenee.ram@gmail.com?subject=Mentoring" lang="es">escríbeme <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="mentor-help">
+          <h3 class="mentor-help-title">I can help with</h3>
+          <ul>
+            <li>Finding internships, summer research and grad programs that fit you</li>
+            <li>Your CV, statement of purpose or motivation letter</li>
+            <li>Your portfolio and LinkedIn</li>
+            <li>Networking and reaching out to professors</li>
+            <li>For high school students: getting started in research and science fairs like ExpoCiencias</li>
+          </ul>
+        </div>
+        <div class="mentor-proof">
+          <h3 class="mentor-help-title">Programs I’ve been admitted to</h3>
+          <ul class="tickets">
+            <li class="ticket">
+              <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only">to</span><span>SAU</span></p>
+              <p class="ticket-place">Thuwal, Saudi Arabia</p>
+              <p class="ticket-prog">KAUST Applied Mathematics School (AMS)</p>
+            </li>
+            <li class="ticket">
+              <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only">to</span><span>SAU</span></p>
+              <p class="ticket-place">Thuwal, Saudi Arabia</p>
+              <p class="ticket-prog">KAUST Visiting Student Research Program (VSRP)</p>
+            </li>
+            <li class="ticket">
+              <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only">to</span><span>CAN</span></p>
+              <p class="ticket-place">Québec, Canada</p>
+              <p class="ticket-prog">Mitacs Globalink Research Internship (GRI)</p>
+            </li>
+            <li class="ticket">
+              <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only">to</span><span>JPN</span></p>
+              <p class="ticket-place">Okinawa, Japan</p>
+              <p class="ticket-prog">OIST Research Internship</p>
+            </li>
+            <li class="ticket">
+              <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only">to</span><span>CAN</span></p>
+              <p class="ticket-place">Vancouver, Canada</p>
+              <p class="ticket-prog">UBC Outstanding International Student Scholarship</p>
+            </li>
+            <li class="ticket ticket--soon">
+              <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only">to</span><span>···</span></p>
+              <p class="ticket-place">Next stop</p>
+              <p class="ticket-prog">and more soon</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="hola-section" id="hola" aria-labelledby="hola-title">
@@ -237,8 +319,7 @@
     <div class="postcard reveal">
       <div class="postcard-msg">
         <h2 id="hola-title">Say hola</h2>
-        <p class="postcard-thanks" data-field="postcard.thanks" hidden></p>
-        <p class="postcard-sign" lang="es">¡gracias!</p>
+        <p class="postcard-thanks">Thanks for stopping by! My inbox is always open, so reach out anytime, whether it’s about research, a collaboration or just to say hi.</p>
       </div>
       <div class="postcard-divider" aria-hidden="true"></div>
       <div class="postcard-addr">
@@ -263,22 +344,15 @@
             <circle class="tal-center" cx="50" cy="50" r="2.4" fill="#1f45b5"/>
           </g>
         </svg></a>
-          <div class="stamp" aria-hidden="true">
-            <svg viewBox="0 0 80 104">
-              <use href="#mx-outline" x="8" y="18" width="64" height="44" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
-              <text class="stamp-text" x="40" y="88" text-anchor="middle" fill="currentColor" style="font-size:10px">MÉXICO</text>
-            </svg>
-          </div>
         </div>
         <ul class="address">
           <li><span class="label">Email</span><span class="addr-row"><a id="email-link" href="mailto:danielarenee.ram@gmail.com">danielarenee.ram@gmail.com</a><button class="copy-btn" type="button" data-copy-email="#email-link">copy</button></span></li>
           <li><span class="label">GitHub</span><a href="https://github.com/danielarenee" target="_blank" rel="noreferrer">github.com/danielarenee</a></li>
           <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/danielarenee/" target="_blank" rel="noreferrer">linkedin.com/in/danielarenee</a></li>
-          <li><span class="label">Scholar</span><a href="https://scholar.google.com/citations?user=3csJ9rwAAAAJ" target="_blank" rel="noreferrer">Google Scholar <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
     </div>
-    <div class="credit"><p>Daniela Renée Ramírez Gutiérrez · Data Science, UDLAP</p><p lang="es">hecho en México</p></div>
+    <div class="credit"><p>Daniela Renée</p></div>
   </div>
 </footer>
 </body>

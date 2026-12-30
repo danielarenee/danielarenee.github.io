@@ -3,8 +3,10 @@
    the edge list is parsed into a weighted graph, O(n²) Dijkstra from the
    clicked city, and the shortest-path tree is drawn outward by distance.
 
-   Usage (wired to the figure sheet in Phase 3):
-     const demo = Demos.dijkstra.mount(container, { reduced });
+   Usage:
+     const demo = Demos.dijkstra.mount(container, { reduced });   // interactive
+     const art = Demos.dijkstra.mount(container, { reduced, interactive: false, autoplay: false });
+     art.play('Mérida');   // preview: draws the tree from a city, no input
      demo.destroy();
 */
 (() => {
@@ -72,10 +74,13 @@
     mount(container, opts = {}) {
       const reduced = opts.reduced ?? window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const animate = !reduced;
+      const interactive = opts.interactive !== false;
 
       const wrap = document.createElement('div');
       wrap.className = 'netdemo';
-      const map = make('svg', { class: 'netdemo-map', viewBox: '0 0 576 382', role: 'group', 'aria-label': 'Illustrative road network between 28 Mexican cities. Choose a city to draw the shortest paths from it.' });
+      const map = interactive
+        ? make('svg', { class: 'netdemo-map', viewBox: '0 0 576 382', role: 'group', 'aria-label': 'Illustrative road network between 28 Mexican cities. Choose a city to draw the shortest paths from it.' })
+        : make('svg', { class: 'netdemo-map art', viewBox: '0 0 576 382', 'aria-hidden': 'true', focusable: 'false' });
       map.appendChild(make('path', { d: OUTLINE, fill: 'currentColor', 'fill-opacity': '.07', stroke: 'currentColor', 'stroke-width': '3.4', 'stroke-linejoin': 'round' }));
       const edges = make('path', { class: 'mx-edges', d: EDGES, fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', opacity: '.7' });
       map.appendChild(edges);
@@ -83,16 +88,22 @@
       map.appendChild(layer);
       const nodeGroup = make('g', { class: 'mx-nodes', fill: 'currentColor' });
       // Each city is a keyboard stop: Tab moves between cities, Enter or Space draws its paths.
-      const nodes = CITIES.map(([name, x, y]) => make('circle', { cx: x, cy: y, r: key(x, y) === key(...START) ? '7' : '5', tabindex: '0', role: 'button', 'aria-label': `Shortest paths from ${name}` }));
+      const nodes = CITIES.map(([name, x, y]) => make('circle', interactive
+        ? { cx: x, cy: y, r: key(x, y) === key(...START) ? '7' : '5', tabindex: '0', role: 'button', 'aria-label': `Shortest paths from ${name}` }
+        : { cx: x, cy: y, r: key(x, y) === key(...START) ? '7' : '5' }));
       nodeGroup.append(...nodes);
       map.appendChild(nodeGroup);
       const marker = make('circle', { class: 'map-marker', r: '11', fill: 'none', 'stroke-width': '3', visibility: 'hidden' });
       const label = make('text', { class: 'map-label', 'text-anchor': 'middle' });
-      map.append(marker, label);
-      const note = document.createElement('p');
-      note.className = 'map-note';
-      note.textContent = NOTE;
-      wrap.append(map, note);
+      map.append(marker);
+      if (interactive) map.append(label); // the preview shows no city names
+      wrap.append(map);
+      if (interactive) {
+        const note = document.createElement('p');
+        note.className = 'map-note';
+        note.textContent = NOTE;
+        wrap.append(note);
+      }
       container.appendChild(wrap);
 
       nodes.forEach((c) => {
@@ -201,22 +212,27 @@
         draw(nodeKey(e.target), animate);
         point(nodeKey(e.target));
       };
-      nodeGroup.addEventListener('focusin', onFocus);
-      nodeGroup.addEventListener('focusout', onBlur);
-      nodeGroup.addEventListener('keydown', onKey);
-      map.addEventListener('pointermove', onMove);
-      map.addEventListener('pointerleave', onLeave);
-      map.addEventListener('click', onClick);
+      if (interactive) {
+        nodeGroup.addEventListener('focusin', onFocus);
+        nodeGroup.addEventListener('focusout', onBlur);
+        nodeGroup.addEventListener('keydown', onKey);
+        map.addEventListener('pointermove', onMove);
+        map.addEventListener('pointerleave', onLeave);
+        map.addEventListener('click', onClick);
+      }
 
       // Start from Mexico City; with reduced motion the final tree is shown at once.
-      draw(key(...START), animate);
+      // A preview with autoplay: false waits for play() (e.g. when it scrolls into view).
+      if (opts.autoplay !== false || reduced) draw(key(...START), animate);
 
+      const select = (name) => {
+        const hit = CITIES.find(([n]) => n === name);
+        if (hit) draw(key(hit[1], hit[2]), animate);
+      };
       return {
         el: wrap,
-        select(name) {
-          const hit = CITIES.find(([n]) => n === name);
-          if (hit) draw(key(hit[1], hit[2]), animate);
-        },
+        select,
+        play(name = 'Mexico City') { select(name); },
         destroy() {
           cancelAnimationFrame(raf1);
           cancelAnimationFrame(raf2);

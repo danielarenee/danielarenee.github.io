@@ -106,6 +106,18 @@
     }
   }
 
+  /* --- Talavera tile blooms when it comes into view (from the previous site) -- */
+  const tile = document.querySelector('.tile');
+  if (tile && !Site.reduced && 'IntersectionObserver' in window) {
+    tile.classList.add('pre-bloom');
+    const bloom = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      tile.classList.remove('pre-bloom');
+      bloom.disconnect();
+    }, { threshold: 0.6 });
+    bloom.observe(tile);
+  }
+
   /* --- Small data-driven fields --------------------------------------------- */
   const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
   const fillFields = (profile) => {

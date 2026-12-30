@@ -1,0 +1,87 @@
+/* Cursor: a small dot that follows the mouse and a ring that trails it.
+   Over anything clickable the ring grows and fills softly; over the globe it
+   turns dashed (drag me); a click squeezes it and leaves a ripple.
+   Only for a real mouse (hover + fine pointer) and only without reduced
+   motion; touch screens and reduced motion keep the normal cursor. */
+(() => {
+  const Site = (window.Site = window.Site || {});
+  const root = document.documentElement;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const HOVER = 'a[href], button:not([disabled]), [role="tab"], label, select, summary, input[type="range"], .row:not(.row--soon), .mx-nodes circle';
+  const DRAG = '.globe-canvas';
+
+  let on = false;
+  let dot, ring, raf = 0;
+  let x = -100, y = -100, rx = -100, ry = -100;
+
+  const loop = () => {
+    rx += (x - rx) * 0.2;
+    ry += (y - ry) * 0.2;
+    ring.style.translate = `${rx}px ${ry}px`;
+    raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.2 ? requestAnimationFrame(loop) : 0;
+  };
+  const onMove = (e) => {
+    x = e.clientX;
+    y = e.clientY;
+    dot.style.translate = `${x}px ${y}px`;
+    if (!root.classList.contains('cursor-visible')) {
+      rx = x; ry = y;
+      ring.style.translate = `${x}px ${y}px`;
+      root.classList.add('cursor-visible');
+    }
+    if (!raf) raf = requestAnimationFrame(loop);
+  };
+  const onOver = (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    root.classList.toggle('cursor-drag', !!(t && t.closest(DRAG)));
+    root.classList.toggle('cursor-hover', !!(t && !t.closest(DRAG) && t.closest(HOVER)));
+  };
+  const onLeave = () => root.classList.remove('cursor-visible');
+  const onDown = () => {
+    root.classList.add('cursor-down');
+    const ripple = document.createElement('span');
+    ripple.className = 'cursor-ripple';
+    ripple.setAttribute('aria-hidden', 'true');
+    ripple.style.translate = `${x}px ${y}px`;
+    ripple.addEventListener('animationend', () => ripple.remove());
+    document.body.appendChild(ripple);
+  };
+  const onUp = () => root.classList.remove('cursor-down');
+
+  const start = () => {
+    if (on) return;
+    on = true;
+    dot = document.createElement('span');
+    dot.className = 'cursor-dot';
+    ring = document.createElement('span');
+    ring.className = 'cursor-ring';
+    [dot, ring].forEach((n) => { n.setAttribute('aria-hidden', 'true'); document.body.appendChild(n); });
+    root.classList.add('has-cursor');
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerover', onOver, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onLeave);
+    window.addEventListener('pointerdown', onDown, { passive: true });
+    window.addEventListener('pointerup', onUp, { passive: true });
+    window.addEventListener('blur', onLeave);
+  };
+  const stop = () => {
+    if (!on) return;
+    on = false;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    window.removeEventListener('pointermove', onMove);
+    document.removeEventListener('pointerover', onOver);
+    document.documentElement.removeEventListener('pointerleave', onLeave);
+    window.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('blur', onLeave);
+    dot.remove();
+    ring.remove();
+    root.classList.remove('has-cursor', 'cursor-visible', 'cursor-hover', 'cursor-drag', 'cursor-down');
+  };
+  const update = () => (fine.matches && !Site.reduced ? start() : stop());
+
+  if (fine.addEventListener) fine.addEventListener('change', update);
+  document.addEventListener('site:motion', update);
+  update();
+})();

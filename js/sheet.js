@@ -2,15 +2,17 @@
    One modal, filled from data/research.json. Opens from any link to #fig-n,
    and directly from a shared URL with that hash. role="dialog", aria-modal,
    focus trapped, Esc closes, focus returns to the row. The page behind is
-   inert. Demos (§6.4) are loaded on first use, mounted on open and destroyed
-   on close, so nothing keeps animating in the background. */
+   inert. It opens on the description (meta, title, people, question, what I
+   did, methods, links); an interactive demo, if any, sits below that under
+   "Play with the model". Demos (§6.4) are loaded on first use, mounted on
+   open and destroyed on close, so nothing keeps animating in the background. */
 (() => {
   const Site = (window.Site = window.Site || {});
   const root = document.documentElement;
 
   const DEMOS = {
     sirc: { src: 'js/demos/sirc.js', label: 'Play with the model' },
-    dijkstra: { src: 'js/demos/dijkstra.js', label: 'Try the network' }
+    dijkstra: { src: 'js/demos/dijkstra.js', label: 'Play with the network' }
   };
   const scripts = {};
   const loadScript = (src) => scripts[src] || (scripts[src] = new Promise((resolve, reject) => {
@@ -44,7 +46,6 @@
           <button class="sheet-close" type="button" aria-label="Close figure"><span aria-hidden="true">×</span></button>
         </div>
         <div class="sheet-scroll">
-          <div class="sheet-visual"></div>
           <div class="sheet-body">
             <p class="sheet-meta"></p>
             <h2 class="sheet-title" id="sheet-title"></h2>
@@ -56,6 +57,7 @@
             </div>
             <div class="sheet-links"></div>
           </div>
+          <section class="sheet-visual" hidden aria-labelledby="sheet-demo-title"><h3 class="sheet-demo-title" id="sheet-demo-title"></h3></section>
         </div>
       </div>`;
     document.body.appendChild(layer);
@@ -63,7 +65,7 @@
     const q = (sel) => layer.querySelector(sel);
     const sheet = q('.sheet');
     const ui = {
-      file: q('.sheet-file'), visual: q('.sheet-visual'), meta: q('.sheet-meta'), title: q('.sheet-title'),
+      file: q('.sheet-file'), visual: q('.sheet-visual'), demoTitle: q('.sheet-demo-title'), meta: q('.sheet-meta'), title: q('.sheet-title'),
       byline: q('.sheet-byline'), question: q('.sheet-question'), questionText: q('.sheet-question-text'),
       did: q('.sheet-did p'), methods: q('.sheet-methods ul'), links: q('.sheet-links'), scroll: q('.sheet-scroll')
     };
@@ -84,15 +86,9 @@
       ui.meta.replaceChildren(make('span', '', `Fig. ${item.fig} · ${item.where}`), make('span', 'sheet-status', item.status));
       ui.title.textContent = item.title;
 
-      const by = [];
-      if (item.authors) by.push(item.authors);
-      if (item.supervisor) by.push(`Supervised by ${item.supervisor}`);
-      if (item.team) by.push(item.team);
-      if (item.context) by.push(item.context);
-      if (item.date) by.push(item.date);
-      if (item.venue && !(item.did || '').includes(item.venue)) by.push(item.venue);
-      ui.byline.textContent = by.join(' · ');
-      ui.byline.hidden = !by.length;
+      // The people line: coauthors, supervisor or group lead (context lives in "What I did").
+      ui.byline.textContent = item.people || '';
+      ui.byline.hidden = !item.people;
 
       ui.question.hidden = isTodo(item.question);
       ui.questionText.textContent = isTodo(item.question) ? '' : item.question;
@@ -111,15 +107,10 @@
         return a;
       }));
 
-      // Visual: the interactive demo if there is one, otherwise the row's illustration.
-      ui.visual.replaceChildren();
-      ui.visual.classList.toggle('has-demo', !!item.demo);
-      const art = document.querySelector(`#row-${item.id} .art`);
-      if (!item.demo && art) {
-        const clone = art.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        ui.visual.appendChild(clone);
-      }
+      // The demo section below the description, only for figures that have one.
+      ui.visual.replaceChildren(ui.demoTitle);
+      ui.demoTitle.textContent = item.demo && DEMOS[item.demo] ? DEMOS[item.demo].label : '';
+      ui.visual.hidden = !(item.demo && DEMOS[item.demo]);
     };
 
     const mountDemos = async (item) => {
@@ -136,7 +127,6 @@
       }
       if (mine !== token || current !== item.id) return; // closed or switched meanwhile
       if (demo && window.Demos && window.Demos[item.demo]) {
-        ui.visual.appendChild(make('p', 'label sheet-demo-label', demo.label));
         mounted.push(window.Demos[item.demo].mount(ui.visual, { reduced: !!Site.reduced }));
       }
       if (needsCite && window.Demos && window.Demos.cite) {
@@ -182,7 +172,7 @@
       const done = () => {
         if (current) return; // reopened meanwhile
         layer.hidden = true;
-        ui.visual.replaceChildren();
+        ui.visual.replaceChildren(ui.demoTitle);
       };
       if (Site.reduced) done();
       else hideTimer = setTimeout(done, 460);

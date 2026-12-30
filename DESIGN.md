@@ -240,8 +240,37 @@ Reutiliza el código que **ya existe en el `index.html` actual de `main`**. No l
 Al terminar cada fase: levantar el servidor local, revisar visualmente y resumir qué cambió. **No hacer commit, push ni merge sin que Daniela lo pida.**
 
 ## 13. Abierto / TODO de Daniela
-- [ ] Texto de agradecimiento de la postal, en su voz.
+- [x] Texto de agradecimiento de la postal (ronda 2: “Thanks for stopping by! …”).
 - [ ] Descripciones cortas y *What I did* de cada proyecto (revisar los borradores).
 - [ ] Links reales: Scholar, preprint, model code, slides, analysis repo.
 - [ ] Confirmar el texto del BibTeX (venue/estado actual del paper).
 - [ ] ¿Otros side quests además de Colorscore?
+
+## 14. Cambios de Daniela sobre el MVP (30 dic 2026, ronda 2)
+Mandan sobre lo de arriba donde choquen.
+- **Hero:** abstract nuevo en dos párrafos (añade “public health and the environment” y “I’ll be conducting research in Québec”), abstract y preguntas más chicos. En pantallas ≥1024 px el globo sube junto al nombre.
+- **KPIs:** Degree (UDLAP · class of 2027), GPA, **Rank 1st in my cohort**, Honors Program, Currently. Se quita “Expected 2027 graduation”.
+- **§1:** filas más bajas. La ficha abre en la descripción; la demo va abajo en “Play with the model” y más chica (600 px). La línea de autores es solo de personas (coautores / supervisor / líder del grupo); el contexto (VSRP, fechas) va dentro de *What I did*.
+  - Fig. 2: *What I did* con el texto de Daniela (KAUST, mayo–agosto 2026, Prof. David Ketcheson, Numerical Mathematics group).
+  - Fig. 3: el mapa de red es la ilustración de la fila (se dibuja al entrar en pantalla y cambia de ciudad al pasar el mouse, sin nombres de ciudades); ya no está dentro de la ficha. Estado: “manuscript in preparation”. Sin “With Héctor Maravillo” en la fila.
+  - Fig. 5: grupo liderado por la Dra. Daniela Cortés Toto; también *clustering* de contaminantes para diseñar el plan de tratamiento. Sin “water quality by station”.
+  - Fig. 6 (nueva, en construcción, no abre ficha): Mitacs Globalink en INRS, Data Science and Environmental Science lab con Prof. Fateh Chebana, clima y salud pública.
+- **§2:** pestañas como barra segmentada grande. “Side quests are things I build…” va fuera de la tarjeta. Colorscore dibujado como app en iPad (círculos azules vs triángulos amarillos, marcador, switch “Shapes”), fondo gris claro; el hackatón (CSC2025) se describe ahí y sale de Honors. Writing usa formatos (Talk slides, Poster, Newspaper article, University journal article). Honors con años chicos. “Leadership & community” en dos líneas de tiempo, textos reescritos. Through my lens: tira de polaroids que se desliza sola; clic = se detiene y levanta la foto; con *reduced motion* queda quieta y se desliza a mano. Nueva foto: presentando Colorscore.
+- **Postal:** sin “¡gracias!” ni Scholar; texto “Thanks for stopping by!…”; vuelve la animación de la Talavera (florece al verse, inclinada, se mueve al pasar el mouse); pie solo “Daniela Renée”, sin “hecho en México”.
+- **Cursor:** bolita + aro que la sigue; crece sobre lo clicable, punteado sobre el globo, onda al hacer clic. Solo con mouse y sin *reduced motion*.
+- Menos texto chiquito en mono: se quitaron las líneas de meta confusas en §2.
+
+
+### Ronda 3 (30 dic 2026)
+- **§1:** cada ilustración se dibuja una sola vez al aparecer, simple: las curvas se trazan de izquierda a derecha, el árbol del POMDP aparece por niveles, el río se dibuja y las barras crecen. Con *reduced motion* (o sin JS) se ven terminadas.
+- **Postal:** se quitó el sello “MÉXICO”; queda solo la Talavera.
+- **§3 Mentoring (nuevo, antes de Say hola):** para estudiantes de Latinoamérica que aplican al extranjero: encontrar programas, revisar CV/SOP y dudas del proceso. Lista de programas a los que fue aceptada (KAUST AMS, KAUST VSRP, Mitacs GRI, OIST Research Internship, UBC Outstanding International Student Scholarship, “and more soon”) como sellos punteados. CTA: correo con asunto “Mentoring”. Contenido en `data/profile.json` → `mentoring`.
+- **Header:** en teléfonos (≤420px) se oculta “§0” para que quepa §3; el nombre ya regresa arriba.
+- **Pendiente de decidir:** boletos tipo *boarding pass* (México → Arabia Saudita → Canadá → Francia) como alternativa al globo; solo se mostró un preview, el sitio no cambió.
+
+### Ronda 4 (30 dic 2026)
+- **§3 Mentoring:** también para estudiantes de prepa. Sin 01/02/03: lista simple de viñetas (programas, CV/SOP, portfolio y LinkedIn, networking y escribir a profes, empezar a investigar y ferias como ExpoCiencias). Sin “en español o en inglés”; botón “escríbeme”. Los programas admitidos son boletos MEX → país (SAU, CAN, JPN) con ciudad; el último, punteado, “and more soon”. Francia no aparece todavía.
+- **Cursor:** aro más chico (26px).
+- **Postal:** “…or just to say hi.”
+- **§2:** Community suma “Panelist, Science Connection Program · UPAEP” (jun 2025, fecha tomada del ID del post de LinkedIn). Through my lens suma la foto del póster de bacterias que degradan p-nitrofenol (caption por revisar).
+- **Por pensar:** si el globo se queda con 3 lugares; cómo presentar el proyecto de biorremediación (p-nitrofenol) con fotos; favicon con una caricatura de Daniela con lentes en blanco y negro.
