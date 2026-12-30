@@ -296,4 +296,4 @@ Mandan sobre lo de arriba donde choquen.
 - Hoja de proyecto: la lista de chips se llama **Keywords** (antes Methods).
 - Fig. 2 · “Play with the model”: la gráfica usa todo el ancho de la hoja (viewBox de 600 a 860 de ancho según el espacio, siempre 250 de alto).
 - §3: “…estancias de investigación o universidades en el extranjero”.
-- Hero: el mundo baja 20px (margin-top -28px → -8px) y el abstract pasa a clamp(16px, 1.15vw, 17px).
+- Hero: el mundo baja 44px (margin-top -28px → 16px); el abstract se queda en clamp(16.5px, 1.25vw, 18px).

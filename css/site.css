@@ -272,11 +272,11 @@ sup { line-height: 0; }
 @media (min-width: 1024px) {
   .hero h1 { grid-row: 1; }
   .hero-text { grid-column: 1; grid-row: 2; }
-  .hero-globe { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin-top: -8px; }
+  .hero-globe { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin-top: 16px; }
 }
 .hero h1 { font-size: var(--h1); line-height: 1.02; letter-spacing: -.045em; }
 .hero-text .label { margin-bottom: 12px; }
-.abstract { max-width: 40em; color: var(--ink-2); font-size: clamp(16px, 1.15vw, 17px); line-height: 1.6; text-wrap: pretty; }
+.abstract { max-width: 40em; color: var(--ink-2); font-size: clamp(16.5px, 1.25vw, 18px); line-height: 1.6; text-wrap: pretty; }
 .abstract + .abstract { margin-top: 10px; }
 .abstract + .label { margin-top: 36px; }
 .fn a { padding: 0 .1em; color: var(--blue); font: 500 .66em/1 var(--sans); text-decoration: none; }
