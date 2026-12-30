@@ -11,7 +11,7 @@
   if (!host || !window.HTMLCanvasElement) return;
 
   const RAD = Math.PI / 180;
-  const HOME = { lon: -30, lat: 22 }; // ~22° tilt; México, Saudi Arabia and Canada all on the front side
+  const HOME = { lon: -30, lat: 22 }; // ~22° tilt; Mexico, Saudi Arabia and Canada all on the front side
   const SPIN = 4.5;                    // auto-spin, deg per second
   const STEP = 2.3;                    // dot spacing, deg
   const ARC_LIFT = 0.07;               // arc elevation, ≤ 7% of the radius
@@ -76,7 +76,8 @@
     host.removeAttribute('aria-hidden');
     const ctx = canvas.getContext('2d');
 
-    // Local greeting: text on an arc over the pin (r = 23 around the centre of a 120×120 box)
+    // Local greeting on a gentle arc: a wide circle (r = 40) whose edge passes ~20px from the pin,
+    // so the letters barely tilt (tight circles make small mono text look wobbly in Chrome)
     const NS = 'http://www.w3.org/2000/svg';
     const hello = document.createElementNS(NS, 'svg');
     hello.setAttribute('class', 'globe-hello');
@@ -84,8 +85,8 @@
     hello.setAttribute('aria-hidden', 'true');
     hello.setAttribute('focusable', 'false');
     // Two arcs, both read left to right: over the top, or under the pin (hello.side = "below")
-    hello.innerHTML = '<path id="globe-hello-arc" d="M37 60a23 23 0 0 1 46 0" fill="none"/>' +
-      '<path id="globe-hello-arc-below" d="M34 60a26 26 0 0 0 52 0" fill="none"/>' +
+    hello.innerHTML = '<path id="globe-hello-arc" d="M20 80a40 40 0 0 1 80 0" fill="none"/>' +
+      '<path id="globe-hello-arc-below" d="M20 43a40 40 0 0 0 80 0" fill="none"/>' +
       '<text class="on-arc"><textPath href="#globe-hello-arc" startOffset="50%" text-anchor="middle"></textPath></text>' +
       // Arabic letters must join, and text on a path breaks them apart, so it sits flat above the pin
       '<text class="flat" x="60" y="40" text-anchor="middle"></text>';

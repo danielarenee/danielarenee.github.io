@@ -297,5 +297,5 @@ Mandan sobre lo de arriba donde choquen.
 - Fig. 2 · “Play with the model”: la gráfica usa todo el ancho de la hoja (viewBox de 600 a 860 de ancho según el espacio, siempre 250 de alto).
 - §3: “…estancias de investigación o universidades en el extranjero”.
 - Hero: el mundo baja 44px (margin-top -28px → 16px); el abstract se queda en clamp(16.5px, 1.25vw, 18px).
-- Fig. 1: al picar un país, el mundo gira y aparece un saludo local escrito en mono, del color del país, curveado alrededor del pin (sin recuadro): México “¡Hola!” por abajo, Canada/Québec “Bonjour!” por arriba; Saudi Arabia “مرحبا!” va recto sobre el pin porque el texto en curva separa las letras árabes. Se va al arrastrar el mundo o al elegir otro país. Datos en `places.json` → `hello` (`text`, `lang`, `side`).
+- Fig. 1: al picar un país, el mundo gira y aparece un saludo local escrito en mono, del color del país, curveado alrededor del pin (sin recuadro): Mexico “¡Hola!” por abajo, Canada/Québec “Bonjour!” por arriba; Saudi Arabia “مرحبا!” va recto sobre el pin porque el texto en curva separa las letras árabes. Se va al arrastrar el mundo o al elegir otro país. Datos en `places.json` → `hello` (`text`, `lang`, `side`).
 - Cursor: sobre las tarjetas de §1 aparece un solo “click me” en mono azul abrazando el círculo y girando despacio.
