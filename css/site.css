@@ -691,7 +691,7 @@ sup { line-height: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 /* --- 9b · §3 Mentoring --------------------------------------------------------- */
-.mentoring { padding-bottom: clamp(88px, 10vw, 136px); }
+.mentoring { padding-bottom: clamp(40px, 5vw, 64px); }
 .mentor {
   display: grid;
   gap: 32px;
@@ -718,7 +718,6 @@ sup { line-height: 0; }
    ticket under the pointer comes to the top. Phones: one row that scrolls sideways. */
 .tickets { --tuck: 30px; display: flex; flex-wrap: nowrap; gap: 0; padding: 14px 0 18px var(--tuck); overflow-x: auto; scrollbar-width: none; }
 .tickets::-webkit-scrollbar { display: none; }
-@media (min-width: 700px) { .tickets { flex-wrap: wrap; row-gap: 18px; overflow: visible; } }
 .ticket {
   position: relative;
   z-index: var(--z, 1);
@@ -735,6 +734,21 @@ sup { line-height: 0; }
   transition: translate .3s var(--ease), rotate .3s var(--ease), box-shadow .3s ease;
 }
 .ticket:nth-child(even) { rotate: 1.2deg; translate: 0 6px; }
+/* Wider screens: a horizontal zigzag across the full width. Seven half-ticket columns;
+   odd tickets on the top row, even ones on the bottom row shifted half a ticket, so the
+   order reads up, down, up, down. Rows overlap only by the tickets' bottom padding. */
+@media (min-width: 700px) {
+  .tickets { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 6px 2px 4px; overflow: visible; }
+  .ticket { width: auto; margin: 0 5px; }
+  .ticket:nth-child(odd) { grid-row: 1; }
+  .ticket:nth-child(even) { grid-row: 2; margin-top: -12px; translate: none; }
+  .ticket:nth-child(1) { grid-column: 1 / 3; }
+  .ticket:nth-child(2) { grid-column: 2 / 4; }
+  .ticket:nth-child(3) { grid-column: 3 / 5; }
+  .ticket:nth-child(4) { grid-column: 4 / 6; }
+  .ticket:nth-child(5) { grid-column: 5 / 7; }
+  .ticket:nth-child(6) { grid-column: 6 / 8; }
+}
 .ticket:hover, .ticket:focus-within { z-index: 20; rotate: 0deg; translate: 0 -10px; box-shadow: 0 14px 28px rgba(17, 19, 24, .13); }
 .ticket-stub {
   position: relative;
@@ -769,7 +783,7 @@ sup { line-height: 0; }
 .ticket--soon .ticket-route, .ticket--soon .ticket-prog { color: var(--muted); }
 
 /* --- 10 · Postcard (§4.7) ---------------------------------------------------- */
-.hola-section { padding: clamp(72px, 9vw, 112px) 0 40px; border-top: 1px solid var(--line); background: var(--postcard-bg); }
+.hola-section { padding: clamp(48px, 6vw, 72px) 0 40px; border-top: 1px solid var(--line); background: var(--postcard-bg); }
 .postcard {
   display: grid;
   gap: 28px;
@@ -826,8 +840,9 @@ sup { line-height: 0; }
 .address .label { font-size: 11px; }
 .addr-row { display: contents; }
 .address a { color: var(--ink); font-size: 16px; overflow-wrap: anywhere; }
-/* Phones: the label sits above its value so the address never breaks mid-word. */
-@media (max-width: 520px) {
+/* Phones, and the two-column postcard on mid-size screens, where the address column is
+   narrow: the label sits above its value so the address never breaks mid-word. */
+@media (max-width: 520px), (min-width: 860px) and (max-width: 1120px) {
   .address li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; padding: 10px 0; }
   .address .label { grid-column: 1 / -1; }
   .address a { font-size: 15px; }

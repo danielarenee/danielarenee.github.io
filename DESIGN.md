@@ -280,3 +280,8 @@ Mandan sobre lo de arriba donde choquen.
 - **§3 Mentoring:** “Reviewing your CV…”, “Curating your portfolio and LinkedIn”, “¡te puedo ayudar!”. Boletos horizontales (~320×130) encimados en filas de tres: el talón “admit one” queda bajo el boleto anterior; el que está bajo el mouse sube al frente. Todo el boleto es link a la página oficial del programa (KAUST AMS, VSRP, Mitacs GRI, OIST, UBC). En celular la fila se desliza de lado.
 - **Banner de LinkedIn (`og-image.jpg`):** sin foto: nombre, frase del abstract, danielarenee.me y las figuras 2, 4 y 5 como tarjetas encimadas.
 - UBC se llama “Outstanding International Student Award” (nombre oficial). VSRP enlaza a admissions.kaust.edu.sa/study/internships.
+
+### Ronda 6 (30 dic 2026)
+- **Ícono:** sin insignia circular; solo la figura, más grande y con trazos irregulares, rizos más bajos y borde blanco tipo sticker (se ve en pestañas claras y oscuras). URLs `?v=3`.
+- **Boletos:** en pantallas ≥700px forman un zigzag horizontal de lado a lado (siete medias columnas: arriba, abajo, arriba…), sin hueco a la derecha. En celular siguen como fila que se desliza.
+- **Espacios:** menos aire entre §3 y Say hola. En la postal, entre 860 y 1120px la etiqueta va arriba del valor para que el correo no se parta.
