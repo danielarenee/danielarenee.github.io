@@ -76,7 +76,7 @@
     "Environment"
   ],
   "links": {
-    "email": "danielarenee.ram@gmail.com",
+    "email": "hola@danielarenee.me",
     "scholar": "https://scholar.google.com/citations?user=3csJ9rwAAAAJ",
     "github": "https://github.com/danielarenee",
     "linkedin": "https://www.linkedin.com/in/danielarenee/"
@@ -94,7 +94,10 @@
     "notes"
   ],
   "mentoring": {
-    "lead": "Starting out in research, or applying abroad from Latin America? I’ve been there, and I’d love to help.",
+    "lead": [
+      "Starting out in research,",
+      "or applying abroad from Latin America?"
+    ],
     "es": "Si estás en prepa o en la universidad y quieres empezar a investigar, o aplicar a internships, estancias de investigación o posgrados en el extranjero, ¡te puedo ayudar!",
     "help": [
       "Finding internships, summer research and grad programs that fit you",
@@ -142,7 +145,8 @@
     ],
     "cta": {
       "label": "escríbeme",
-      "href": "mailto:danielarenee.ram@gmail.com?subject=Mentoring"
-    }
+      "href": "mailto:hola@danielarenee.me?subject=Mentoring"
+    },
+    "sub": "I’ve been there, and I’d love to help."
   }
 }

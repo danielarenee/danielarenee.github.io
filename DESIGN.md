@@ -285,3 +285,8 @@ Mandan sobre lo de arriba donde choquen.
 - **Ícono:** sin insignia circular; solo la figura, más grande y con trazos irregulares, rizos más bajos y borde blanco tipo sticker (se ve en pestañas claras y oscuras). URLs `?v=3`.
 - **Boletos:** en pantallas ≥700px forman un zigzag horizontal de lado a lado (siete medias columnas: arriba, abajo, arriba…), sin hueco a la derecha. En celular siguen como fila que se desliza.
 - **Espacios:** menos aire entre §3 y Say hola. En la postal, entre 860 y 1120px la etiqueta va arriba del valor para que el correo no se parta.
+
+### Ronda 7 (30 dic 2026)
+- **Correo:** hola@danielarenee.me en el hero, en Mentoring (asunto “Mentoring”) y en la postal (Cloudflare Email Routing).
+- **§3:** dos columnas como antes: a la izquierda la pregunta en dos líneas (“Starting out in research,” / “or applying abroad from Latin America?”), debajo “I’ve been there, and I’d love to help.”, el párrafo en español y el botón; a la derecha los bullets. El tamaño de la pregunta sigue el ancho de su columna (unidades de contenedor) para que la línea 2 siempre quepa. En celular 24px y las líneas fluyen solas.
+- Mitacs GRI = Globalink Research Internship (confirmado).
