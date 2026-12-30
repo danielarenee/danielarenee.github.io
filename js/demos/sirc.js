@@ -60,20 +60,25 @@
       ? 'Inside the Hopf window: the endemic equilibrium is unstable, so the infection keeps returning in large waves, with no seasons needed.'
       : 'Stable again: strong feedback pushes prevalence up toward the SIS-type ceiling, and the waves die out.';
 
-  const xTicks = [0, 2, 4, 6, 8, 10]
-    .map((yr) => `<text x="${48 + yr * 54}" y="232" text-anchor="middle">${yr}</text>`).join('');
+  /* The chart is as wide as the space it gets (600–860 units), always 250 tall, so on a
+     wide sheet it stretches sideways instead of growing taller. */
+  const X0 = 48;
+  const right = (w) => w - 12;
+  const xAt = (w, yr) => X0 + yr / 10 * (right(w) - X0);
+  const xTicks = (w) => [0, 2, 4, 6, 8, 10]
+    .map((yr) => `<text x="${xAt(w, yr).toFixed(1)}" y="232" text-anchor="middle">${yr}</text>`).join('');
 
-  const template = (id) => `
-    <svg class="model-chart" viewBox="0 0 600 250" role="img" aria-labelledby="${id}-title">
+  const template = (id, w) => `
+    <svg class="model-chart" viewBox="0 0 ${w} 250" role="img" aria-labelledby="${id}-title">
       <title id="${id}-title">Infected fraction I(t) over 10 years for the chosen mutation feedback</title>
-      <path d="M48 14V214H588" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+      <path d="M${X0} 14V214H${right(w)}" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
       <path class="m-sirc" fill="none" stroke-width="1.6" stroke-dasharray="5 5"/>
       <path class="m-curve" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
       <text class="m-ymax" x="42" y="18" text-anchor="end">0.5</text>
       <text x="42" y="218" text-anchor="end">0</text>
       <text x="52" y="11">I(t)</text>
-      ${xTicks}
-      <text x="318" y="247" text-anchor="middle">time (years)</text>
+      ${xTicks(w)}
+      <text x="${((X0 + right(w)) / 2).toFixed(0)}" y="247" text-anchor="middle">time (years)</text>
     </svg>
     <div class="model-legend"><span>SIRCm, transmission-driven</span><span class="sirc">SIRC (ε = 0)</span></div>
     <div class="eps">
@@ -87,9 +92,13 @@
   Demos.sirc = {
     mount(container) {
       const id = `sircm-${++uid}`;
+      const cs = getComputedStyle(container);
+      const inner = container.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+      const space = inner > 0 ? inner : Math.min(window.innerWidth, 920) - 88;
+      const w = Math.round(Math.min(860, Math.max(600, space - 28)));
       const wrap = document.createElement('div');
       wrap.className = 'model';
-      wrap.innerHTML = template(id);
+      wrap.innerHTML = template(id, w);
       container.appendChild(wrap);
 
       const eps = wrap.querySelector('input[type="range"]');
@@ -103,10 +112,10 @@
         const t = +eps.value;
         const { pts, peak } = simulate(t);
         const yMax = niceMax(Math.max(peak, base[1]) * 1.05);
-        const X = (yr) => 48 + yr / 10 * 540;
+        const X = (yr) => xAt(w, yr);
         const Y = (v) => 214 - v / yMax * 200;
         curve.setAttribute('d', 'M' + pts.map(([yr, v]) => `${X(yr).toFixed(1)} ${Y(v).toFixed(1)}`).join(' L'));
-        sircLine.setAttribute('d', `M48 ${Y(base[1]).toFixed(1)} H588`);
+        sircLine.setAttribute('d', `M${X0} ${Y(base[1]).toFixed(1)} H${right(w)}`);
         yLabel.textContent = String(+yMax.toPrecision(2));
         out.textContent = t.toFixed(2);
         status.textContent = statusFor(t);

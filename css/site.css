@@ -522,8 +522,8 @@ sup { line-height: 0; }
 .sheet-links .cite-box { flex-basis: 100%; }
 /* "Play with the model": below the description, smaller than the page. */
 .sheet-visual { padding: 28px clamp(24px, 4vw, 44px) clamp(28px, 4vw, 44px); border-top: 1px solid var(--line); background: var(--tint, var(--paper)); color: var(--c); }
-.sheet-demo-title { margin: 0 auto 14px; max-width: 600px; color: var(--ink); font-size: 20px; letter-spacing: -.015em; }
-.sheet-visual .model, .sheet-visual .netdemo { max-width: 600px; margin-inline: auto; }
+.sheet-demo-title { margin: 0 0 14px; color: var(--ink); font-size: 20px; letter-spacing: -.015em; }
+.sheet-visual .netdemo { max-width: 600px; margin-inline: auto; }
 .sheet-visual .model { border-color: transparent; background: var(--surface); }
 
 /* --- 9 · §2 Beyond research tabs (§4.6) ------------------------------------- */

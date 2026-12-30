@@ -290,3 +290,9 @@ Mandan sobre lo de arriba donde choquen.
 - **Correo:** hola@danielarenee.me en el hero, en Mentoring (asunto “Mentoring”) y en la postal (Cloudflare Email Routing).
 - **§3:** dos columnas como antes: a la izquierda la pregunta en dos líneas (“Starting out in research, or” / “applying abroad from Latin America?”), debajo “I’ve been there, and I’d love to help.”, el párrafo en español y el botón; a la derecha los bullets. El tamaño de la pregunta sigue el ancho de su columna (unidades de contenedor) para que la línea 2 siempre quepa. En celular 24px y las líneas fluyen solas.
 - Mitacs GRI = Globalink Research Internship (confirmado).
+
+### Ronda 8 (30 dic 2026)
+- Fig. 3: “We presented it…”. Fig. 5: “Dr. Daniela Cortés Toto” (en inglés).
+- Hoja de proyecto: la lista de chips se llama **Keywords** (antes Methods).
+- Fig. 2 · “Play with the model”: la gráfica usa todo el ancho de la hoja (viewBox de 600 a 860 de ancho según el espacio, siempre 250 de alto).
+- §3: “…estancias de investigación o universidades en el extranjero”.

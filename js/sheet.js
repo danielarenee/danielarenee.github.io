@@ -53,7 +53,7 @@
             <div class="sheet-question"><p class="label">Research question</p><p class="sheet-question-text"></p></div>
             <div class="sheet-grid">
               <div class="sheet-did"><h3 class="label">What I did</h3><p></p></div>
-              <div class="sheet-methods"><h3 class="label">Methods</h3><ul class="chips"></ul></div>
+              <div class="sheet-methods"><h3 class="label">Keywords</h3><ul class="chips"></ul></div>
             </div>
             <div class="sheet-links"></div>
           </div>
