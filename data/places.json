@@ -7,16 +7,25 @@
     "lon": -98.28,
     "status": "done",
     "when": "home",
-    "color": "#1E3A8A"
+    "color": "#1E3A8A",
+    "hello": {
+      "text": "¡Hola!",
+      "lang": "es",
+      "side": "below"
+    }
   },
   {
     "country": "Saudi Arabia",
     "institution": "KAUST",
     "lat": 22.31,
-    "lon": 39.10,
+    "lon": 39.1,
     "status": "done",
     "when": "2025–26",
-    "color": "#0F766E"
+    "color": "#0F766E",
+    "hello": {
+      "text": "مرحبا!",
+      "lang": "ar"
+    }
   },
   {
     "country": "Canada",
@@ -27,6 +36,10 @@
     "status": "incoming",
     "when": "summer 2027",
     "program": "Mitacs Globalink",
-    "color": "#C2410C"
+    "color": "#C2410C",
+    "hello": {
+      "text": "Bonjour!",
+      "lang": "fr"
+    }
   }
 ]

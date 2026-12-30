@@ -2,7 +2,8 @@
    Orthographic projection drawn on a <canvas> at ≥2× DPR. Land is a 72×144
    bit mask (2.5° cells, row 0 = north, col 0 = 180° W) sampled with longitude
    spacing ∝ 1/cos(lat). Pins and great-circle arcs come from data/places.json.
-   Slow auto-spin, drag to rotate, country buttons fly to each place.
+   Slow auto-spin, drag to rotate, country buttons fly to each place and, on
+   arrival, a hello in the local language arches over the pin.
    Reduced motion: static view where all three places are visible; fly-to jumps. */
 (() => {
   const Site = (window.Site = window.Site || {});
@@ -74,6 +75,29 @@
     host.replaceChildren(canvas);
     host.removeAttribute('aria-hidden');
     const ctx = canvas.getContext('2d');
+
+    // Local greeting: text on an arc over the pin (r = 23 around the centre of a 120×120 box)
+    const NS = 'http://www.w3.org/2000/svg';
+    const hello = document.createElementNS(NS, 'svg');
+    hello.setAttribute('class', 'globe-hello');
+    hello.setAttribute('viewBox', '0 0 120 120');
+    hello.setAttribute('aria-hidden', 'true');
+    hello.setAttribute('focusable', 'false');
+    // Two arcs, both read left to right: over the top, or under the pin (hello.side = "below")
+    hello.innerHTML = '<path id="globe-hello-arc" d="M37 60a23 23 0 0 1 46 0" fill="none"/>' +
+      '<path id="globe-hello-arc-below" d="M34 60a26 26 0 0 0 52 0" fill="none"/>' +
+      '<text class="on-arc"><textPath href="#globe-hello-arc" startOffset="50%" text-anchor="middle"></textPath></text>' +
+      // Arabic letters must join, and text on a path breaks them apart, so it sits flat above the pin
+      '<text class="flat" x="60" y="40" text-anchor="middle"></text>';
+    hello.style.display = 'none';
+    host.append(hello);
+    const helloText = hello.querySelector('.on-arc');
+    const helloPath = hello.querySelector('textPath');
+    const helloFlat = hello.querySelector('.flat');
+    const helloSay = document.createElement('p'); // for screen readers
+    helloSay.className = 'sr-only';
+    helloSay.setAttribute('aria-live', 'polite');
+    host.append(helloSay);
 
     const land = landPoints(decodeMask(maskText));
     const pins = places.map((p) => ({ ...p, v: toVec(p.lat, p.lon) }));
@@ -218,6 +242,37 @@
         ctx.fillText(p.country, lx, sy);
       });
       ctx.globalAlpha = 1;
+      placeHello();
+    };
+
+    let helloFor = -1;
+    const hideHello = () => {
+      helloFor = -1;
+      hello.style.display = 'none';
+      hello.classList.remove('is-in');
+    };
+    const placeHello = () => {
+      const p = pins[selected];
+      if (!p || !p.hello || fly) { if (helloFor >= 0) hideHello(); return; }
+      const [px, py, d] = project(p.v[0], p.v[1], p.v[2]);
+      if (d <= 0.1) { if (helloFor >= 0) hideHello(); return; }
+      hello.style.left = `${(cx + px * R).toFixed(1)}px`;
+      hello.style.top = `${(cy - py * R).toFixed(1)}px`;
+      if (helloFor === selected) return;
+      helloFor = selected;
+      const flat = p.hello.lang === 'ar';
+      helloPath.textContent = flat ? '' : p.hello.text;
+      helloPath.setAttribute('href', p.hello.side === 'below' ? '#globe-hello-arc-below' : '#globe-hello-arc');
+      helloFlat.textContent = flat ? p.hello.text : '';
+      helloText.setAttribute('lang', p.hello.lang || '');
+      helloFlat.setAttribute('lang', p.hello.lang || '');
+      helloSay.lang = p.hello.lang || '';
+      helloSay.textContent = p.hello.text;
+      hello.style.setProperty('--pc', p.color);
+      hello.classList.remove('is-in');
+      hello.style.display = '';
+      void hello.getBoundingClientRect(); // restart the entrance
+      hello.classList.add('is-in');
     };
 
     const spinning = () => !Site.reduced && !dragging && !fly && selected < 0 && performance.now() >= resumeAt;
@@ -268,10 +323,11 @@
 
     const select = (i) => {
       selected = i;
+      hideHello();
       buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
       const p = pins[i];
       const lat = clamp(p.lat, 8, 38);
-      if (Site.reduced) {
+      if (Site.reduced || !visible) { // off screen nothing animates, so jump straight there
         fly = null;
         lon0 = p.lon; lat0 = lat;
         draw();
@@ -283,6 +339,7 @@
     const clearSelection = () => {
       selected = -1;
       buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      hideHello();
     };
 
     // Drag to spin (touch-action: pan-y keeps vertical page scrolling on phones)

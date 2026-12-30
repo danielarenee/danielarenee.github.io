@@ -312,6 +312,32 @@ sup { line-height: 0; }
 }
 .globe-canvas { position: relative; display: block; touch-action: pan-y; cursor: grab; -webkit-tap-highlight-color: transparent; }
 .globe-canvas.is-dragging { cursor: grabbing; }
+/* Local greeting: mono text in the country colour, arching around the selected pin. */
+.globe-hello {
+  position: absolute;
+  z-index: 2;
+  width: 120px;
+  max-width: none;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  overflow: visible;
+  pointer-events: none;
+}
+.globe-hello text {
+  fill: var(--pc, var(--ink));
+  font: 600 12px var(--mono);
+  letter-spacing: .04em;
+  paint-order: stroke;
+  stroke: var(--postcard-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.globe-hello text[lang="ar"] { font-size: 14px; letter-spacing: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .globe-hello.is-in { animation: hello-in .45s var(--ease) both; }
+  .reduce-motion .globe-hello.is-in { animation: none; }
+}
+@keyframes hello-in { from { opacity: 0; rotate: -25deg; scale: .85; } to { opacity: 1; rotate: 0deg; scale: 1; } }
 .globe-places { display: flex; flex-wrap: nowrap; justify-content: center; gap: 8px; max-width: 100%; }
 .place-btn {
   display: inline-flex;
@@ -951,4 +977,22 @@ html.cursor-drag .cursor-ring::before { scale: 1.9; border-style: dashed; border
 html.cursor-down .cursor-ring::before { scale: .75; }
 html.cursor-hover.cursor-down .cursor-ring::before { scale: 1.35; }
 .cursor-ripple { width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 1.5px solid var(--blue); animation: cursor-ripple .55s var(--ease) forwards; }
+/* Research cards: "click me" hugging the ring, slowly turning */
+.cursor-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  max-width: none;
+  height: 80px;
+  margin: -40px 0 0 -40px;
+  overflow: visible;
+  opacity: 0;
+  scale: .7;
+  transition: opacity .25s ease, scale .35s var(--ease);
+  animation: cursor-label-spin 9s linear infinite;
+}
+.cursor-label text { fill: var(--blue); font: 600 10px var(--mono); letter-spacing: .08em; }
+html.cursor-card .cursor-label { opacity: 1; scale: 1; }
+@keyframes cursor-label-spin { to { rotate: 360deg; } }
 @keyframes cursor-ripple { from { scale: .4; opacity: .9; } to { scale: 2.4; opacity: 0; } }
