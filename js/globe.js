@@ -76,7 +76,7 @@
     host.removeAttribute('aria-hidden');
     const ctx = canvas.getContext('2d');
 
-    // Local greeting on a gentle arc: a wide circle (r = 40) whose edge passes ~20px from the pin,
+    // Local greeting on a gentle arc: a wide circle (r = 60) whose edge passes ~20px from the pin,
     // so the letters barely tilt (tight circles make small mono text look wobbly in Chrome)
     const NS = 'http://www.w3.org/2000/svg';
     const hello = document.createElementNS(NS, 'svg');
@@ -85,8 +85,8 @@
     hello.setAttribute('aria-hidden', 'true');
     hello.setAttribute('focusable', 'false');
     // Two arcs, both read left to right: over the top, or under the pin (hello.side = "below")
-    hello.innerHTML = '<path id="globe-hello-arc" d="M20 80a40 40 0 0 1 80 0" fill="none"/>' +
-      '<path id="globe-hello-arc-below" d="M20 43a40 40 0 0 0 80 0" fill="none"/>' +
+    hello.innerHTML = '<path id="globe-hello-arc" d="M0 100a60 60 0 0 1 120 0" fill="none"/>' +
+      '<path id="globe-hello-arc-below" d="M0 23a60 60 0 0 0 120 0" fill="none"/>' +
       '<text class="on-arc"><textPath href="#globe-hello-arc" startOffset="50%" text-anchor="middle"></textPath></text>' +
       // Arabic letters must join, and text on a path breaks them apart, so it sits flat above the pin
       '<text class="flat" x="60" y="40" text-anchor="middle"></text>';

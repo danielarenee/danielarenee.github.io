@@ -299,3 +299,4 @@ Mandan sobre lo de arriba donde choquen.
 - Hero: el mundo baja 44px (margin-top -28px → 16px); el abstract se queda en clamp(16.5px, 1.25vw, 18px).
 - Fig. 1: al picar un país, el mundo gira y aparece un saludo local escrito en mono, del color del país, curveado alrededor del pin (sin recuadro): Mexico “¡Hola!” por abajo, Canada/Québec “Bonjour!” por arriba; Saudi Arabia “مرحبا!” va recto sobre el pin porque el texto en curva separa las letras árabes. Se va al arrastrar el mundo o al elegir otro país. Datos en `places.json` → `hello` (`text`, `lang`, `side`).
 - Cursor: sobre las tarjetas de §1 aparece un solo “click me” en mono azul abrazando el círculo y girando despacio.
+- Saludo y “click me”: Geist Mono solo se carga en 400/500, así que van en 500 (con 600 Chrome inventaba una negrita letra por letra y bailaban). Curva del saludo r = 60. CSS y JS llevan `?v=2` para saltar la caché de 10 min de GitHub Pages; súbelo cuando cambien.
