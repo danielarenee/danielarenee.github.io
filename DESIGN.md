@@ -1,0 +1,247 @@
+# DESIGN.md — danielarenee.github.io, “Paper” redesign
+
+> Brief de diseño para Claude Code. Léelo completo antes de tocar código y vuelve a él en cada fase.
+> Referencia visual viva: artboard **E · Paper, round 3** en el canvas “Portfolio concepts — Daniela”
+> (https://claude.ai/artifact/WW5wQM9z8wJumWqYJfrD5H). Si este documento y el canvas se contradicen, **gana este documento**.
+
+---
+
+## 0. Qué es y para quién
+
+Portafolio de investigación de **Daniela Renée Ramírez Gutiérrez** (B.Sc. Data Science, UDLAP).
+
+- **Audiencia principal:** comités de admisión de posgrado y posibles supervisores. **Secundaria:** colaboradores académicos y gente de industria (data science).
+- **Lo que alguien debe concluir en 5 segundos:** *investigadora joven, rigurosa, internacional, con personalidad propia.*
+- **Idea central:** el sitio se lee como un **paper con personalidad**: abstract, figuras numeradas, notas al margen, secciones con §. Lo académico da la estructura; la personalidad sale de su voz, su trabajo real y detalles de México. Nada de decoración genérica.
+
+## 1. Principios (no negociables)
+
+1. **Personal, no plantilla.** La personalidad viene de su contenido real (sus modelos, sus fotos, sus lugares, su voz), no de efectos.
+2. **Honestidad cronológica.** Lo confirmado a futuro se marca **“incoming”** con su fecha (INRS, Québec, verano 2027). Lo aspiracional (maestrías aplicadas, programas sin respuesta) **no aparece** como experiencia. Nunca verbos en pasado para algo que no ha pasado.
+3. **Cada proyecto tiene su espacio.** Display, no carrusel: todo el trabajo visible de un vistazo; la profundidad vive en la “pantallita” (figure sheet).
+4. **Movimiento con propósito.** Transiciones suaves que guían la lectura; todo se apaga con `prefers-reduced-motion`.
+5. **Sin clichés de IA.** Ver §10.
+
+## 2. Stack y estructura del repo
+
+- Sigue siendo **estático, sin build**, servido por GitHub Pages. Local: `python3 -m http.server 4173` (ya está en `.claude/launch.json`).
+- Trabajar en la rama **`redesign/paper`** creada desde `main`. **No mergear a `main` ni hacer push sin que Daniela lo pida**: el sitio actual sigue en línea mientras tanto.
+- Estructura propuesta:
+
+```
+index.html            ← solo estructura y marcado semántico
+css/site.css          ← tokens + componentes
+js/globe.js           ← globo (canvas)
+js/sheet.js           ← pantallita de figuras
+js/tabs.js            ← pestañas de §2
+js/site.js            ← reveal fallback, copy email, init
+data/profile.json     ← nombre, abstract, preguntas, KPIs, links
+data/research.json    ← proyectos de §1
+data/beyond.json      ← pestañas de §2
+data/places.json      ← lugares del globo
+assets/land-mask.txt  ← máscara de tierra para el globo (ver §6.3)
+lens/                 ← fotos existentes (no borrar)
+```
+
+- **El contenido vive en `data/*.json`** para que agregar un proyecto, una charla o un honor sea editar una entrada, no HTML. Renderizar con JS vanilla, **pero** el HTML base debe incluir el contenido esencial (nombre, abstract, títulos de proyectos) para SEO y sin-JS; el JS lo enriquece.
+- Conservar: `favicon.*`, `apple-touch-icon.png`, `og-image.jpg`, `robots.txt`, `sitemap.xml`, `404.html`, el JSON-LD de perfil (`application/ld+json`), `portrait-daniela.jpg`, `lens/*`.
+
+## 3. Tokens
+
+### Color
+| Token | Valor | Uso |
+|---|---|---|
+| `--paper` | `#FBFAF7` | fondo |
+| `--surface` | `#FFFFFF` | tarjetas, sheet |
+| `--ink` | `#111318` | texto principal |
+| `--ink-2` | `#2A2E38` | texto de lectura |
+| `--muted` | `#4B505C` | metadatos (≥4.5:1 sobre `--paper`) |
+| `--muted-2` | `#6A6E79` | etiquetas mono pequeñas |
+| `--line` | `#E3E1D8` | bordes |
+| `--line-2` | `#DAD6CB` | bordes de botones |
+| `--blue` | `#2448C9` | acento de marca: “Hola!”, superíndices, firma, años en Honors |
+| `--accent` | `#C2410C` | “say hola”, detalles cálidos (texto) |
+| `--accent-bright` | `#E4572E` | solo gráficos/marcas grandes, nunca texto pequeño |
+
+**Color por proyecto/lugar** (cada figura conserva su color en tarjeta, sheet y globo):
+| | color | tint |
+|---|---|---|
+| KAUST · SIRC | `#0F766E` | `#EAF4F2` |
+| Redes de carreteras | `#1E3A8A` | `#EEF1F8` |
+| POMDP | `#6D28D9` | `#F3EFFC` |
+| Río Atoyac | `#B45309` | `#FBF1E6` |
+| Colorscore (side quest) | `#BE123C` | `#FCEEF1` |
+| Globo: México / Saudi Arabia / Canada | `#1E3A8A` / `#0F766E` / `#C2410C` (Canada hueco = incoming) | |
+
+### Tipografía
+- **Geist** (400/500/600) para todo el texto. **Geist Mono** (400/500) para etiquetas, metadatos, nav, botones.
+- **Prohibido:** Instrument Serif u otra serif condensada/alargada, letra a mano, Inter/Space Grotesk genéricos.
+- Escala: H1 `clamp(44px, 5.2vw, 76px)` / 600 / tracking `-0.045em` · H2 de sección 44px / 600 / `-0.035em` · títulos de figura 32px / 600 · cuerpo 17–20px / 1.55–1.6 · etiquetas mono 11–13px, `letter-spacing .08–.12em`, MAYÚSCULAS.
+
+### Forma y espacio
+- Contenedor `max-width: 1240px`, padding lateral 32px.
+- Radios: tarjetas 20px, sheet 20px, pills 999px, postal 6px.
+- Sombras solo en hover y overlays: `0 30px 70px -40px rgba(17,19,24,.5)`.
+- Targets táctiles ≥ 44px.
+
+## 4. Arquitectura de la página
+
+Header sticky → **§0 Hero/Abstract** (+ globo) → **franja de KPIs** → **§1 Research** → **§2 Beyond research** (pestañas) → **Postal “Say hola”**.
+
+### 4.1 Header
+`daniela_renée/ preprint v3` a la izquierda (mono). Nav: `§0 abstract · §1 research · §2 beyond · say hola ↗` (este último en `--accent`). Fondo translúcido con blur, borde inferior `--line`.
+
+### 4.2 Hero (§0)
+Dos columnas que se apilan en móvil:
+- **Izquierda:** “Hola!” (Geist 600, ~28px, `--blue`, sin subrayado) → H1 **“I’m Daniela Renée”** (sin punto final) → etiqueta `ABSTRACT` → abstract corto en su voz:
+  > I’m a data science undergraduate from Mexico, passionate about the interdisciplinary applications of statistics and mathematics, especially where they meet biology¹. Right now I’m a Data Science Intern at Pfizer U.S.; next summer, Québec².
+  
+  → `QUESTIONS I’M WORKING ON` (3 preguntas con flecha del color de su proyecto) → pills: **email me** (negra), Scholar, GitHub, LinkedIn → notas al margen (mono 12px): ¹ microbiología “for fun” (enlaza a lens), ² INRS vía Mitacs Globalink, verano 2027.
+- **Derecha:** el **globo** (§6.3), máx. 380px, con 3 botones de país **en una sola línea** (México · Saudi Arabia · Canada) y caption `Fig. 1 · where the research happens…`.
+
+### 4.3 Franja de KPIs
+`<dl>` en grid de 5, borde superior `--ink`: **B.Sc. Data Science** (UDLAP, Puebla) · **2027** (expected graduation) · **9.9 / 10** (GPA) · **Top 15%** (Honors Program) · **Pfizer U.S.** (Data Science Intern). Etiqueta mono arriba, valor 26px/600, nota 13px.
+
+### 4.4 §1 Research
+Solo investigación. Una **fila grande por proyecto**, alternando lado de la ilustración (`row` / `row-reverse`), toda la fila clicable (`<a>` o `<button>` según semántica) → abre la sheet.
+
+Cada fila: panel con tint + ilustración SVG (≈16:10) | texto: `FIG. n · LUGAR` + estado en color, título, una línea, `open fig. n →`.
+
+Orden y contenido (ver `data/research.json`):
+1. **Fig. 2 · KAUST · PREPRINT · UNDER REVIEW**: *Compartmental models with infection-driven immune escape*.
+2. **Fig. 3 · UDLAP · PRESENTED OCT 2026**: *Constructing inter-city road connectivity networks* (con Héctor Maravillo).
+3. **Fig. 4 · UDLAP · HONORS THESIS · ONGOING**: *Optimal pollution control with POMDPs*.
+4. **Fig. 5 · UDLAP · IN PROGRESS**: *Wastewater treatment for the Río Atoyac basin*.
+
+**Ilustraciones:** SIRC = curvas S/I/C con la infección oscilando dentro de una *instability band* sombreada; Atoyac = río con 3 estaciones y barras de calidad del agua; Redes y POMDP = las versiones simples del concepto D (grafo con nodo resaltado; árbol de decisión). Trazo limpio y consistente, `currentColor` = color del proyecto, acentos en `--accent-bright`.
+
+### 4.5 Figure sheet (“pantallita”)
+Overlay modal al abrir una figura:
+- Scrim `rgba(17,19,24,.5)` (es un `<button>` “Close figure”); sheet blanca `max-width: 920px`, scroll interno, radio 20px.
+- Barra superior tipo ventana: nombre de archivo mono (`fig-2_kaust.pdf`) + botón × (44×44).
+- Ilustración grande sobre su tint, **o la demo interactiva** si el proyecto la tiene (§6.4) → metadatos → título 36px → **pregunta de investigación** con borde izquierdo de su color → grid `WHAT I DID` / `METHODS` → pills de links (preprint, code, slides, cite…).
+- Accesibilidad: `role="dialog"`, `aria-modal`, foco atrapado, **Esc cierra**, devolver foco a la fila. URL con hash `#fig-2` para compartir y abrir directo.
+
+### 4.6 §2 Beyond research (pestañas)
+`role="tablist"`; pills negras si están activas. El panel entra con fade-up de 0.4s. Pestañas:
+1. **Side quests**: Colorscore (tarjeta grande con ilustración; etiqueta `BUILD · CSC2025 · 1ST PLACE NATIONALLY, ACCESSIBILITY`). Aquí van las cosas que construye fuera del research.
+2. **Writing & talks**: charla de redes (slides, oct 2026), póster de biorremediación de para-nitrofenol (dos congresos), artículos: algoritmos de ruta más corta, Worldcoin y privacidad biométrica (periódico estudiantil UDLAP), feminización de la IA y asistentes virtuales (revista *Contexto*). Chip de idioma o formato (ES / EN / SLIDES).
+3. **Honors**: lista con año grande en `--blue`: CSC2025 1er lugar nacional, KAUST Applied Mathematics School (2025), beca Fundación Telmex–Telcel (2024–presente), Honors Program UDLAP (top 15%).
+4. **Leadership**: School of Sciences Student Representative (2026–27), presidenta de la Mesa de Data Science (organizó el II Congreso Nacional de Ciencia de Datos, oct 2025), Micron Global Women’s Mentorship (abr 2026), moderadora del panel por el Día Internacional de la Mujer y la Niña en la Ciencia (feb 2026), jueza de ExpoScience (feb 2026).
+5. **Through my lens**: las 5 fotos de `lens/` como polaroids (inclinación leve en hover) con sus captions originales.
+
+*(Updates se eliminó a propósito.)*
+
+### 4.7 Postal final (“Say hola”)
+Reinterpreta la postal del sitio original. Fondo `#F1EFE8`; tarjeta-postal blanca con divisor punteado vertical:
+- **Izquierda:** H2 “Say hola”, línea de agradecimiento (**pendiente: texto de Daniela**), firma *¡gracias!* en `--blue`.
+- **Derecha:** su azulejo de Talavera original (SVG de pétalos, enlazado a “What is Talavera?”) + timbre punteado `--accent` con silueta de México y “MÉXICO”; lista de dirección: Email (con botón **copy** → “copied!”), GitHub, LinkedIn, Scholar.
+- Crédito: `Daniela Renée Ramírez Gutiérrez · Data Science, UDLAP` · `hecho en México`.
+
+Es el **único** lugar donde aparece Talavera.
+
+## 5. Movimiento
+
+| Qué | Cómo |
+|---|---|
+| Reveal al hacer scroll | `@keyframes rise {from{opacity:0; transform:translateY(32px)}}` con `animation-timeline: view(); animation-range: entry 0% entry 38%` dentro de `@supports`. **Fallback:** IntersectionObserver que agrega `.is-in`. El estado final siempre es el estilo base (nada empieza oculto sin JS). |
+| Hover en fila de research | `translateY(-6px)` + sombra; la ilustración escala a 1.05; la flecha avanza 4px. `cubic-bezier(.2,.8,.2,1)`, 0.45s. |
+| Sheet | scrim fade 0.3s; sheet `translateY(18px) scale(.96) → none` 0.42s. |
+| Pestañas | panel fade-up 0.4s. |
+| Polaroids | `rotate(-1.5deg) translateY(-6px)`. |
+| Globo | rotación lenta automática; se detiene al arrastrar; vuelo suave al elegir país. |
+| **Reduced motion** | sin animaciones ni transiciones; globo estático centrado para que se vean los 3 lugares; el vuelo salta directo. Escuchar el `change` del media query. |
+
+## 6. Interacciones
+
+### 6.1 Copy email
+`navigator.clipboard.writeText`, etiqueta “copied!” por 1.8s, con fallback silencioso.
+
+### 6.2 Sheet
+Ver §4.5. Una sola instancia que se llena desde `research.json`.
+
+### 6.3 Globo (`js/globe.js`)
+- `<canvas>` a 2× DPR, proyección **ortográfica**, inclinación ~22°.
+- **Tierra en puntos:** máscara de 72×144 celdas (2.5°) generada de Natural Earth *lowres*, guardada en base64 (`assets/land-mask.txt`, ~1.7 KB). Muestrear con espaciado de longitud ∝ 1/cos(lat) para que los puntos queden uniformes. Opacidad de cada punto según su profundidad.
+- **Pins:** México (UDLAP, 19.05° N, 98.28° W), Saudi Arabia (KAUST, 22.31° N, 39.10° E), Canada (INRS, 46.81° N, 71.21° W, **hueco = incoming**). Las etiquetas muestran **el país**, no la ciudad.
+- **Arcos** de gran círculo (slerp) México→Saudi Arabia (sólido, teal) y México→Canada (punteado, `--accent`). Elevación pequeña (≤ 7%). **Visibilidad calculada sobre el punto sin elevar** y recorte (`clip`) a un círculo apenas mayor que la esfera, para que las líneas no se “buggeen” en el borde.
+- Arrastrar con pointer events (`touch-action: pan-y` para no romper el scroll en móvil); los botones de país hacen *fly-to*.
+- `aria-label` descriptivo; la caption repite la información en texto.
+
+### 6.4 Demos dentro de la sheet (vienen del sitio original)
+Reutiliza el código que **ya existe en el `index.html` actual de `main`**. No lo reinventes: extráelo a módulos y re-estilízalo con los tokens nuevos.
+- **Fig. 2 (SIRC):** el plot interactivo con el slider de *mutation feedback* y la *instability band* sombreada (“Play with the model”). En la sheet reemplaza la ilustración estática; en la fila de §1 se queda la ilustración SVG.
+- **Fig. 3 (redes):** el mapa/red de México donde al hacer clic en una ciudad se dibujan los caminos más cortos (Dijkstra), con su nota “Illustrative network, not the model from the talk”.
+- **Fig. 2 también:** el toggle **cite** del original (BibTeX en un `<pre>` con botón copy).
+- Las demos se inicializan **al abrir** la sheet y se destruyen al cerrarla (sin `requestAnimationFrame` corriendo en segundo plano). Respetan reduced motion: sin animación de dibujo, estado final directo.
+- Controles accesibles: el slider es un `<input type="range">` con `<label>`; la red acepta teclado (Tab entre ciudades, Enter para seleccionar).
+
+## 7. Modelo de contenido
+
+```jsonc
+// data/research.json
+[{
+  "id": "fig-2", "fig": 2, "where": "KAUST", "status": "Preprint · under review",
+  "color": "#0F766E", "tint": "#EAF4F2", "viz": "sirc",
+  "title": "Compartmental models with infection-driven immune escape",
+  "short": "What happens to an epidemic when infection itself drives the mutations that let a pathogen escape immunity?",
+  "question": "How do infection and immunity shape epidemic dynamics?",
+  "did": "…", "methods": ["Compartmental ODEs", "Stability analysis", "Mathematica", "Python"],
+  "links": [{ "label": "preprint", "href": "TODO" }, { "label": "model code", "href": "TODO" }, { "label": "cite", "action": "bibtex" }]
+}]
+```
+`beyond.json` = `{ sideQuests[], writing[], honors[], leadership[], lens[] }`. `places.json` = `[{country, institution, lat, lon, status: "done" | "incoming", when}]`.
+
+**Reglas de contenido:** inglés con toques en español (“Hola!”, “Say hola”, “¡gracias!”, “hecho en México”). Todo lo que hoy es borrador está marcado `TODO` en el JSON para que Daniela lo reescriba con su voz.
+
+## 8. Accesibilidad
+- Texto ≥ 4.5:1 (incluidas las etiquetas mono grises).
+- Controles reales (`<button>`, `<a href>`); nada de `onclick` en `div`.
+- Pestañas con flechas ←/→, `aria-selected`, `aria-controls`.
+- Sheet con foco atrapado y Esc.
+- SVGs decorativos con `aria-hidden`; fotos con `alt` descriptivo.
+- Probar a 375px: hero apilado, botones del globo en una línea (reducir padding si hace falta), filas de research apiladas.
+
+## 9. Rendimiento y SEO
+- Solo Geist y Geist Mono (`display=swap`, preconnect). Sin librerías de JS.
+- Fotos: usar los `lens-*-t.jpg` como miniaturas y los grandes solo en la sheet/lightbox; `loading="lazy"`.
+- Mantener metadatos, OG image, JSON-LD, sitemap y robots. Actualizar la descripción de `<meta>` con el nuevo abstract.
+
+## 10. Qué NO hacer
+- ❌ Serif alargada/condensada (Instrument Serif y similares), letra a mano.
+- ❌ Gradientes decorativos, orbes, grano, retícula hexagonal, “glass”.
+- ❌ Talavera fuera de la postal (nada de franjas ni azulejos girando).
+- ❌ Simulación de partículas / agentes en el hero.
+- ❌ Carrusel para el trabajo.
+- ❌ Inventar datos: fechas, cifras, resultados o citas que no estén en el sitio original o aquí.
+- ❌ Emojis como íconos.
+- ❌ Modo oscuro (por ahora). Quitar el toggle “darkroom” y su CSS.
+
+## 11. Lo que se trae del sitio original
+- ✅ Bio y “Questions I’m working on” (reescritos en el abstract).
+- ✅ Perfil académico → franja de KPIs.
+- ✅ Los 4 proyectos con sus links reales (preprint, model code, analysis repo, slides PDF).
+- ✅ Sharing science → Writing & talks. Honors, liderazgo, Through my lens → pestañas.
+- ✅ La postal “Say hola” con Talavera, timbre de México y copy-email.
+- ✅ SEO, favicons, OG, 404.
+- ✅ Las demos interactivas (slider SIRC, red con Dijkstra) y el toggle de cita → dentro de las sheets de Fig. 2 y Fig. 3 (§6.4).
+- ✅ Links del sitio del congreso y posts de LinkedIn → como links en las tarjetas de Leadership.
+- ❌ **Se van:** modo oscuro “darkroom”, retrato en la página, timeline de Updates, polaroid del hero, retícula hexagonal, orbe, N(μ, σ²) decorativo. (`portrait-daniela.jpg` se queda en el repo porque lo usa la OG image/JSON-LD.)
+
+## 12. Plan de implementación (una fase por sesión de Claude Code)
+1. **Base:** rama `redesign/paper`; separar CSS/JS; tokens; header; contenido a `data/*.json`; HTML semántico con contenido esencial.
+2. **Hero + KPIs + globo.**
+3. **§1 Research:** filas, ilustraciones SVG, sheet (hash routing, foco, Esc) y las demos reales + cite dentro de Fig. 2 y Fig. 3 (§6.4).
+4. **§2 Beyond research:** pestañas y sus 5 paneles.
+5. **Postal final + copy email.**
+6. **Movimiento y reduced motion.**
+7. **QA:** responsive (375 / 768 / 1280 / 1440), contraste, teclado, Lighthouse, links reales, revisar cada `TODO`.
+
+Al terminar cada fase: levantar el servidor local, revisar visualmente y resumir qué cambió. **No hacer commit, push ni merge sin que Daniela lo pida.**
+
+## 13. Abierto / TODO de Daniela
+- [ ] Texto de agradecimiento de la postal, en su voz.
+- [ ] Descripciones cortas y *What I did* de cada proyecto (revisar los borradores).
+- [ ] Links reales: Scholar, preprint, model code, slides, analysis repo.
+- [ ] Confirmar el texto del BibTeX (venue/estado actual del paper).
+- [ ] ¿Otros side quests además de Colorscore?

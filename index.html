@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf8f3">
-<meta name="description" content="Research portfolio of Daniela Renée Ramírez Gutiérrez, a data science student at UDLAP working on mathematical models, environmental systems, and network science.">
+<meta name="theme-color" content="#FBFAF7">
+<meta name="description" content="I’m a data science undergraduate from Mexico, passionate about the interdisciplinary applications of statistics and mathematics, especially where they meet biology. Right now I’m a Data Science Intern at Pfizer U.S.; next summer, Québec.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Daniela Renée Ramírez Gutiérrez — Research Portfolio">
 <meta property="og:description" content="Mathematical models and data-driven methods for biological, environmental, and infrastructure systems.">
@@ -23,7 +23,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nanum+Pen+Script&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,385 +43,10 @@
   ]
 }
 </script>
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
-<style>
-:root{
-  color-scheme:light;
-  --paper:#faf8f3;
-  --surface:#ffffff;
-  --ink:#16181d;
-  --ink-2:#3e4350;
-  --muted:#6b6c72;
-  --line:#e3dfd5;
-  --blue:#2448c9;
-  --orange:#ef5a24;
-  --yellow:#f3c234;
-  --sky:#4fb0e6;
-  --orange-ink:#cf4413;
-  --sky-ink:#1777b3;
-  --yellow-ink:#8a5f00;
-  --blue-ink:#2448c9;
-  --ink-fixed:#16181d;
-  --inset:#fcfbf8;
-  --print:#fdfcf9;
-  --link:#2448c9;
-  --link-soft:rgba(36,72,201,.3);
-  --on-link:#fff;
-  --hex-opacity:.22;
-  --tape-blend:multiply;
-  --lamp:transparent;
-  --lamp-glow:none;
-  --orb:linear-gradient(140deg,rgba(243,194,52,.72) 5%,rgba(239,90,36,.6) 50%,rgba(236,128,96,.48) 92%);
-  --sans:'Schibsted Grotesk',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'DM Mono',ui-monospace,'SFMono-Regular',monospace;
-  --hand:'Nanum Pen Script','Bradley Hand',cursive;
-  --max:1160px;
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .26 0 0 0 0 .2 0 0 0 .22 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  --grid:linear-gradient(rgba(22,24,29,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(22,24,29,.06) 1px,transparent 1px);
-  --hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='24.249' viewBox='0 0 42 24.249'%3E%3Cpath d='M0 12.124 7 0h14l7 12.124L21 24.249H7zM28 12.124h14' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
-}
-:root[data-theme="dark"]{--paper:#14100d;--surface:#1e1814;--inset:#18130f;--print:#f2e7d8;--ink:#f4ecdf;--ink-2:#cdc2b2;--muted:#9a8f80;--line:#3a3028;--link:#ffa46b;--link-soft:rgba(255,164,107,.35);--on-link:#14100d;--blue-ink:#9db1f7;--orange-ink:#ff8552;--sky-ink:#74c5f1;--yellow-ink:#f0c64f;--hex-opacity:.17;--tape-blend:normal;--lamp:var(--orange);--lamp-glow:0 0 0 3px rgba(239,90,36,.22),0 0 12px rgba(239,90,36,.8);--orb:linear-gradient(140deg,rgba(255,170,80,.5) 5%,rgba(236,70,36,.55) 50%,rgba(180,36,30,.45) 92%);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .78 0 0 0 .16 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");--grid:linear-gradient(rgba(244,236,223,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(244,236,223,.08) 1px,transparent 1px);color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--paper)}
-body{margin:0;background-color:var(--paper);background-image:var(--grain);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
-a{color:inherit}
-a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
-img,svg{max-width:100%}
-h1,h2,h3{text-wrap:balance}
-.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
-.sr-defs{position:absolute;width:0;height:0;overflow:hidden}
-.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.nowrap{white-space:nowrap}
-
-.masthead{position:relative;isolation:isolate;padding:24px 0 20px;overflow-x:hidden;overflow-x:clip}
-.masthead::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--hex-opacity);background:linear-gradient(115deg,var(--blue) 8%,var(--sky) 40%,var(--yellow) 62%,var(--orange) 86%);-webkit-mask-image:var(--hex),linear-gradient(#000 30%,transparent 90%);-webkit-mask-size:42px 24.249px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;-webkit-mask-composite:source-in;mask-image:var(--hex),linear-gradient(#000 30%,transparent 90%);mask-size:42px 24.249px,100% 100%;mask-repeat:repeat,no-repeat;mask-composite:intersect}
-.topbar{display:flex;align-items:baseline;gap:22px}
-.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:700 18px/1 var(--sans);letter-spacing:-.02em}
-.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--orange)}
-.nav{display:flex;flex-wrap:wrap;gap:0 .32em;margin-left:auto;font:500 15px/1.4 var(--sans)}
-.nav a{color:var(--muted);text-decoration:none;transition:color .2s ease}
-.nav a:hover{color:var(--ink)}
-.nav a:not(:last-child)::after{content:","}
-
-.hero{--h1:clamp(42px,8vw,104px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px 56px;align-items:start;padding-top:64px}
-.hero-title{grid-column:1/-1}
-.eyebrow{margin:0 0 18px;color:var(--ink-2);font:500 15px/1.2 var(--sans)}
-h1{margin:0;font:800 var(--h1)/.9 var(--sans);letter-spacing:-.05em}
-h1 .line{display:block}
-h1 .line--sub{margin-top:.2em;color:var(--ink-2);font-size:.46em;font-weight:500;letter-spacing:-.03em}
-.intro{padding-top:8px}
-.lede{max-width:52ch;margin:0;color:var(--ink-2);font-size:18.5px;line-height:1.6}
-.lede strong{color:var(--ink);font-weight:700}
-.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;max-width:560px;margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line)}
-.meta-grid div{min-width:0}
-.meta-grid dt{color:var(--muted);font:500 13px/1.3 var(--sans)}
-.meta-grid dd{margin:4px 0 0;font:500 16px/1.4 var(--sans)}
-.contact-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font:600 14.5px/1 var(--sans);transition:background-color .18s ease,color .18s ease,border-color .18s ease}
-.btn--primary{background:var(--ink);color:var(--paper)}
-.btn:hover{background:var(--link);border-color:var(--link);color:var(--on-link)}
-
-.collage{position:relative;justify-self:center;width:100%;max-width:460px;height:480px;margin-top:calc(var(--h1) * -.51 - 40px)}
-.orb{position:absolute;z-index:0;inset:30px -20px 38px 2px;pointer-events:none;rotate:-8deg;border-radius:47% 53% 58% 42%/52% 44% 56% 48%;background:var(--orb);-webkit-mask-image:radial-gradient(closest-side,#000 44%,transparent 100%);mask-image:radial-gradient(closest-side,#000 44%,transparent 100%);filter:blur(12px)}
-.polaroid{position:absolute;top:8px;right:6px;z-index:2;width:204px;margin:0;padding:12px 12px 52px;background:var(--print);box-shadow:0 1px 1px rgba(22,24,29,.08),0 14px 30px rgba(22,24,29,.16);rotate:3deg;transition:transform .35s cubic-bezier(.3,.7,.3,1.4),box-shadow .35s ease}
-.polaroid-photo{position:relative;aspect-ratio:1;overflow:hidden;background:#2a2d33}
-.polaroid-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(1) contrast(1.03) saturate(.95) sepia(0) blur(0);transform:scale(1.08);transform-origin:50% 38%;transition:filter 2.6s cubic-bezier(.3,.1,.3,1) .4s}
-.polaroid-photo::before{content:"";position:absolute;inset:0;z-index:1;background:#e6e1d2;opacity:0;pointer-events:none;transition:opacity 2.2s cubic-bezier(.3,.1,.3,1) .4s}
-.polaroid.developing .polaroid-photo img{filter:brightness(1.3) contrast(.5) saturate(0) sepia(.35) blur(1.5px)}
-.polaroid.developing .polaroid-photo::before{opacity:.92}
-.polaroid.no-anim .polaroid-photo img,.polaroid.no-anim .polaroid-photo::before{transition:none}
-.polaroid-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(140deg,rgba(255,255,255,.16),transparent 38%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),inset 0 0 16px rgba(0,0,0,.12)}
-.polaroid .tape{top:-12px;left:50%;margin-left:-46px;rotate:-4deg}
-.tape{position:absolute;z-index:4;width:92px;height:26px;pointer-events:none;background-color:rgba(79,176,230,.5);background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.25) 0 4px,transparent 4px 9px);clip-path:polygon(0 12%,4% 0,96% 0,100% 14%,97% 32%,100% 50%,97% 68%,100% 86%,96% 100%,4% 100%,0 88%,3% 70%,0 52%,3% 34%);mix-blend-mode:var(--tape-blend)}
-.stamp{--s:12px;width:120px;height:144px;padding:8px;background:radial-gradient(circle at center,transparent 3.6px,var(--print) 4.1px) calc(var(--s)/-2) calc(var(--s)/-2)/var(--s) var(--s);filter:drop-shadow(0 4px 7px rgba(22,24,29,.16))}
-.stamp-inner{height:100%;background:var(--print);border:1px solid rgba(36,72,201,.28);color:var(--blue)}
-.stamp-inner svg{display:block;width:100%;height:100%}
-.stamp-text{font:500 10px var(--mono);letter-spacing:1.5px}
-.collage .stamp{position:absolute;top:34px;left:30px;z-index:1;rotate:-7deg;transition:transform .35s cubic-bezier(.3,.7,.3,1.4)}
-.note{position:absolute;left:0;bottom:0;z-index:3;width:310px;color:var(--ink-fixed);filter:drop-shadow(0 10px 14px rgba(22,24,29,.14));rotate:-1.4deg;transition:transform .35s cubic-bezier(.3,.7,.3,1.4)}
-.collage .stamp:hover{z-index:6;transform:translateY(-5px) rotate(5deg)}
-.polaroid:hover{z-index:6;transform:translateY(-6px) rotate(-3deg);box-shadow:0 2px 2px rgba(22,24,29,.08),0 22px 40px rgba(22,24,29,.22)}
-.note:hover{z-index:6;transform:translateY(-4px) rotate(1.4deg)}
-.note-paper{padding:30px 24px 18px;background-color:var(--print);background-image:linear-gradient(transparent 27px,rgba(36,72,201,.16) 27px);background-size:100% 28px;background-position:0 30px;clip-path:polygon(0 3%,5% 0,11% 2.4%,18% .4%,26% 2.6%,33% .2%,41% 2%,49% .3%,57% 2.5%,64% .5%,72% 2.2%,80% 0,88% 2.4%,94% .6%,100% 2%,100% 100%,0 100%)}
-.note-title{margin:0;color:var(--blue);font:400 34px/28px var(--hand)}
-.note ul{margin:0;padding:0;list-style:none}
-.note li{position:relative;margin:0;padding-left:22px;font-size:15px;line-height:28px}
-.note li::before{content:"→";position:absolute;left:0;color:var(--orange)}
-.paperclip{position:absolute;top:-18px;left:26px;z-index:1;width:22px;height:62px;color:#6f7686}
-
-.record{margin-top:76px}
-.record dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1.5px solid var(--ink)}
-.record dl div{min-width:0;padding:16px 24px 4px 0}
-.record dt{color:var(--muted);font:500 13px/1.3 var(--sans)}
-.record dd{margin:6px 0 0;font:600 22px/1.2 var(--sans);letter-spacing:-.02em}
-
-.section{padding-top:120px;scroll-margin-top:68px}
-.record + .section{padding-top:96px}
-.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 40px;align-items:end;margin-bottom:48px;padding-top:18px;border-top:1.5px solid var(--ink)}
-h2{margin:0;font:700 clamp(36px,4.8vw,58px)/1 var(--sans);letter-spacing:-.045em}
-.section-note{justify-self:end;max-width:44ch;margin:0;color:var(--ink-2);font-size:17px}
-
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 26px;padding-top:32px}
-.project{--c:var(--orange);--c-ink:var(--orange-ink);--c-on:var(--ink-fixed);--halo:#f59a74;position:relative;display:flex;flex-direction:column;min-width:0;padding:22px 28px 28px;background:var(--surface);border:1px solid var(--line);border-radius:0 14px 14px 14px;transition:box-shadow .45s ease}
-.project--sky{--c:var(--sky);--c-ink:var(--sky-ink);--halo:var(--sky)}
-.project--yellow{--c:var(--yellow);--c-ink:var(--yellow-ink);--halo:var(--yellow)}
-.project--blue{--c:var(--blue);--c-ink:var(--blue-ink);--c-on:#fff;--halo:#93aaf3}
-.tab{position:absolute;bottom:100%;left:-1px;max-width:calc(100% - 32px);margin:0;padding:8px 16px 7px;overflow:hidden;background:var(--c);color:var(--c-on);border-radius:10px 10px 0 0;font:500 12.5px/1.2 var(--mono);white-space:nowrap;text-overflow:ellipsis;transition:padding-top .25s ease}
-.project-top{display:flex;justify-content:flex-end}
-.status{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font:500 12.5px/1 var(--mono)}
-.status::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c-ink)}
-.status--ongoing::before{background:transparent;border:2px solid var(--c-ink)}
-.fig{margin:16px 0 24px;padding:14px;background-color:var(--inset);background-image:var(--grid);background-size:16px 16px;border:1px solid var(--line);border-radius:8px}
-.project:hover,.project:focus-within{box-shadow:0 18px 60px -12px color-mix(in srgb,var(--halo) 50%,transparent),0 0 36px -6px color-mix(in srgb,var(--halo) 30%,transparent)}
-.project:hover .tab,.project:focus-within .tab{padding-top:11px}
-.fig svg{display:block;width:100%;height:180px;color:var(--c-ink);overflow:visible}
-.fig .lbl{fill:var(--c-ink);font:400 26px var(--hand)}
-.project h3{margin:0;font:600 clamp(22px,2.1vw,26px)/1.18 var(--sans);letter-spacing:-.025em}
-.affiliation{margin:10px 0 14px;color:var(--muted);font-size:14.5px;line-height:1.5}
-.description{margin:0;color:var(--ink-2);font-size:16px}
-.tags{display:flex;flex-wrap:wrap;margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font:400 12.5px/1.6 var(--mono)}
-.tags li:not(:last-child)::after{content:"/";margin:0 .6em}
-.project-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:auto;padding-top:22px}
-.ink-link{color:var(--link);font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:var(--link-soft);text-decoration-thickness:1.5px;text-underline-offset:4px;transition:text-decoration-color .2s ease}
-.ink-link:hover{text-decoration-color:var(--link)}
-
-.clippings{margin:0;padding:0;list-style:none}
-.clipping{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
-.clipping:first-child{padding-top:4px}
-.clipping > span{min-width:0}
-.clip-type{display:flex;align-items:center;gap:9px;color:var(--muted);font:500 12.5px/1.35 var(--mono)}
-.clip-type::before{content:"";flex:none;width:9px;height:9px;border-radius:2px;background:var(--c,var(--orange))}
-.clip-title{display:block;font:600 21px/1.3 var(--sans);letter-spacing:-.02em}
-.clip-gist{display:block;margin-top:6px;color:var(--ink-2);font-size:15.5px;line-height:1.5}
-.clip-meta{display:block;margin-top:5px;color:var(--muted);font-size:14px;line-height:1.5}
-
-.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
-.ticket{--notch:50px;--c:var(--orange);position:relative;min-width:0;background:var(--surface);border:1px solid var(--line);-webkit-mask:radial-gradient(circle 10px at 0 var(--notch),#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 10px at 100% var(--notch),#0000 96%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 10px at 0 var(--notch),#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 10px at 100% var(--notch),#0000 96%,#000) 100% 0/51% 100% no-repeat}
-.ticket--yellow{--c:var(--yellow)}
-.ticket--sky{--c:var(--sky)}
-.ticket-band{display:flex;justify-content:space-between;align-items:center;gap:12px;height:var(--notch);padding:0 22px;background:var(--c);border-bottom:2px dashed rgba(22,24,29,.3);color:var(--ink-fixed);font:500 12.5px/1.2 var(--mono)}
-.ticket-body{padding:20px 22px 24px}
-.ticket h3{margin:0 0 10px;font:600 22px/1.2 var(--sans);letter-spacing:-.025em}
-.ticket p{margin:0;color:var(--ink-2);font-size:15.5px}
-.ticket .meta{margin-top:14px;color:var(--muted);font:400 12.5px/1.5 var(--mono)}
-.ticket .ink-link{display:inline-block;margin-top:14px;font-size:14.5px}
-.ticket-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
-.ticket-links .ink-link{margin-top:0}
-
-.log{margin:0;padding:0;list-style:none}
-.log li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
-.log li:first-child{padding-top:4px}
-.log time{color:var(--ink-2);font:500 13px/1.75 var(--mono)}
-.log-entry{min-width:0}
-.log-entry p{margin:0;font-size:17px;line-height:1.6}
-.log-entry .ink-link{display:inline-block;margin-top:6px;font-size:14.5px}
-.log-wrap{position:relative}
-.log-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.log-line path{fill:none;stroke:var(--blue-ink);stroke-width:2.2;stroke-linecap:round}
-.has-line .log li{grid-template-columns:152px 28px minmax(0,1fr);gap:0 12px;padding-bottom:0;border-bottom:0}
-.has-line .log-entry{padding-bottom:20px;border-bottom:1px solid var(--line)}
-.log-pin{position:relative;z-index:1;justify-self:center;width:12px;height:12px;margin-top:5px;border:2px solid var(--blue-ink);border-radius:50%;background:var(--paper);transition:background-color .25s ease,scale .35s cubic-bezier(.3,1.6,.5,1)}
-.log li.is-on .log-pin{background:var(--orange);scale:1.2}
-.is-live .log time,.is-live .log-entry p,.is-live .log-entry .ink-link{transition:opacity .5s ease,translate .5s ease}
-.is-live .log li:not(.is-on) time{opacity:.4}
-.is-live .log li:not(.is-on) .log-entry p,.is-live .log li:not(.is-on) .log-entry .ink-link{opacity:.25;translate:10px 0}
-
-.contact{padding:120px 0 40px}
-.contact .wrap{position:relative}
-.postcard{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:40px;padding:40px 42px 38px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
-.postcard-msg{position:relative;align-self:end}
-.postcard-msg h2{font-size:clamp(40px,5vw,60px)}
-.postcard-sign{margin:14px 0 0;color:var(--link);font:400 42px/1 var(--hand);rotate:-3deg;transform-origin:left}
-.postcard-divider{background:var(--line)}
-.postcard-addr{position:relative;min-width:0;padding-top:132px}
-.postcard-addr .stamp{position:absolute;top:0;right:0;width:96px;height:120px;rotate:4deg;transition:rotate .35s cubic-bezier(.3,.7,.3,1.4),translate .35s cubic-bezier(.3,.7,.3,1.4)}
-.postcard-addr .stamp:hover{rotate:-2deg;translate:0 -4px}
-.tile{position:absolute;top:22px;right:84px;width:88px;height:88px;rotate:-8deg;filter:drop-shadow(0 4px 6px rgba(22,24,29,.16));transition:rotate .35s cubic-bezier(.3,.7,.3,1.4),scale .35s cubic-bezier(.3,.7,.3,1.4)}
-.tile:hover{rotate:3deg;scale:1.06}
-.tile svg{display:block;width:100%;height:100%}
-.tile .tal-petals,.tile .tal-leaves,.tile .tal-center{transform-box:view-box;transform-origin:50px 50px;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
-.tile .tal-center{transition-delay:.12s}
-.tile .tal-leaves{transition-delay:.28s}
-.tile.pre-bloom .tal-petals{transform:scale(.45) rotate(-35deg);opacity:.2}
-.tile.pre-bloom .tal-center{transform:scale(.4);opacity:.4}
-.tile.pre-bloom .tal-leaves{transform:scale(.3) rotate(25deg);opacity:0}
-.dj-ring{transform-box:fill-box;transform-origin:center;animation:dj-ring 1.3s ease-out 2 forwards;pointer-events:none}
-@keyframes dj-ring{from{transform:scale(1);opacity:.85}to{transform:scale(3.6);opacity:0}}
-.address{margin:0;padding:0;list-style:none}
-.address li{display:flex;align-items:baseline;gap:14px;padding:12px 0 8px;border-bottom:1px solid var(--line)}
-.address .label{flex:none;width:78px;color:var(--muted);font:500 12.5px/1 var(--mono)}
-.address a{min-width:0;font-size:16px;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--link),var(--link)) left bottom/0 1.5px no-repeat;transition:background-size .25s ease,color .2s ease}
-.address a:hover{color:var(--link);background-size:100% 1.5px}
-.colophon{margin:34px 0 0;color:var(--muted);text-align:center;font:400 12.5px/1.5 var(--mono)}
-.model-toggle{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:-6px 0 22px;padding:7px 13px;border:1px dashed var(--c-ink);border-radius:999px;background:none;color:var(--c-ink);font:500 12.5px/1 var(--mono);cursor:pointer;transition:background-color .2s ease}
-.model-toggle:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
-.model-toggle:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-.model{margin:16px 0 18px;padding:14px 14px 12px;background:var(--inset);border:1px solid var(--line);border-radius:8px}
-.model[hidden]{display:none}
-.model-chart{display:block;width:100%;height:auto;color:var(--c-ink)}
-.model-chart text{fill:var(--muted);font:500 11px var(--mono)}
-.model-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 0;color:var(--muted);font:500 11.5px/1.3 var(--mono)}
-.model-legend span::before{content:"";display:inline-block;width:18px;margin-right:6px;vertical-align:middle;border-top:2.5px solid var(--c-ink)}
-.model-legend .sirc::before{border-top:2px dashed var(--muted)}
-.eps{margin-top:14px}
-.eps label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 14px/1.3 var(--sans)}
-.eps output{color:var(--c-ink);font:500 13px var(--mono)}
-.eps input{display:block;width:100%;height:22px;margin:8px 0 0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
-.eps input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line) 0 31.7%,color-mix(in srgb,var(--orange) 40%,transparent) 31.7% 79.4%,var(--line) 79.4%)}
-.eps input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line) 0 31.7%,color-mix(in srgb,var(--orange) 40%,transparent) 31.7% 79.4%,var(--line) 79.4%)}
-.eps input::-webkit-slider-thumb{width:18px;height:18px;margin-top:-6px;border:3px solid var(--surface);border-radius:50%;background:var(--c-ink);box-shadow:0 1px 4px rgba(22,24,29,.35);-webkit-appearance:none;appearance:none}
-.eps input::-moz-range-thumb{width:12px;height:12px;border:3px solid var(--surface);border-radius:50%;background:var(--c-ink);box-shadow:0 1px 4px rgba(22,24,29,.35)}
-.eps input:focus-visible{outline:2px solid var(--link);outline-offset:4px;border-radius:4px}
-.eps-scale{position:relative;height:16px;margin:2px 9px 0;color:var(--muted);font:500 11px/1 var(--mono)}
-.eps-scale span{position:absolute;top:0;translate:-50% 0}
-.model-status{margin:10px 0 0;color:var(--ink-2);font-size:14.5px}
-.model-note{margin:8px 0 0;color:var(--muted);font:400 12px/1.55 var(--mono)}
-
-.lens-strip{position:absolute;z-index:0;top:-48px;left:40px;padding:0;border:0;background:none;cursor:pointer;rotate:-5deg;transition:translate .45s cubic-bezier(.3,.7,.3,1.3),rotate .45s cubic-bezier(.3,.7,.3,1.3)}
-.lens-strip:hover,.lens-strip:focus-visible{translate:6px -18px;rotate:-2deg}
-.lens-strip:focus-visible{outline:2px solid var(--link);outline-offset:4px}
-.negative{display:flex;gap:6px;padding:15px 8px;border-radius:3px;background-color:#5a301a;background-image:radial-gradient(circle at 50% 50%,var(--paper) 0 2.2px,transparent 2.7px),radial-gradient(circle at 50% 50%,var(--paper) 0 2.2px,transparent 2.7px);background-size:12px 10px,12px 10px;background-position:3px 2px,3px calc(100% - 2px);background-repeat:repeat-x;box-shadow:0 10px 22px -12px rgba(22,24,29,.55)}
-.negative img{display:block;width:62px;height:auto;aspect-ratio:3/2;border-radius:1px;filter:invert(1) sepia(.7) saturate(2.2) hue-rotate(-16deg) contrast(1.12) brightness(.74)}
-.lens-note{position:absolute;z-index:0;top:-62px;left:404px;display:flex;align-items:flex-start;gap:4px;color:var(--link);font:400 28px/1 var(--hand);white-space:nowrap;rotate:-4deg;pointer-events:none}
-.lens-note svg{flex:none;width:44px;height:30px;margin-top:6px}
-.lens{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px 16px;background:rgba(22,24,29,.72)}
-.lens[hidden]{display:none}
-html.lens-open{overflow:hidden}
-.lens-sheet{width:min(1040px,100%);max-height:100%;overflow:auto;padding:22px 22px 26px;background:#1c1510;border-radius:6px;color:#efe7da;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
-.lens-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
-.lens-head h2{margin:0;color:#fff;font:700 28px/1.1 var(--sans);letter-spacing:-.03em}
-.lens-close{padding:7px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:none;color:#fff;font:500 13px/1 var(--mono);cursor:pointer}
-.lens-close:hover{background:rgba(255,255,255,.1)}
-.lens-close:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
-.lens-frames{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:22px 18px}
-.lens-frame{display:table;margin:0}
-.lens-frame img{display:block;width:auto;height:auto;max-width:100%;max-height:min(46vh,360px);border:6px solid #0e0a07;filter:invert(0) sepia(0) saturate(1) hue-rotate(0deg) contrast(1) brightness(1);transition:filter 2.4s cubic-bezier(.3,.1,.3,1)}
-.lens-frame:nth-child(2) img{transition-delay:.2s}
-.lens-frame:nth-child(3) img{transition-delay:.4s}
-.lens-frame:nth-child(4) img{transition-delay:.6s}
-.lens-frame:nth-child(5) img{transition-delay:.8s}
-.lens.is-developing .lens-frame img{filter:invert(1) sepia(.7) saturate(2.2) hue-rotate(-16deg) contrast(1.12) brightness(.74)}
-.lens.no-anim .lens-frame img{transition:none}
-.lens-frame figcaption{display:table-caption;caption-side:bottom;padding-top:8px;color:#efe7da;font-size:14.5px;line-height:1.45}
-.lens-frame figcaption span{display:block;margin-bottom:2px;color:#b8ab98;font:500 11.5px/1.2 var(--mono)}
-
-.m-sirc{stroke:var(--muted)}
-.tile svg>rect:first-of-type{fill:var(--print)}
-main:focus{outline:none}
-.skip{position:absolute;left:16px;top:-64px;z-index:60;padding:10px 14px;border-radius:6px;background:var(--ink);color:var(--paper);font:600 14px/1 var(--sans);text-decoration:none}
-.skip:focus{top:12px}
-.theme-toggle{display:inline-flex;align-items:center;gap:8px;padding:6px 11px 6px 9px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink-2);font:500 12.5px/1 var(--mono);cursor:pointer;transition:border-color .2s ease,color .2s ease}
-.theme-toggle:hover{border-color:var(--ink-2);color:var(--ink)}
-.theme-toggle:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-.theme-dot{flex:none;width:9px;height:9px;border:2px solid var(--orange-ink);border-radius:50%;background:var(--lamp);box-shadow:var(--lamp-glow);transition:background-color .3s ease,box-shadow .3s ease}
-.dock{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);translate:0 -110%;visibility:hidden;transition:translate .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
-.dock.is-on{translate:none;visibility:visible;transition:translate .35s cubic-bezier(.2,.7,.2,1)}
-.dock-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;height:48px}
-.dock .brand{font-size:15px}
-.dock-links{display:flex;align-items:center;gap:22px;font:500 14px/1 var(--sans)}
-.dock-links a{position:relative;padding:8px 0;color:var(--muted);text-decoration:none;transition:color .2s ease}
-.dock-links a:hover,.dock-links a[aria-current]{color:var(--ink)}
-.dock-links a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:1px;background:var(--orange)}
-.project--blue .fig svg{height:230px}
-.map-marker{stroke:var(--orange)}
-.map-label{fill:var(--ink);font:600 22px var(--sans);paint-order:stroke;stroke:var(--inset);stroke-width:6px;stroke-linejoin:round;pointer-events:none}
-.map-note{margin:-10px 0 20px;color:var(--muted);font:400 12px/1.5 var(--mono)}
-.map-note[hidden]{display:none}
-.link-btn{padding:0;border:0;background:none;font-family:inherit;line-height:inherit;cursor:pointer}
-.link-btn:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
-.cite-box{margin-top:14px;padding:12px 14px;background:var(--inset);border:1px solid var(--line);border-radius:8px}
-.cite-box[hidden]{display:none}
-.cite-box pre{margin:0 0 10px;color:var(--ink-2);font:400 12px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
-.copy-btn{flex:none;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink-2);font:500 12px/1 var(--mono);cursor:pointer;transition:border-color .2s ease,color .2s ease}
-.copy-btn:hover{border-color:var(--ink-2);color:var(--ink)}
-.copy-btn:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-.addr-row{display:flex;flex:1;justify-content:space-between;align-items:baseline;gap:10px;min-width:0}
-
-.js [data-reveal]{opacity:0;translate:0 18px;transition:opacity .7s ease,translate .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.js [data-reveal].is-in{opacity:1;translate:none}
-.js .collage [data-reveal]{transition:opacity .7s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.3,.7,.3,1.4),box-shadow .35s ease;transition-delay:var(--d,0s),var(--d,0s),0s,0s}
-
-@media (max-width:1060px){
-  .hero{grid-template-columns:1fr;gap:56px}
-  .collage{margin-top:0}
-}
-@media (max-width:1000px){
-  .tickets{grid-template-columns:1fr;max-width:620px}
-}
-@media (max-width:820px){
-  .projects{grid-template-columns:1fr}
-  .record dl{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .section{padding-top:90px}
-  .section-head{grid-template-columns:1fr}
-  .section-note{justify-self:start}
-  .clipping{grid-template-columns:minmax(0,1fr) auto;gap:8px 18px}
-  .clip-type{grid-column:1/-1}
-  .postcard{grid-template-columns:1fr;gap:28px}
-  .postcard-divider{height:1px}
-  .postcard-msg{align-self:start;padding-right:110px}
-  .postcard-addr{padding-top:0}
-  .postcard-addr .stamp{top:auto;bottom:calc(100% + 30px)}
-  .tile{top:auto;bottom:calc(100% + 26px);right:80px;width:76px;height:76px}
-}
-@media (max-width:640px){
-  .wrap{width:calc(100% - 32px)}
-  .topbar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 12px}
-  .nav{grid-column:1/-1;grid-row:2;margin-left:0;font-size:14px}
-  .dock .brand,.dock .theme-toggle{display:none}
-  .dock-links{justify-content:space-between;gap:10px;width:100%;font-size:13.5px}
-  .project--blue .fig svg{height:190px}
-  .hero{padding-top:44px}
-  .lede{font-size:17px}
-  .meta-grid{grid-template-columns:1fr}
-  .record dd{font-size:19px}
-  .project{padding:20px 20px 24px}
-  .fig svg{height:150px}
-  .log li{grid-template-columns:84px minmax(0,1fr);gap:14px}
-  .has-line .log li{grid-template-columns:78px 18px minmax(0,1fr);gap:0 8px}
-  .log time{font-size:12px}
-  .log-entry p{font-size:16px}
-  .postcard{padding:30px 22px 26px}
-  .contact{padding-top:90px}
-  .lens-strip{left:18px;top:-38px}
-  .negative img{width:46px}
-  .lens-note{left:26px;top:-84px;font-size:24px}
-  .lens-note svg{width:34px;height:24px;margin-top:8px;rotate:-55deg}
-}
-@media (max-width:540px){
-  .collage{display:grid;grid-template-columns:1fr 1fr;gap:26px 10px;align-items:start;height:auto;max-width:400px}
-  .orb{inset:20px -10px 40% 0}
-  .polaroid,.collage .stamp,.note{position:relative;inset:auto}
-  .polaroid{grid-column:2;grid-row:1;justify-self:end;width:100%;max-width:168px;padding:10px 10px 42px}
-  .collage .stamp{grid-column:1;grid-row:1;justify-self:center;margin-top:44px}
-  .note{grid-column:1/-1;width:100%}
-  .clipping{grid-template-columns:1fr}
-  .postcard-msg{padding-right:116px}
-  .postcard-addr .stamp{right:-6px;width:72px;height:96px}
-  .tile{right:52px;width:56px;height:56px}
-  .address li{flex-direction:column;gap:4px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js [data-reveal]{opacity:1;translate:none;transition:none}
-  .btn,.nav a,.address a,.ink-link,.project,.tab,.postcard-addr .stamp,.tile,.js .collage [data-reveal],.collage .stamp,.polaroid,.note,.lens-strip,.lens-frame img,.model-toggle,.dock,.dock.is-on,.theme-toggle,.theme-dot,.copy-btn{transition:none}
-}
-</style>
+<script src="js/site.js" defer></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<nav class="dock" aria-label="Section navigation" inert>
-  <div class="wrap dock-inner">
-    <a class="brand" href="#top" aria-label="Daniela Renée, back to top">Daniela Renée</a>
-    <div class="dock-links">
-      <a href="#research">Research</a>
-      <a href="#writing">Writing</a>
-      <a href="#honors">Honors</a>
-      <a href="#updates">Updates</a>
-      <a href="#contact">Contact</a>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Darkroom mode"><span class="theme-dot" aria-hidden="true"></span><span class="theme-label">darkroom</span></button>
-    </div>
-  </div>
-</nav>
 <svg class="sr-defs" aria-hidden="true" focusable="false">
   <defs>
     <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
@@ -433,375 +59,138 @@ main:focus{outline:none}
   </defs>
 </svg>
 
-<header class="masthead">
-  <div class="wrap topbar">
-    <a class="brand" href="#top" aria-label="Daniela Renée, home">Daniela Renée</a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#research">Research</a>
-      <a href="#writing">Writing</a>
-      <a href="#honors">Honors</a>
-      <a href="#updates">Updates</a>
-      <a href="#contact">Contact</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Daniela Renée, back to top"><span class="brand-handle">daniela_renée/</span><span class="brand-version">preprint v3</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#abstract"><span class="sec">§0</span> <span class="nav-word">abstract</span></a>
+      <a href="#research"><span class="sec">§1</span> <span class="nav-word">research</span></a>
+      <a href="#beyond"><span class="sec">§2</span> <span class="nav-word">beyond</span></a>
+      <a class="nav-hola" href="#hola">say hola <span aria-hidden="true">↗</span></a>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Darkroom mode"><span class="theme-dot" aria-hidden="true"></span><span class="theme-label">darkroom</span></button>
-  </div>
-
-  <div class="wrap hero" id="top">
-    <div class="hero-title">
-      <p class="eyebrow" data-reveal>Personal portfolio</p>
-      <h1 data-reveal style="--d:.08s"><span class="line">Daniela Renée</span><span class="line line--sub">Ramírez Gutiérrez</span></h1>
-    </div>
-    <div class="intro">
-      <p class="lede" data-reveal style="--d:.16s">I’m a <strong>data science</strong> undergraduate from Mexico, passionate about the interdisciplinary applications of statistics and mathematics. I’m especially interested in questions that cross different areas of biology. My ongoing projects span epidemic models, environmental research, networks, and laboratory data analysis.</p>
-      <dl class="meta-grid" data-reveal style="--d:.22s">
-        <div><dt>Currently</dt><dd>Data Science Intern, Pfizer U.S.</dd></div>
-        <div><dt>Interests</dt><dd>Mathematical modeling, biostatistics, environment</dd></div>
-      </dl>
-      <div class="contact-row" data-reveal style="--d:.28s">
-        <a class="btn btn--primary" href="mailto:danielarenee.ram@gmail.com">Email Daniela <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="https://scholar.google.com/citations?user=3csJ9rwAAAAJ" target="_blank" rel="noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="https://github.com/danielarenee" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="https://www.linkedin.com/in/danielarenee/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-
-    <div class="collage">
-      <div class="orb" aria-hidden="true"></div>
-      <div class="stamp" aria-hidden="true" data-reveal style="--d:.3s">
-        <div class="stamp-inner">
-          <svg viewBox="0 0 100 124">
-            <g fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1">
-              <rect x="14" y="80" width="8" height="4"/><rect x="22" y="73" width="8" height="11"/><rect x="30" y="59" width="8" height="25"/><rect x="38" y="43" width="8" height="41"/><rect x="46" y="36" width="8" height="48"/><rect x="54" y="43" width="8" height="41"/><rect x="62" y="59" width="8" height="25"/><rect x="70" y="73" width="8" height="11"/><rect x="78" y="80" width="8" height="4"/>
-            </g>
-            <path d="M50 34V84" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
-            <path d="M8 84H92" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M8 83C20 83 28 78 34 66 40 52 44 32 50 32 56 32 60 52 66 66 72 78 80 83 92 83" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--orange)"/>
-            <text class="stamp-text" x="50" y="106" text-anchor="middle" fill="currentColor">N(μ, σ²)</text>
-          </svg>
-        </div>
-      </div>
-      <figure class="polaroid" data-reveal style="--d:.38s">
-        <span class="tape" aria-hidden="true"></span>
-        <div class="polaroid-photo"><img src="portrait-daniela.jpg" alt="Portrait of Daniela" width="635" height="958" fetchpriority="high" decoding="async"></div>
-      </figure>
-      <aside class="note" aria-labelledby="questions-title" data-reveal style="--d:.46s">
-        <svg class="paperclip" viewBox="0 0 22 62" aria-hidden="true"><path d="M8 16V48a5.5 5.5 0 0 0 11 0V9A6.5 6.5 0 0 0 6 9v42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        <div class="note-paper">
-          <h2 class="note-title" id="questions-title">Questions I’m working on</h2>
-          <ul>
-            <li>How do infection and immunity shape epidemic dynamics?</li>
-            <li>How can data and models guide environmental decisions?</li>
-            <li>How can large transport networks be represented efficiently?</li>
-          </ul>
-        </div>
-      </aside>
-    </div>
   </div>
 </header>
 
-<main id="main" tabindex="-1">
-  <div class="wrap">
-    <section class="record" id="profile" aria-labelledby="profile-title" data-reveal>
-      <h2 class="sr-only" id="profile-title">Academic profile</h2>
-      <dl>
-        <div><dt>Degree</dt><dd>Data Science B.Sc., UDLAP</dd></div>
-        <div><dt>Expected graduation</dt><dd>2027</dd></div>
-        <div><dt>Cumulative GPA</dt><dd>9.9 / 10</dd></div>
-        <div><dt>Honors Program</dt><dd>Top 15% for academic excellence</dd></div>
+<main id="main">
+  <section class="hero" id="abstract" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="hola">Hola!</p>
+        <h1 id="hero-title">I’m Daniela Renée</h1>
+
+        <p class="label">Abstract</p>
+        <p class="abstract">I’m a data science undergraduate from Mexico, passionate about the interdisciplinary applications of statistics and mathematics, especially where they meet biology<sup class="fn"><a href="#note-1" id="ref-1" aria-label="Note 1">1</a></sup>. Right now I’m a Data Science Intern at Pfizer U.S.; next summer, Québec<sup class="fn"><a href="#note-2" id="ref-2" aria-label="Note 2">2</a></sup>.</p>
+
+        <p class="label">Questions I’m working on</p>
+        <ul class="questions">
+          <li data-project="fig-2">How do infection and immunity shape epidemic dynamics?</li>
+          <li data-project="fig-5">How can data and models guide environmental decisions?</li>
+          <li data-project="fig-3">How can large transport networks be represented efficiently?</li>
+        </ul>
+
+        <ul class="pills" aria-label="Contact and profiles">
+          <li><a class="pill pill--ink" href="mailto:danielarenee.ram@gmail.com">email me <span aria-hidden="true">↗</span></a></li>
+          <li><a class="pill" href="https://scholar.google.com/citations?user=3csJ9rwAAAAJ" target="_blank" rel="noreferrer">Scholar</a></li>
+          <li><a class="pill" href="https://github.com/danielarenee" target="_blank" rel="noreferrer">GitHub</a></li>
+          <li><a class="pill" href="https://www.linkedin.com/in/danielarenee/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        </ul>
+
+        <ol class="margin-notes" aria-label="Notes">
+          <li id="note-1"><span class="fn-mark">1</span> <a href="#lens">I used to do microbiology research for fun!</a></li>
+          <li id="note-2"><span class="fn-mark">2</span> INRS via Mitacs Globalink, summer 2027 · <span class="incoming">incoming</span></li>
+        </ol>
+      </div>
+
+      <figure class="hero-globe" aria-labelledby="fig-1-caption">
+        <div class="globe-slot" data-globe aria-hidden="true"></div>
+        <figcaption id="fig-1-caption"><span class="fig-no">Fig. 1</span> · where the research happens: México (home), Saudi Arabia (KAUST, 2025–26), Canada (INRS, summer 2027, incoming).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="kpis" aria-label="Academic profile">
+    <div class="wrap">
+      <dl class="kpi-grid">
+        <div><dt>Degree</dt><dd class="kpi-value">B.Sc. Data Science</dd><dd class="kpi-note">UDLAP, Puebla</dd></div>
+        <div><dt>Expected</dt><dd class="kpi-value">2027</dd><dd class="kpi-note">graduation</dd></div>
+        <div><dt>GPA</dt><dd class="kpi-value">9.9 / 10</dd><dd class="kpi-note">cumulative</dd></div>
+        <div><dt>Honors Program</dt><dd class="kpi-value">Top 15%</dd><dd class="kpi-note">academic excellence</dd></div>
+        <div><dt>Currently</dt><dd class="kpi-value">Pfizer U.S.</dd><dd class="kpi-note">Data Science Intern</dd></div>
       </dl>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" id="research" aria-labelledby="research-title">
-      <div class="section-head" data-reveal>
-        <h2 id="research-title">Research</h2>
-        <p class="section-note">Some of my completed research and ongoing work! Each project links to a paper, presentation, or code when available :)</p>
+  <section class="research" id="research" aria-labelledby="research-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="research-title"><span class="sec">§1</span> Research</h2>
+        <p class="section-note">click a figure to open it</p>
       </div>
-
-      <div class="projects">
-        <article class="project" data-reveal>
-          <p class="tab">/ Mathematical epidemiology · KAUST</p>
-          <div class="project-top"><span class="status">Preprint</span></div>
-          <figure class="fig">
-            <svg viewBox="0 0 300 130" aria-hidden="true">
-              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M24 10V112H292M20 17l4-8 4 8M284 108l8 4-8 4" stroke-width="1.6" opacity=".7"/>
-                <path d="M26 28C60 28 70 86 100 92 128 96 140 70 160 72 182 74 190 92 212 92 232 92 240 76 258 76 270 76 278 84 288 86" stroke-width="2" stroke-dasharray="5 5" opacity=".75"/>
-                <path d="M26 108C46 108 56 34 76 34 96 34 104 102 124 102 140 102 148 60 166 60 184 60 190 100 208 100 222 100 230 66 246 66 260 66 268 96 288 96" stroke-width="2.6" filter="url(#crayon)"/>
-              </g>
-              <text class="lbl" x="34" y="24">S</text>
-              <text class="lbl" x="82" y="28">I</text>
-              <text class="lbl" x="284" y="130">t</text>
-            </svg>
-          </figure>
-          <div class="model" id="sircm" hidden>
-            <svg class="model-chart" viewBox="0 0 600 250" role="img" aria-labelledby="sircm-title">
-              <title id="sircm-title">Infected fraction I(t) over 10 years for the chosen mutation feedback</title>
-              <path d="M48 14V214H588" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
-              <path class="m-sirc" fill="none" stroke="#6b6c72" stroke-width="1.6" stroke-dasharray="5 5"/>
-              <path class="m-curve" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-              <text class="m-ymax" x="42" y="18" text-anchor="end">0.5</text>
-              <text x="42" y="218" text-anchor="end">0</text>
-              <text x="52" y="11">I(t)</text>
-              <text x="48" y="232" text-anchor="middle">0</text><text x="156" y="232" text-anchor="middle">2</text><text x="264" y="232" text-anchor="middle">4</text><text x="372" y="232" text-anchor="middle">6</text><text x="480" y="232" text-anchor="middle">8</text><text x="588" y="232" text-anchor="middle">10</text>
-              <text x="318" y="247" text-anchor="middle">time (years)</text>
-            </svg>
-            <div class="model-legend"><span>SIRCm, transmission-driven</span><span class="sirc">SIRC (ε = 0)</span></div>
-            <div class="eps">
-              <label for="eps">Mutation feedback ε̃ <output id="eps-out" for="eps">1.00</output></label>
-              <input id="eps" type="range" min="0" max="1.99" step="0.01" value="1" aria-describedby="model-status">
-              <div class="eps-scale" aria-hidden="true"><span style="left:0">0</span><span style="left:31.7%">0.63</span><span style="left:79.4%">1.58</span><span style="left:100%">1.99</span></div>
-            </div>
-            <p class="model-status" id="model-status" aria-live="polite"></p>
-            <p class="model-note">Transmission-driven SIRCm from the paper with ε̃₁ = ε̃₂ = ε̃, β₀ = 600, μ = 0.02, α = 365/3, δ = 1/1.6, σ = 0.07874, γ = 0.35. Each run starts at the SIRC endemic equilibrium; the shaded band is the Hopf window where that equilibrium is unstable.</p>
+      <ol class="rows">
+        <li class="row" id="row-fig-2" data-project="fig-2">
+          <div class="row-art" aria-hidden="true"></div>
+          <div class="row-text">
+            <p class="row-meta"><span>Fig. 2 · KAUST</span> <span class="row-status">Preprint · under review</span></p>
+            <h3><a class="row-link" href="#fig-2">Compartmental models with infection-driven immune escape</a></h3>
+            <p class="row-short">What happens to an epidemic when infection itself drives the mutations that let a pathogen escape immunity?</p>
+            <p class="row-open" aria-hidden="true">open fig. 2 <span class="arrow">→</span></p>
           </div>
-          <button class="model-toggle" type="button" aria-expanded="false" aria-controls="sircm">▶ Play with the model</button>
-          <h3>Compartmental Epidemiological Models with Infection-Driven Immune Escape</h3>
-          <p class="affiliation">Daniela R. Ramírez-Gutiérrez, Lajos Lóczi, Carlos Muñoz-Moncayo &amp; David I. Ketcheson · 2026 · Submitted to the <em>Journal of Mathematical Biology</em></p>
-          <p class="description">Developed a compartmental SIRCm model in which infection-linked feedback affects waning immunity and immune escape. The coauthored study compares prevalence-driven and transmission-driven variants and analyzes when endemic equilibria become unstable, even without seasonal forcing.</p>
-          <ul class="tags"><li>Compartmental models</li><li>Dynamical systems</li><li>Immune escape</li></ul>
-          <div class="project-links">
-            <a class="ink-link" href="https://arxiv.org/abs/2610.01111" target="_blank" rel="noreferrer">Read the preprint ↗</a>
-            <a class="ink-link" href="https://github.com/danielarenee/infection-modeling-with-mutation" target="_blank" rel="noreferrer">Model code ↗</a>
-            <button class="ink-link link-btn" type="button" aria-expanded="false" aria-controls="cite-box">Cite ↓</button>
-          </div>
-          <div class="cite-box" id="cite-box" hidden>
-<pre id="bibtex">@misc{ramirezgutierrez2026sircm,
-  title         = {Compartmental epidemiological models with infection-driven immune escape},
-  author        = {Ram{\'i}rez-Guti{\'e}rrez, Daniela R. and L{\'o}czi, Lajos and Mu{\~n}oz-Moncayo, Carlos and Ketcheson, David I.},
-  year          = {2026},
-  eprint        = {2610.01111},
-  archivePrefix = {arXiv},
-  primaryClass  = {math.DS}
-}</pre>
-            <button class="copy-btn" type="button" data-copy="#bibtex">copy BibTeX</button>
-          </div>
-        </article>
-
-        <article class="project project--sky" data-reveal style="--d:.08s">
-          <p class="tab">/ Environmental data · UDLAP</p>
-          <div class="project-top"><span class="status status--ongoing">In progress</span></div>
-          <figure class="fig">
-            <svg viewBox="0 0 300 130" aria-hidden="true">
-              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 30C30 18 52 42 74 30S118 18 140 30 184 42 206 30 250 18 292 30M8 46C30 34 52 58 74 46S118 34 140 46 184 58 206 46 250 34 292 46" stroke-width="2" filter="url(#crayon)"/>
-                <path d="M58 10v26a4 4 0 0 0 8 0V10M54 10h16M148 10v26a4 4 0 0 0 8 0V10M144 10h16M238 10v26a4 4 0 0 0 8 0V10M234 10h16" stroke-width="1.6"/>
-                <path d="M152 58v14M147 67l5 6 5-6" stroke-width="1.6"/>
-                <path d="M30 82C24 92 20 98 20 104a10 10 0 0 0 20 0C40 98 36 92 30 82Z" stroke-width="1.8"/>
-                <path d="M44 103h18M58 99l4 4-4 4M110 103h18M124 99l4 4-4 4M176 103h18M190 99l4 4-4 4M242 103h18M256 99l4 4-4 4" stroke-width="1.6"/>
-                <path d="M68 89 109 88 110 117 67 118ZM134 88 175 89 174 118 133 117ZM200 89 241 88 240 117 201 118Z" stroke-width="1.8" filter="url(#crayon)"/>
-                <path d="M276 82C270 92 266 98 266 104a10 10 0 0 0 20 0C286 98 282 92 276 82Z" stroke-width="1.8"/>
-              </g>
-              <g fill="currentColor"><circle cx="26" cy="102" r="1.6"/><circle cx="33" cy="106" r="1.6"/><circle cx="29" cy="110" r="1.4"/><circle cx="34" cy="98" r="1.2"/></g>
-              <text class="lbl" x="84" y="110">i</text>
-              <text class="lbl" x="146" y="110">ii</text>
-              <text class="lbl" x="210" y="110">iii</text>
-            </svg>
-          </figure>
-          <h3>Wastewater treatment design for the Río Atoyac basin</h3>
-          <p class="affiliation">Interdisciplinary research team · Aug 2026–present</p>
-          <p class="description">The Río Atoyac, which runs through Tlaxcala and Puebla, is considered one of the most polluted rivers in Mexico, receiving industrial and municipal wastewater along its course. I’m analyzing laboratory water-quality measurements to estimate textile-industry contamination and support the design of a treatment train for a river-remediation initiative.</p>
-          <ul class="tags"><li>Water quality</li><li>Environmental data</li><li>Treatment design</li></ul>
-          <div class="project-links">
-            <a class="ink-link" href="https://github.com/danielarenee/serviciosocial" target="_blank" rel="noreferrer">Analysis repository ↗</a>
-          </div>
-        </article>
-
-        <article class="project project--yellow" data-reveal>
-          <p class="tab">/ Operations research · UDLAP</p>
-          <div class="project-top"><span class="status status--ongoing">Honors thesis · ongoing</span></div>
-          <figure class="fig">
-            <svg viewBox="0 0 300 150" aria-hidden="true">
-              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 10V130H292" stroke-width="1.6" opacity=".7"/>
-                <path d="M22 46H290" stroke-width="1.4" stroke-dasharray="6 5" opacity=".6"/>
-                <path d="M22 92C60 88 80 40 110 36 128 34 134 70 150 72 170 74 182 38 206 34 222 32 230 66 248 70 264 74 276 64 290 60" stroke-width="2.4" stroke-dasharray="2 6" opacity=".75"/>
-                <path d="M114 8v18M109 21l5 6 5-6M208 8v18M203 21l5 6 5-6" stroke-width="2" filter="url(#crayon)"/>
-              </g>
-              <g fill="currentColor"><circle cx="30" cy="86" r="2.8"/><circle cx="44" cy="94" r="2.8"/><circle cx="58" cy="80" r="2.8"/><circle cx="72" cy="70" r="2.8"/><circle cx="86" cy="56" r="2.8"/><circle cx="100" cy="44" r="2.8"/><circle cx="114" cy="31" r="2.8"/><circle cx="128" cy="48" r="2.8"/><circle cx="142" cy="66" r="2.8"/><circle cx="156" cy="76" r="2.8"/><circle cx="170" cy="60" r="2.8"/><circle cx="184" cy="48" r="2.8"/><circle cx="198" cy="30" r="2.8"/><circle cx="212" cy="44" r="2.8"/><circle cx="226" cy="58" r="2.8"/><circle cx="240" cy="74" r="2.8"/><circle cx="254" cy="64" r="2.8"/><circle cx="268" cy="72" r="2.8"/><circle cx="282" cy="58" r="2.8"/></g>
-            </svg>
-          </figure>
-          <h3>Optimal control of environmental pollution via partially observable Markov decision processes</h3>
-          <p class="affiliation">Supervised by Prof. Rubén Blancas Rivera · Feb 2026–present</p>
-          <p class="description">Developing a partially observable Markov decision process (POMDP) to control pollution in environmental systems where the true pollution level can’t be measured directly. Dynamic programming is used to simulate policies that decide how to act based on noisy measurements.</p>
-          <ul class="tags"><li>POMDP</li><li>Dynamic programming</li><li>Optimal control</li></ul>
-        </article>
-
-        <article class="project project--blue" data-reveal style="--d:.08s">
-          <p class="tab">/ Network science</p>
-          <div class="project-top"><span class="status">Presented · Oct 2026</span></div>
-          <figure class="fig">
-            <svg viewBox="0 0 576 382" aria-hidden="true">
-              <use href="#mx-outline" width="576" height="382" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" filter="url(#crayon)"/>
-              <path class="mx-edges" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7" d="M10.3 13.8 L75.2 104 L133.7 181.2 M10.3 13.8 L121.8 82.6 M121.8 82.6 L187.3 168.0 M121.8 82.6 L211.1 91.4 M204.7 30.2 L211.1 91.4 M211.1 91.4 L260.3 153.2 M260.3 153.2 L317.1 150.2 M260.3 153.2 L237.3 183.6 M237.3 183.6 L205.2 199.2 M187.3 168.0 L205.2 199.2 M205.2 199.2 L261.4 250.6 M237.3 183.6 L275.5 208.6 M275.5 208.6 L304.8 221.0 M275.5 208.6 L261.4 250.6 M317.1 150.2 L304.8 221.0 M317.1 150.2 L362.1 219.4 M304.8 221.0 L315.7 252.2 M261.4 250.6 L292.0 241.6 M292.0 241.6 L315.7 252.2 M315.7 252.2 L338.8 275.4 M338.8 275.4 L355.8 283.2 M355.8 283.2 L393.8 280.6 M338.8 275.4 L325.0 327.0 M355.8 283.2 L382.8 322.8 M382.8 322.8 L449.0 329.0 M393.8 280.6 L452.5 304.2 M449.0 329.0 L452.5 304.2 M452.5 304.2 L496.5 267.0 M496.5 267.0 L513.2 244.6 M513.2 244.6 L564.0 240.8 M564.0 240.8 L537.4 294.0 M537.4 294.0 L496.5 267.0 M362.1 219.4 L393.8 280.6 M304.8 221.0 L362.1 219.4 M325.0 327.0 L382.8 322.8"/>
-              <g class="mx-nodes" fill="currentColor"><circle cx="10.3" cy="13.8" r="5"/><circle cx="75.2" cy="104" r="5"/><circle cx="121.8" cy="82.6" r="5"/><circle cx="204.7" cy="30.2" r="5"/><circle cx="211.1" cy="91.4" r="5"/><circle cx="317.1" cy="150.2" r="5"/><circle cx="260.3" cy="153.2" r="5"/><circle cx="187.3" cy="168.0" r="5"/><circle cx="133.7" cy="181.2" r="5"/><circle cx="304.8" cy="221.0" r="5"/><circle cx="261.4" cy="250.6" r="5"/><circle cx="292.0" cy="241.6" r="5"/><circle cx="315.7" cy="252.2" r="5"/><circle cx="338.8" cy="275.4" r="7"/><circle cx="355.8" cy="283.2" r="5"/><circle cx="393.8" cy="280.6" r="5"/><circle cx="325.0" cy="327.0" r="5"/><circle cx="382.8" cy="322.8" r="5"/><circle cx="449.0" cy="329.0" r="5"/><circle cx="452.5" cy="304.2" r="5"/><circle cx="513.2" cy="244.6" r="5"/><circle cx="564.0" cy="240.8" r="5"/><circle cx="362.1" cy="219.4" r="5"/><circle cx="205.2" cy="199.2" r="5"/><circle cx="237.3" cy="183.6" r="5"/><circle cx="275.5" cy="208.6" r="5"/><circle cx="496.5" cy="267.0" r="5"/><circle cx="537.4" cy="294.0" r="5"/></g>
-            </svg>
-          </figure>
-          <p class="map-note" hidden>Click a city on the map to see the shortest paths from it. Illustrative network, not the model from the talk.</p>
-          <h3>An Algorithm for Constructing Inter-City Road Connectivity Networks</h3>
-          <p class="affiliation">Daniela R. Ramírez-Gutiérrez &amp; Héctor Maravillo · 2026</p>
-          <p class="description">Designed an algorithm to build inter-city connectivity networks from detailed road graphs. The approach combines network contraction with multi-source Dijkstra and is applied to Mexico’s national road network. Presented at the XIV Conference of the Mexican Society for Operations Research (Universidad de Monterrey, 7–9 October 2026).</p>
-          <ul class="tags"><li>Graph algorithms</li><li>Network contraction</li><li>Multi-source Dijkstra</li></ul>
-          <div class="project-links">
-            <a class="ink-link" href="https://github.com/danielarenee/Network-Analysis-of-Mexican-Road-System" target="_blank" rel="noreferrer">Code repository ↗</a>
-            <a class="ink-link" href="https://drive.google.com/file/d/1IFfpKJDc5H90REQ1ubj3TmydcHsMudCI/view?usp=sharing" target="_blank" rel="noreferrer">Talk slides (PDF) ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="writing" aria-labelledby="writing-title">
-      <div class="section-head" data-reveal>
-        <h2 id="writing-title">Sharing science</h2>
-        <p class="section-note">A few ways I share research and science.</p>
-      </div>
-      <ul class="clippings" aria-label="Posters and writing">
-        <li class="clipping" data-reveal>
-          <span class="clip-type" style="--c:var(--orange)">Research posters</span>
-          <span><strong class="clip-title">Bacterial Bioremediation of Para-Nitrophenol</strong><span class="clip-gist">Using bacteria to break down para-nitrophenol, a toxic industrial pollutant.</span><span class="clip-meta">Atoyac River Rehabilitation Forum (2025); 22nd National Conference of Biological Sciences (2026)</span></span>
-          <span></span>
         </li>
-        <li class="clipping" data-reveal>
-          <span class="clip-type" style="--c:var(--sky)">Student newspaper</span>
-          <span><strong class="clip-title" lang="es">Del campus a los caminos mínimos: cómo encontrar la mejor ruta entre edificios</strong><span class="clip-gist">How shortest-path algorithms like Dijkstra’s find the quickest walk between campus buildings.</span><span class="clip-meta">La Catarina, UDLAP · 2025 · Science reporter · Spanish-language article</span></span>
-          <a class="ink-link" href="https://lacatarina.udlap.mx/2025/04/del-campus-a-los-caminos-minimos-como-encontrar-la-mejor-ruta-entre-edificios/" target="_blank" rel="noreferrer">La Catarina ↗</a>
-        </li>
-        <li class="clipping" data-reveal>
-          <span class="clip-type" style="--c:var(--sky)">Student newspaper</span>
-          <span><strong class="clip-title" lang="es">Worldcoin: ¿Escanearías tu iris a cambio de dinero?</strong><span class="clip-gist">A look at Worldcoin, which pays in crypto for iris scans, and what that means for biometric privacy.</span><span class="clip-meta">La Catarina, UDLAP · 2024 · Science reporter · Spanish-language article</span></span>
-          <a class="ink-link" href="https://lacatarina.udlap.mx/2024/09/worldcoin-escanearias-tu-iris-a-cambio-de-dinero/" target="_blank" rel="noreferrer">La Catarina ↗</a>
-        </li>
-        <li class="clipping" data-reveal>
-          <span class="clip-type" style="--c:var(--yellow)">Science writing</span>
-          <span><strong class="clip-title" lang="es">La feminización de la inteligencia artificial y la antropomorfización de los asistentes virtuales</strong><span class="clip-gist">On the feminization of AI and why virtual assistants are given human, often female, personas.</span><span class="clip-meta">Contexto, UDLAP · 2024 · Spanish-language article</span></span>
-          <a class="ink-link" href="https://contexto.udlap.mx/la-feminizacion-de-la-inteligencia-artificial-y-la-antropomorfizacion-de-los-asistentes-virtuales/" target="_blank" rel="noreferrer">Contexto ↗</a>
-        </li>
-      </ul>
-    </section>
-
-    <section class="section" id="honors" aria-labelledby="honors-title">
-      <div class="section-head" data-reveal>
-        <h2 id="honors-title">Honors</h2>
-        <p class="section-note">Some opportunities that have shaped my path so far.</p>
-      </div>
-      <div class="tickets">
-        <article class="ticket" data-reveal>
-          <div class="ticket-band"><span>Award</span><span>2025</span></div>
-          <div class="ticket-body">
-            <h3>National 1st Place</h3>
-            <p>With my team, I built Colorscore, an app meant to transform the experience of watching soccer matches for people with color blindness. It uses two machine learning models to detect and classify players in real time, then overlays shapes and customizable colors so viewers can tell the teams apart.</p>
-            <p class="meta">Changemakers Social Challenge (CSC2025) · Accessibility category · Enactus &amp; Apple</p>
-            <a class="ink-link" href="https://blog.udlap.mx/blog/2025/11/20/estudiantes-de-la-udlap-triunfan-en-el-changemakers-social-challenge-csc2025/" target="_blank" rel="noreferrer">Read the story ↗</a>
+        <li class="row" id="row-fig-3" data-project="fig-3">
+          <div class="row-art" aria-hidden="true"></div>
+          <div class="row-text">
+            <p class="row-meta"><span>Fig. 3 · UDLAP</span> <span class="row-status">Presented Oct 2026</span></p>
+            <h3><a class="row-link" href="#fig-3">Constructing inter-city road connectivity networks</a></h3>
+            <p class="row-short">Turning a detailed road graph of Mexico into a clean network of which cities connect to which. With Héctor Maravillo.</p>
+            <p class="row-open" aria-hidden="true">open fig. 3 <span class="arrow">→</span></p>
           </div>
-        </article>
-        <article class="ticket ticket--yellow" data-reveal style="--d:.08s">
-          <div class="ticket-band"><span>Scholarship</span><span>2024–present</span></div>
-          <div class="ticket-body">
-            <h3>Telmex–Telcel Foundation Scholar</h3>
-            <p>A scholarship recognizing my academic performance and supporting students in higher education.</p>
-            <a class="ink-link" href="https://www.fundaciontelmextelcel.org/es/becas" target="_blank" rel="noreferrer">About the scholarship ↗</a>
+        </li>
+        <li class="row" id="row-fig-4" data-project="fig-4">
+          <div class="row-art" aria-hidden="true"></div>
+          <div class="row-text">
+            <p class="row-meta"><span>Fig. 4 · UDLAP</span> <span class="row-status">Honors thesis · ongoing</span></p>
+            <h3><a class="row-link" href="#fig-4">Optimal pollution control with POMDPs</a></h3>
+            <p class="row-short">Deciding how to control pollution when you never fully observe the system you are controlling.</p>
+            <p class="row-open" aria-hidden="true">open fig. 4 <span class="arrow">→</span></p>
           </div>
-        </article>
-        <article class="ticket ticket--sky" data-reveal style="--d:.16s">
-          <div class="ticket-band"><span>Selected participant</span><span>2025</span></div>
-          <div class="ticket-body">
-            <h3>Applied Mathematics School</h3>
-            <p>A one-week KAUST program introducing undergraduate and master’s students to research topics in applied mathematics and computational science.</p>
-            <p class="meta">KAUST · Saudi Arabia</p>
-            <div class="ticket-links">
-              <a class="ink-link" href="https://cemse.kaust.edu.sa/internship-opportunities/applied-mathematics-school-ams" target="_blank" rel="noreferrer">Explore the Applied Mathematics School ↗</a>
-              <a class="ink-link" href="https://www.linkedin.com/posts/ams25-kaust-ams25-ugcPost-7404074164619268096-6kjr/" target="_blank" rel="noreferrer">Official KAUST post ↗</a>
-            </div>
+        </li>
+        <li class="row" id="row-fig-5" data-project="fig-5">
+          <div class="row-art" aria-hidden="true"></div>
+          <div class="row-text">
+            <p class="row-meta"><span>Fig. 5 · UDLAP</span> <span class="row-status">In progress</span></p>
+            <h3><a class="row-link" href="#fig-5">Wastewater treatment for the Río Atoyac basin</a></h3>
+            <p class="row-short">A treatment design for the river that crosses Puebla, grounded in what the lab measured.</p>
+            <p class="row-open" aria-hidden="true">open fig. 5 <span class="arrow">→</span></p>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="updates" aria-labelledby="updates-title">
-      <div class="section-head" data-reveal>
-        <h2 id="updates-title">Updates</h2>
-        <p class="section-note">Small milestones from the work I’m doing and the communities I’m part of.</p>
-      </div>
-      <div class="log-wrap" data-reveal>
-      <ol class="log">
-          <li>
-            <time datetime="2026-10">October 2026</time>
-            <div class="log-entry">
-              <p>The manuscript of my VSRP internship paper is finally available on arXiv!</p>
-              <a class="ink-link" href="https://arxiv.org/abs/2610.01111" target="_blank" rel="noreferrer">Read it on arXiv ↗</a>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-08">August 2026</time>
-            <div class="log-entry">
-              <p>Just joined Pfizer U.S. as a Data Science intern! I’ll be working in the Global Commercial Analytics division. Excited for this new chapter :)</p>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-08">August 2026</time>
-            <div class="log-entry">
-              <p>Wrapped up my internship at KAUST as part of the Visiting Student Research Program, what an amazing experience! I will miss this place a lot :( Looking forward to the publication of our research!</p>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-04">April 2026</time>
-            <div class="log-entry">
-              <p>After a year as President of the Data Science Student Board, I was elected UDLAP’s School of Sciences Student Representative for <span class="nowrap">2026–27</span>. Now I get to represent students across ALL science majors! With great power comes great responsibility…</p>
-              <a class="ink-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7452734833773957120/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-04">April 2026</time>
-            <div class="log-entry">
-              <p>Just joined the Micron Global Women’s Mentorship Program cohort. Excited to learn from women scientists and engineers from all over the world! &lt;3</p>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-02">February 2026</time>
-            <div class="log-entry">
-              <p>I recently moderated a panel for the International Day of Women and Girls in Science at UDLAP, with three women scientists I deeply admire.</p>
-              <a class="ink-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7427592019134476288/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-02">February 2026</time>
-            <div class="log-entry">
-              <p>Full-circle moment: I was a judge at the ExpoScience contest organized by my high school, the same competition that sparked my research journey years ago hehe</p>
-            </div>
-          </li>
-          <li>
-            <time datetime="2025-10">October 2025</time>
-            <div class="log-entry">
-              <p>As President of the Data Science Student Board, I led the organization of the II National Data Science Conference at UDLAP: we hosted talks, workshops, a datathon, a poster competition, and more.</p>
-              <a class="ink-link" href="https://sites.google.com/view/iicncd/iicncd" target="_blank" rel="noreferrer">Conference website ↗</a>
-            </div>
-          </li>
+        </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="beyond" id="beyond" aria-labelledby="beyond-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="beyond-title"><span class="sec">§2</span> Beyond research</h2>
+        <p class="section-note">side quests, writing &amp; talks, honors, leadership, and photos</p>
       </div>
-    </section>
-  </div>
+      <div class="beyond-body" data-beyond>
+        <noscript><p class="section-note">This part of the page needs JavaScript. Everything here is also on my <a href="https://www.linkedin.com/in/danielarenee/">LinkedIn</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="contact" id="contact">
+<footer class="hola-section" id="hola" aria-labelledby="hola-title">
   <div class="wrap">
-    <button class="lens-strip" type="button" aria-haspopup="dialog" aria-controls="lens" aria-label="Open Through my lens, a few photos from my life">
-      <span class="negative" aria-hidden="true"><img src="lens/lens-1-t.jpg" alt="" width="240" height="160" loading="lazy"><img src="lens/lens-2-t.jpg" alt="" width="240" height="160" loading="lazy"><img src="lens/lens-3-t.jpg" alt="" width="240" height="160" loading="lazy"><img src="lens/lens-4-t.jpg" alt="" width="240" height="160" loading="lazy"><img src="lens/lens-5-t.jpg" alt="" width="240" height="160" loading="lazy"></span>
-    </button>
-    <span class="lens-note" aria-hidden="true"><svg viewBox="0 0 48 32"><path d="M44 5C30 3 15 9 8 24M8 24 6.5 14M8 24l9.5-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>through my lens</span>
-    <div class="postcard" data-reveal>
+    <div class="postcard">
       <div class="postcard-msg">
-        <h2>Say hola</h2>
+        <h2 id="hola-title">Say hola</h2>
+        <p class="postcard-thanks" data-field="postcard.thanks" hidden></p>
         <p class="postcard-sign" lang="es">¡gracias!</p>
       </div>
       <div class="postcard-divider" aria-hidden="true"></div>
       <div class="postcard-addr">
-        <div class="stamp" aria-hidden="true">
-          <div class="stamp-inner">
-            <svg viewBox="0 0 80 104">
-              <use href="#mx-outline" x="8" y="18" width="64" height="44" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
-              <text class="stamp-text" x="40" y="88" text-anchor="middle" fill="currentColor" style="font-size:10px">MÉXICO</text>
-            </svg>
-          </div>
-        </div>
+        <div class="postcard-marks">
         <a class="tile" href="https://colorsofmexico.com/am/talavera/" target="_blank" rel="noreferrer" title="What is Talavera?" aria-label="What is Talavera? (Colors of Mexico)"><svg viewBox="0 0 100 100" aria-hidden="true">
           <rect x="1" y="1" width="98" height="98" rx="3" fill="#fbfaf5" stroke="#d9d3c4"/>
           <g fill="#1f45b5">
@@ -822,533 +211,23 @@ main:focus{outline:none}
             <circle class="tal-center" cx="50" cy="50" r="2.4" fill="#1f45b5"/>
           </g>
         </svg></a>
+          <div class="stamp" aria-hidden="true">
+            <svg viewBox="0 0 80 104">
+              <use href="#mx-outline" x="8" y="18" width="64" height="44" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
+              <text class="stamp-text" x="40" y="88" text-anchor="middle" fill="currentColor" style="font-size:10px">MÉXICO</text>
+            </svg>
+          </div>
+        </div>
         <ul class="address">
-          <li><span class="label">Email</span><span class="addr-row"><a id="email-link" href="mailto:danielarenee.ram@gmail.com">danielarenee.ram@gmail.com</a><button class="copy-btn" type="button" data-copy="#email-link">copy</button></span></li>
+          <li><span class="label">Email</span><span class="addr-row"><a id="email-link" href="mailto:danielarenee.ram@gmail.com">danielarenee.ram@gmail.com</a><button class="copy-btn" type="button" data-copy-email="#email-link">copy</button></span></li>
           <li><span class="label">GitHub</span><a href="https://github.com/danielarenee" target="_blank" rel="noreferrer">github.com/danielarenee</a></li>
           <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/danielarenee/" target="_blank" rel="noreferrer">linkedin.com/in/danielarenee</a></li>
+          <li><span class="label">Scholar</span><a href="https://scholar.google.com/citations?user=3csJ9rwAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a></li>
         </ul>
       </div>
     </div>
-    <p class="colophon">Daniela Renée Ramírez Gutiérrez · Data Science, UDLAP</p>
+    <p class="credit">Daniela Renée Ramírez Gutiérrez · Data Science, UDLAP <span aria-hidden="true">·</span> <span lang="es">hecho en México</span></p>
   </div>
 </footer>
-
-<div class="lens" id="lens" hidden>
-  <div class="lens-sheet" role="dialog" aria-modal="true" aria-labelledby="lens-title">
-    <div class="lens-head"><h2 id="lens-title">Through my lens</h2><button class="lens-close" type="button">close</button></div>
-    <div class="lens-frames">
-      <figure class="lens-frame"><img src="lens/lens-1.jpg" width="800" height="1200" loading="lazy" alt="My desk at KAUST: a laptop showing simulation plots, sticky notes with the model's equations, a KAUST cup and a KAUST teddy bear"><figcaption><span>01 · KAUST</span>My desk at KAUST, working on simulations for the paper!</figcaption></figure>
-      <figure class="lens-frame"><img src="lens/lens-2.jpg" width="1200" height="800" loading="lazy" alt="The Applied Mathematics School cohort giving thumbs up in front of a glass building at KAUST"><figcaption><span>02 · KAUST</span>The Applied Mathematics School cohort, my friends from all over the world</figcaption></figure>
-      <figure class="lens-frame"><img src="lens/lens-3.jpg" width="800" height="1200" loading="lazy" alt="A brick building at UDLAP with a row of international flags under an evening sky"><figcaption><span>03 · UDLAP</span>My beautiful uni</figcaption></figure>
-      <figure class="lens-frame"><img src="lens/lens-4.jpg" width="800" height="1200" loading="lazy" alt="Me holding my Honors Program certificate next to my best friend on the UDLAP lawn"><figcaption><span>04 · UDLAP</span>The Honors Program ceremony, ft. my best friend</figcaption></figure>
-      <figure class="lens-frame"><img src="lens/lens-5.jpg" width="800" height="1200" loading="lazy" alt="Holding a small beaker of my bacterial strain vials, labeled Cepas Daniela, outside the Medical Microbiology and Biotechnology Research Laboratory"><figcaption><span>05 · LAB</span>I used to do microbiology research for fun!</figcaption></figure>
-    </div>
-  </div>
-</div>
-
-<script>
-(() => {
-  const root = document.documentElement;
-  const items = document.querySelectorAll('[data-reveal]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canAnimate = !reduce && 'IntersectionObserver' in window;
-
-  const toggles = document.querySelectorAll('[data-theme-toggle]');
-  const isDark = () => root.dataset.theme === 'dark';
-  const syncTheme = () => {
-    const dark = isDark();
-    toggles.forEach((btn) => btn.setAttribute('aria-pressed', String(dark)));
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = dark ? '#14100d' : '#faf8f3';
-  };
-  toggles.forEach((btn) => btn.addEventListener('click', () => {
-    const next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    syncTheme();
-  }));
-  new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  syncTheme();
-
-  const dock = document.querySelector('.dock');
-  const topbar = document.querySelector('.topbar');
-  if (dock && topbar && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      const on = !entry.isIntersecting;
-      dock.classList.toggle('is-on', on);
-      dock.inert = !on;
-    }).observe(topbar);
-    const links = [...dock.querySelectorAll('.dock-links a')];
-    const targets = links.map((a) => document.querySelector(a.getAttribute('href')));
-    let ticking = false;
-    const spy = () => {
-      ticking = false;
-      const line = window.innerHeight * 0.4;
-      let current = -1;
-      targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= line) current = i; });
-      if (window.innerHeight + window.scrollY >= root.scrollHeight - 4) current = targets.length - 1;
-      links.forEach((a, i) => {
-        if (i === current) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
-      });
-    };
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(spy);
-    }, { passive: true });
-    spy();
-  }
-
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    const label = btn.textContent;
-    let timer = 0;
-    btn.addEventListener('click', async () => {
-      const source = document.querySelector(btn.dataset.copy);
-      if (!source) return;
-      try {
-        await navigator.clipboard.writeText(source.textContent.trim());
-        btn.textContent = 'copied ✓';
-      } catch (e) {
-        const range = document.createRange();
-        range.selectNodeContents(source);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        let copied = false;
-        try { copied = document.execCommand('copy'); } catch (err) {}
-        btn.textContent = copied ? 'copied ✓' : 'selected: press ⌘C or Ctrl+C';
-      }
-      clearTimeout(timer);
-      timer = setTimeout(() => { btn.textContent = label; }, 2200);
-    });
-  });
-
-  const citeBtn = document.querySelector('[aria-controls="cite-box"]');
-  const citeBox = document.getElementById('cite-box');
-  if (citeBtn && citeBox) {
-    citeBtn.addEventListener('click', () => {
-      const opening = citeBox.hidden;
-      citeBox.hidden = !opening;
-      citeBtn.setAttribute('aria-expanded', String(opening));
-      citeBtn.textContent = opening ? 'Cite ↑' : 'Cite ↓';
-    });
-  }
-
-  const lens = document.getElementById('lens');
-  const strip = document.querySelector('.lens-strip');
-  if (lens && strip) {
-    const closeLens = lens.querySelector('.lens-close');
-    const preload = () => lens.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
-    strip.addEventListener('pointerenter', preload, { once: true });
-    strip.addEventListener('focus', preload, { once: true });
-    const openLens = () => {
-      preload();
-      lens.hidden = false;
-      document.documentElement.classList.add('lens-open');
-      if (!reduce) {
-        lens.classList.add('is-developing', 'no-anim');
-        void lens.offsetWidth;
-        lens.classList.remove('no-anim');
-        requestAnimationFrame(() => requestAnimationFrame(() => lens.classList.remove('is-developing')));
-      }
-      closeLens.focus();
-    };
-    const shutLens = () => {
-      lens.hidden = true;
-      document.documentElement.classList.remove('lens-open');
-      strip.focus();
-    };
-    strip.addEventListener('click', openLens);
-    closeLens.addEventListener('click', shutLens);
-    lens.addEventListener('click', (e) => { if (e.target === lens) shutLens(); });
-    document.addEventListener('keydown', (e) => {
-      if (lens.hidden) return;
-      if (e.key === 'Escape') shutLens();
-      if (e.key === 'Tab') { e.preventDefault(); closeLens.focus(); }
-    });
-  }
-
-  const model = document.getElementById('sircm');
-  const modelBtn = document.querySelector('.model-toggle');
-  if (model && modelBtn) {
-    const sketch = model.closest('.project').querySelector('.fig');
-    const eps = document.getElementById('eps');
-    const curve = model.querySelector('.m-curve');
-    const sircLine = model.querySelector('.m-sirc');
-    const yLabel = model.querySelector('.m-ymax');
-    const mu = 0.02, alpha = 365 / 3, delta = 1 / 1.6, sigma = 0.07874, gamma = 0.35, beta = 600;
-    const base = [0.178831178, 0.0011464667, 0.5154765951, 0.3045457602];
-    const g0 = base[0] * base[1];
-    const rhs = (S, I, R, C, e, out) => {
-      const k = 1 + e * S * I;
-      out[0] = mu * (1 - S) - beta * S * I + k * gamma * C;
-      out[1] = beta * S * I + sigma * beta * C * I - (mu + alpha) * I;
-      out[2] = (1 - sigma) * beta * C * I + alpha * I - mu * R - k * delta * R;
-      out[3] = k * delta * R - beta * C * I - mu * C - k * gamma * C;
-    };
-    const k1 = [0, 0, 0, 0], k2 = [0, 0, 0, 0], k3 = [0, 0, 0, 0], k4 = [0, 0, 0, 0];
-    const simulate = (epsTilde) => {
-      const e = epsTilde / g0, dt = 0.0005, steps = 20000, bins = 540, pts = [];
-      let [S, I, R, C] = base, peak = 0, bin = -1, lo = 0, hi = 0, loAt = 0, hiAt = 0;
-      const flush = () => { if (bin < 0) return; const x = bin / (bins - 1) * 10; if (loAt <= hiAt) pts.push([x, lo], [x, hi]); else pts.push([x, hi], [x, lo]); };
-      for (let n = 0; n <= steps; n++) {
-        const b = Math.min(bins - 1, Math.floor(n / steps * bins));
-        if (b !== bin) { flush(); bin = b; lo = hi = I; loAt = hiAt = n; }
-        if (I < lo) { lo = I; loAt = n; }
-        if (I > hi) { hi = I; hiAt = n; }
-        if (I > peak) peak = I;
-        rhs(S, I, R, C, e, k1);
-        rhs(S + dt / 2 * k1[0], I + dt / 2 * k1[1], R + dt / 2 * k1[2], C + dt / 2 * k1[3], e, k2);
-        rhs(S + dt / 2 * k2[0], I + dt / 2 * k2[1], R + dt / 2 * k2[2], C + dt / 2 * k2[3], e, k3);
-        rhs(S + dt * k3[0], I + dt * k3[1], R + dt * k3[2], C + dt * k3[3], e, k4);
-        S += dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
-        I += dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
-        R += dt / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
-        C += dt / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);
-      }
-      flush();
-      return { pts, peak };
-    };
-    const niceMax = (v) => {
-      const p = Math.pow(10, Math.floor(Math.log10(v)));
-      return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((m) => m * p).find((m) => m >= v);
-    };
-    const render = () => {
-      const t = +eps.value;
-      const { pts, peak } = simulate(t);
-      const yMax = niceMax(Math.max(peak, base[1]) * 1.05);
-      const X = (yr) => 48 + yr / 10 * 540;
-      const Y = (v) => 214 - v / yMax * 200;
-      curve.setAttribute('d', 'M' + pts.map(([yr, v]) => `${X(yr).toFixed(1)} ${Y(v).toFixed(1)}`).join(' L'));
-      sircLine.setAttribute('d', `M48 ${Y(base[1]).toFixed(1)} H588`);
-      yLabel.textContent = String(+yMax.toPrecision(2));
-      document.getElementById('eps-out').textContent = t.toFixed(2);
-      document.getElementById('model-status').textContent = t < 0.63
-        ? 'Stable: after a few damped waves, prevalence settles a little above the SIRC level.'
-        : t <= 1.58
-          ? 'Inside the Hopf window: the endemic equilibrium is unstable, so the infection keeps returning in large waves, with no seasons needed.'
-          : 'Stable again: strong feedback pushes prevalence up toward the SIS-type ceiling, and the waves die out.';
-    };
-    let frame = 0;
-    eps.addEventListener('input', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(render); });
-    modelBtn.addEventListener('click', () => {
-      const opening = model.hidden;
-      model.hidden = !opening;
-      sketch.hidden = opening;
-      modelBtn.setAttribute('aria-expanded', String(opening));
-      modelBtn.textContent = opening ? '← Back to the sketch' : '▶ Play with the model';
-      if (opening) render();
-    });
-  }
-  if (canAnimate) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    items.forEach((el) => io.observe(el));
-  } else {
-    items.forEach((el) => el.classList.add('is-in'));
-  }
-
-  const whenSeen = (el, run, threshold) => {
-    if (!canAnimate) { run(); return; }
-    const seen = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      seen.disconnect();
-      requestAnimationFrame(() => requestAnimationFrame(run));
-    }, { threshold });
-    seen.observe(el);
-  };
-  const pop = 'cubic-bezier(.3,1.6,.5,1)';
-
-  if (canAnimate) {
-    document.querySelectorAll('.project:not(.project--blue) .fig svg').forEach((svg) => {
-      const shapes = [...svg.querySelectorAll('path, rect, ellipse, line')];
-      const solid = shapes.filter((el) => {
-        const cs = getComputedStyle(el);
-        return cs.stroke !== 'none' && cs.strokeDasharray === 'none';
-      });
-      const fades = shapes.filter((el) => !solid.includes(el)).concat([...svg.querySelectorAll('text')]);
-      const dots = [...svg.querySelectorAll('circle')].sort((a, b) => a.cx.baseVal.value - b.cx.baseVal.value);
-      solid.forEach((el, i) => {
-        const len = el.getTotalLength();
-        el.style.strokeDasharray = `${len} ${len}`;
-        el.style.strokeDashoffset = len + 1;
-        el.style.transition = `stroke-dashoffset 1.2s cubic-bezier(.45,.05,.2,1) ${i * 0.15}s`;
-      });
-      const later = solid.length * 0.15 + 0.4;
-      fades.forEach((el) => {
-        el.style.opacity = 0;
-        el.style.transition = `opacity .8s ease ${later}s`;
-      });
-      dots.forEach((el, i) => {
-        const delay = 0.3 + i * 0.06;
-        el.style.opacity = 0;
-        el.style.transformBox = 'fill-box';
-        el.style.transformOrigin = 'center';
-        el.style.transform = 'scale(.2)';
-        el.style.transition = `opacity .3s ease ${delay}s, transform .45s ${pop} ${delay}s`;
-      });
-      whenSeen(svg, () => {
-        solid.forEach((el) => { el.style.strokeDashoffset = 0; });
-        fades.forEach((el) => { el.style.opacity = ''; });
-        dots.forEach((el) => { el.style.opacity = ''; el.style.transform = ''; });
-      }, 0.35);
-    });
-  }
-
-  const logWrap = document.querySelector('.log-wrap');
-  const logRows = logWrap ? [...logWrap.querySelectorAll('.log > li')] : [];
-  if (logRows.length > 1) {
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const pins = logRows.map((li) => {
-      const pin = document.createElement('span');
-      pin.className = 'log-pin';
-      pin.setAttribute('aria-hidden', 'true');
-      li.insertBefore(pin, li.querySelector('.log-entry'));
-      return pin;
-    });
-    const inkSvg = document.createElementNS(svgNS, 'svg');
-    inkSvg.setAttribute('class', 'log-line');
-    inkSvg.setAttribute('aria-hidden', 'true');
-    const ink = document.createElementNS(svgNS, 'path');
-    inkSvg.appendChild(ink);
-    logWrap.prepend(inkSvg);
-    logWrap.classList.add('has-line');
-    if (canAnimate) logWrap.classList.add('is-live');
-    let ys = [];
-    let inkLength = 0;
-    let drawn = -1;
-    const paint = () => {
-      if (ys.length < 2) return;
-      const first = ys[0];
-      const span = ys[ys.length - 1] - first;
-      if (!(span > 0)) return;
-      if (canAnimate) {
-        const atEnd = root.scrollHeight > window.innerHeight + 4 && window.innerHeight + window.scrollY >= root.scrollHeight - 4;
-        const tip = window.innerHeight * 0.7 - logWrap.getBoundingClientRect().top;
-        drawn = Math.max(drawn, atEnd ? 1 : Math.min(1, (tip - first) / span));
-      } else {
-        drawn = 1;
-      }
-      ink.style.strokeDashoffset = inkLength * (1 - Math.max(0, drawn));
-      logRows.forEach((li, i) => li.classList.toggle('is-on', drawn >= (ys[i] - first) / span - 0.004));
-    };
-    const measure = () => {
-      const box = logWrap.getBoundingClientRect();
-      ys = pins.map((pin) => {
-        const r = pin.getBoundingClientRect();
-        return r.top + r.height / 2 - box.top;
-      });
-      const r0 = pins[0].getBoundingClientRect();
-      const x = Math.round((r0.left + r0.width / 2 - box.left) * 10) / 10;
-      const end = ys[ys.length - 1];
-      let d = `M${x} ${ys[0].toFixed(1)}`;
-      for (let y = ys[0], i = 0; y < end; i++) {
-        const next = Math.min(y + 28, end);
-        d += ` Q${x + (i % 2 ? 2.6 : -2.6)} ${((y + next) / 2).toFixed(1)} ${x} ${next.toFixed(1)}`;
-        y = next;
-      }
-      ink.setAttribute('d', d);
-      inkLength = ink.getTotalLength();
-      ink.style.strokeDasharray = `${inkLength} ${inkLength}`;
-      paint();
-    };
-    if (canAnimate) {
-      let queued = false;
-      window.addEventListener('scroll', () => {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(() => { queued = false; paint(); });
-      }, { passive: true });
-    }
-    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(logWrap);
-    else window.addEventListener('resize', measure);
-    measure();
-  }
-
-  const map = document.querySelector('.project--blue .fig svg');
-  const edges = map && map.querySelector('.mx-edges');
-  const nodes = map ? [...map.querySelectorAll('.mx-nodes circle')] : [];
-  if (edges && nodes.length) {
-    const key = (x, y) => `${+x},${+y}`;
-    const cities = [
-      ['Tijuana', 10.3, 13.8], ['Vizcaíno', 75.2, 104], ['Hermosillo', 121.8, 82.6], ['Ciudad Juárez', 204.7, 30.2],
-      ['Chihuahua', 211.1, 91.4], ['Monterrey', 317.1, 150.2], ['Torreón', 260.3, 153.2], ['Culiacán', 187.3, 168],
-      ['La Paz', 133.7, 181.2], ['San Luis Potosí', 304.8, 221], ['Guadalajara', 261.4, 250.6], ['León', 292, 241.6],
-      ['Querétaro', 315.7, 252.2], ['Mexico City', 338.8, 275.4], ['Puebla', 355.8, 283.2], ['Veracruz', 393.8, 280.6],
-      ['Acapulco', 325, 327], ['Oaxaca', 382.8, 322.8], ['Tuxtla Gutiérrez', 449, 329], ['Villahermosa', 452.5, 304.2],
-      ['Mérida', 513.2, 244.6], ['Cancún', 564, 240.8], ['Tampico', 362.1, 219.4], ['Mazatlán', 205.2, 199.2],
-      ['Durango', 237.3, 183.6], ['Zacatecas', 275.5, 208.6], ['Campeche', 496.5, 267], ['Chetumal', 537.4, 294]
-    ];
-    const names = new Map(cities.map(([name, x, y]) => [key(x, y), name]));
-    const pos = new Map();
-    const adj = new Map();
-    edges.getAttribute('d').split('M').filter((seg) => seg.trim()).forEach((seg) => {
-      const pts = seg.split('L').map((pt) => pt.trim().split(/\s+/).map(Number));
-      pts.forEach(([x, y]) => {
-        const k = key(x, y);
-        if (!pos.has(k)) { pos.set(k, [x, y]); adj.set(k, []); }
-      });
-      for (let i = 1; i < pts.length; i++) {
-        const a = key(...pts[i - 1]);
-        const b = key(...pts[i]);
-        const w = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-        adj.get(a).push([b, w]);
-        adj.get(b).push([a, w]);
-      }
-    });
-    const shortest = (source) => {
-      const dist = new Map([...pos.keys()].map((k) => [k, Infinity]));
-      const parent = new Map();
-      const open = new Set(pos.keys());
-      dist.set(source, 0);
-      while (open.size) {
-        let u = null;
-        open.forEach((k) => { if (u === null || dist.get(k) < dist.get(u)) u = k; });
-        open.delete(u);
-        adj.get(u).forEach(([v, w]) => {
-          if (dist.get(u) + w < dist.get(v)) { dist.set(v, dist.get(u) + w); parent.set(v, u); }
-        });
-      }
-      return { dist, parent };
-    };
-    const ns = 'http://www.w3.org/2000/svg';
-    const make = (tag, attrs) => {
-      const el = document.createElementNS(ns, tag);
-      Object.entries(attrs).forEach(([name, value]) => el.setAttribute(name, value));
-      return el;
-    };
-    const layer = make('g', { fill: 'none', stroke: 'currentColor', 'stroke-width': '2.6', 'stroke-linecap': 'round' });
-    edges.after(layer);
-    const marker = make('circle', { class: 'map-marker', r: '11', fill: 'none', 'stroke-width': '3', visibility: 'hidden' });
-    const label = make('text', { class: 'map-label', 'text-anchor': 'middle' });
-    map.append(marker, label);
-    nodes.forEach((c) => {
-      c.style.transformBox = 'fill-box';
-      c.style.transformOrigin = 'center';
-    });
-    let current = null;
-    let ring = null;
-
-    const point = (k) => {
-      const shown = k || current;
-      if (!shown) { label.textContent = ''; return; }
-      const [x, y] = pos.get(shown);
-      label.textContent = names.get(shown) || '';
-      label.setAttribute('x', Math.min(Math.max(x, 70), 506));
-      label.setAttribute('y', y < 44 ? y + 36 : y - 18);
-    };
-
-    const draw = (source, animate) => {
-      const { dist, parent } = shortest(source);
-      const far = Math.max(...dist.values());
-      const total = animate ? 2.2 : 0;
-      const at = (k) => dist.get(k) / far * total;
-      const lines = [];
-      layer.replaceChildren();
-      parent.forEach((u, v) => {
-        const [x1, y1] = pos.get(u);
-        const [x2, y2] = pos.get(v);
-        const len = Math.hypot(x2 - x1, y2 - y1);
-        const line = make('line', { x1, y1, x2, y2 });
-        if (animate) {
-          line.style.strokeDasharray = `${len} ${len}`;
-          line.style.strokeDashoffset = len + 1;
-          line.style.transition = `stroke-dashoffset ${at(v) - at(u)}s linear ${at(u)}s`;
-        }
-        layer.appendChild(line);
-        lines.push(line);
-      });
-      const [sx, sy] = pos.get(source);
-      marker.setAttribute('cx', sx);
-      marker.setAttribute('cy', sy);
-      marker.removeAttribute('visibility');
-      if (ring) ring.remove();
-      if (animate) {
-        nodes.forEach((c) => {
-          c.style.transition = 'none';
-          c.style.transform = 'scale(.45)';
-          c.style.opacity = 0.35;
-        });
-        edges.style.transition = 'none';
-        edges.style.opacity = 0.15;
-        ring = make('circle', { class: 'dj-ring', cx: sx, cy: sy, r: '8', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' });
-        map.appendChild(ring);
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          lines.forEach((line) => { line.style.strokeDashoffset = 0; });
-          nodes.forEach((c) => {
-            const t = at(key(c.getAttribute('cx'), c.getAttribute('cy')));
-            c.style.transition = `transform .4s ${pop} ${t}s, opacity .3s ease ${t}s`;
-            c.style.transform = '';
-            c.style.opacity = '';
-          });
-          edges.style.transition = `opacity .8s ease ${total}s`;
-          edges.style.opacity = '';
-        }));
-      } else {
-        nodes.forEach((c) => { c.style.transition = 'none'; c.style.transform = ''; c.style.opacity = ''; });
-        edges.style.transition = 'none';
-        edges.style.opacity = '';
-      }
-      current = source;
-      point(null);
-    };
-
-    const locate = (e) => {
-      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(map.getScreenCTM().inverse());
-      return [p.x, p.y];
-    };
-    const nearest = (x, y, reach) => {
-      let best = null;
-      let bestDist = reach;
-      pos.forEach(([px, py], k) => {
-        const d = Math.hypot(px - x, py - y);
-        if (d < bestDist) { bestDist = d; best = k; }
-      });
-      return best;
-    };
-    map.addEventListener('pointermove', (e) => {
-      const k = nearest(...locate(e), 36);
-      map.style.cursor = k ? 'pointer' : '';
-      point(k);
-    });
-    map.addEventListener('pointerleave', () => point(null));
-    map.addEventListener('click', (e) => {
-      const k = nearest(...locate(e), 60);
-      if (k) draw(k, canAnimate);
-    });
-    const note = document.querySelector('.map-note');
-    if (note) note.hidden = false;
-
-    const start = key(338.8, 275.4);
-    if (canAnimate) {
-      nodes.forEach((c) => { c.style.transform = 'scale(.45)'; c.style.opacity = 0.35; });
-      edges.style.opacity = 0.15;
-    }
-    whenSeen(map, () => draw(start, canAnimate), 0.4);
-  }
-
-  if (canAnimate) {
-    const polaroid = document.querySelector('.polaroid');
-    if (polaroid) {
-      polaroid.classList.add('developing', 'no-anim');
-      void polaroid.offsetWidth;
-      polaroid.classList.remove('no-anim');
-      whenSeen(polaroid, () => polaroid.classList.remove('developing'), 0.5);
-    }
-
-    const tile = document.querySelector('.tile');
-    if (tile) {
-      tile.classList.add('pre-bloom');
-      whenSeen(tile, () => tile.classList.remove('pre-bloom'), 0.6);
-    }
-  }
-})();
-</script>
 </body>
 </html>

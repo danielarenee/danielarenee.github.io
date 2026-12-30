@@ -1,0 +1,54 @@
+{
+  "name": "Daniela Renée Ramírez Gutiérrez",
+  "shortName": "Daniela Renée",
+  "handle": "daniela_renée/",
+  "version": "preprint v3",
+  "hola": "Hola!",
+  "headline": "I’m Daniela Renée",
+  "abstract": "I’m a data science undergraduate from Mexico, passionate about the interdisciplinary applications of statistics and mathematics, especially where they meet biology{1}. Right now I’m a Data Science Intern at Pfizer U.S.; next summer, Québec{2}.",
+  "notes": [
+    { "n": 1, "text": "I used to do microbiology research for fun!", "href": "#lens" },
+    { "n": 2, "text": "INRS via Mitacs Globalink, summer 2027", "status": "incoming" }
+  ],
+  "questions": [
+    { "text": "How do infection and immunity shape epidemic dynamics?", "project": "fig-2" },
+    { "text": "How can data and models guide environmental decisions?", "project": "fig-5" },
+    { "text": "How can large transport networks be represented efficiently?", "project": "fig-3" }
+  ],
+  "kpis": [
+    { "label": "Degree", "value": "B.Sc. Data Science", "note": "UDLAP, Puebla" },
+    { "label": "Expected", "value": "2027", "note": "graduation" },
+    { "label": "GPA", "value": "9.9 / 10", "note": "cumulative" },
+    { "label": "Honors Program", "value": "Top 15%", "note": "academic excellence" },
+    { "label": "Currently", "value": "Pfizer U.S.", "note": "Data Science Intern" }
+  ],
+  "current": {
+    "org": "Pfizer U.S.",
+    "role": "Data Science Intern",
+    "division": "Global Commercial Analytics",
+    "since": "Aug 2026"
+  },
+  "incoming": {
+    "org": "INRS",
+    "place": "Québec, Canada",
+    "program": "Mitacs Globalink",
+    "when": "summer 2027"
+  },
+  "interests": ["Mathematical modeling", "Biostatistics", "Environment"],
+  "links": {
+    "email": "danielarenee.ram@gmail.com",
+    "scholar": "https://scholar.google.com/citations?user=3csJ9rwAAAAJ",
+    "github": "https://github.com/danielarenee",
+    "linkedin": "https://www.linkedin.com/in/danielarenee/"
+  },
+  "postcard": {
+    "title": "Say hola",
+    "thanks": "TODO",
+    "thanksDraft": "Thanks for reading this far. If anything here sparked a question, an idea or a collaboration, I’d love to hear from you.",
+    "sign": "¡gracias!",
+    "credit": "Daniela Renée Ramírez Gutiérrez · Data Science, UDLAP",
+    "madeIn": "hecho en México",
+    "talavera": { "label": "What is Talavera?", "href": "https://colorsofmexico.com/am/talavera/" }
+  },
+  "todo": ["notes", "postcard.thanks"]
+}

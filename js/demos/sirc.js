@@ -1,0 +1,197 @@
+/* Fig. 2 · SIRCm demo + cite box.
+   Logic carried over verbatim from the previous index.html (main @ 37af535):
+   RK4 integration of the transmission-driven SIRCm model, min/max binning,
+   nice-number y axis and the Hopf-window status text.
+
+   Usage (wired to the figure sheet in Phase 3):
+     const demo = Demos.sirc.mount(container, { reduced });
+     demo.destroy();
+     const cite = Demos.cite.mount(container, bibtexString);
+     cite.destroy();
+*/
+(() => {
+  const Demos = (window.Demos = window.Demos || {});
+  let uid = 0;
+
+  // Model parameters from the paper (transmission-driven, ε̃₁ = ε̃₂ = ε̃).
+  const mu = 0.02, alpha = 365 / 3, delta = 1 / 1.6, sigma = 0.07874, gamma = 0.35, beta = 600;
+  // SIRC endemic equilibrium [S, I, R, C] each run starts from.
+  const base = [0.178831178, 0.0011464667, 0.5154765951, 0.3045457602];
+  const g0 = base[0] * base[1];
+  const HOPF_LO = 0.63, HOPF_HI = 1.58;
+
+  const rhs = (S, I, R, C, e, out) => {
+    const k = 1 + e * S * I;
+    out[0] = mu * (1 - S) - beta * S * I + k * gamma * C;
+    out[1] = beta * S * I + sigma * beta * C * I - (mu + alpha) * I;
+    out[2] = (1 - sigma) * beta * C * I + alpha * I - mu * R - k * delta * R;
+    out[3] = k * delta * R - beta * C * I - mu * C - k * gamma * C;
+  };
+  const k1 = [0, 0, 0, 0], k2 = [0, 0, 0, 0], k3 = [0, 0, 0, 0], k4 = [0, 0, 0, 0];
+  const simulate = (epsTilde) => {
+    const e = epsTilde / g0, dt = 0.0005, steps = 20000, bins = 540, pts = [];
+    let [S, I, R, C] = base, peak = 0, bin = -1, lo = 0, hi = 0, loAt = 0, hiAt = 0;
+    const flush = () => { if (bin < 0) return; const x = bin / (bins - 1) * 10; if (loAt <= hiAt) pts.push([x, lo], [x, hi]); else pts.push([x, hi], [x, lo]); };
+    for (let n = 0; n <= steps; n++) {
+      const b = Math.min(bins - 1, Math.floor(n / steps * bins));
+      if (b !== bin) { flush(); bin = b; lo = hi = I; loAt = hiAt = n; }
+      if (I < lo) { lo = I; loAt = n; }
+      if (I > hi) { hi = I; hiAt = n; }
+      if (I > peak) peak = I;
+      rhs(S, I, R, C, e, k1);
+      rhs(S + dt / 2 * k1[0], I + dt / 2 * k1[1], R + dt / 2 * k1[2], C + dt / 2 * k1[3], e, k2);
+      rhs(S + dt / 2 * k2[0], I + dt / 2 * k2[1], R + dt / 2 * k2[2], C + dt / 2 * k2[3], e, k3);
+      rhs(S + dt * k3[0], I + dt * k3[1], R + dt * k3[2], C + dt * k3[3], e, k4);
+      S += dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+      I += dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+      R += dt / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
+      C += dt / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);
+    }
+    flush();
+    return { pts, peak };
+  };
+  const niceMax = (v) => {
+    const p = Math.pow(10, Math.floor(Math.log10(v)));
+    return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((m) => m * p).find((m) => m >= v);
+  };
+  const statusFor = (t) => t < HOPF_LO
+    ? 'Stable: after a few damped waves, prevalence settles a little above the SIRC level.'
+    : t <= HOPF_HI
+      ? 'Inside the Hopf window: the endemic equilibrium is unstable, so the infection keeps returning in large waves, with no seasons needed.'
+      : 'Stable again: strong feedback pushes prevalence up toward the SIS-type ceiling, and the waves die out.';
+
+  const xTicks = [0, 2, 4, 6, 8, 10]
+    .map((yr) => `<text x="${48 + yr * 54}" y="232" text-anchor="middle">${yr}</text>`).join('');
+
+  const template = (id) => `
+    <svg class="model-chart" viewBox="0 0 600 250" role="img" aria-labelledby="${id}-title">
+      <title id="${id}-title">Infected fraction I(t) over 10 years for the chosen mutation feedback</title>
+      <path d="M48 14V214H588" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+      <path class="m-sirc" fill="none" stroke-width="1.6" stroke-dasharray="5 5"/>
+      <path class="m-curve" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+      <text class="m-ymax" x="42" y="18" text-anchor="end">0.5</text>
+      <text x="42" y="218" text-anchor="end">0</text>
+      <text x="52" y="11">I(t)</text>
+      ${xTicks}
+      <text x="318" y="247" text-anchor="middle">time (years)</text>
+    </svg>
+    <div class="model-legend"><span>SIRCm, transmission-driven</span><span class="sirc">SIRC (ε = 0)</span></div>
+    <div class="eps">
+      <label for="${id}-eps">Mutation feedback ε̃ <output id="${id}-out" for="${id}-eps">1.00</output></label>
+      <input id="${id}-eps" type="range" min="0" max="1.99" step="0.01" value="1" aria-describedby="${id}-status">
+      <div class="eps-scale" aria-hidden="true"><span style="left:0">0</span><span style="left:31.7%">0.63</span><span style="left:79.4%">1.58</span><span style="left:100%">1.99</span></div>
+    </div>
+    <p class="model-status" id="${id}-status" aria-live="polite"></p>
+    <p class="model-note">Transmission-driven SIRCm from the paper with ε̃₁ = ε̃₂ = ε̃, β₀ = 600, μ = 0.02, α = 365/3, δ = 1/1.6, σ = 0.07874, γ = 0.35. Each run starts at the SIRC endemic equilibrium; the shaded band is the Hopf window where that equilibrium is unstable.</p>`;
+
+  Demos.sirc = {
+    mount(container) {
+      const id = `sircm-${++uid}`;
+      const wrap = document.createElement('div');
+      wrap.className = 'model';
+      wrap.innerHTML = template(id);
+      container.appendChild(wrap);
+
+      const eps = wrap.querySelector('input[type="range"]');
+      const out = wrap.querySelector('output');
+      const status = wrap.querySelector('.model-status');
+      const curve = wrap.querySelector('.m-curve');
+      const sircLine = wrap.querySelector('.m-sirc');
+      const yLabel = wrap.querySelector('.m-ymax');
+
+      const render = () => {
+        const t = +eps.value;
+        const { pts, peak } = simulate(t);
+        const yMax = niceMax(Math.max(peak, base[1]) * 1.05);
+        const X = (yr) => 48 + yr / 10 * 540;
+        const Y = (v) => 214 - v / yMax * 200;
+        curve.setAttribute('d', 'M' + pts.map(([yr, v]) => `${X(yr).toFixed(1)} ${Y(v).toFixed(1)}`).join(' L'));
+        sircLine.setAttribute('d', `M48 ${Y(base[1]).toFixed(1)} H588`);
+        yLabel.textContent = String(+yMax.toPrecision(2));
+        out.textContent = t.toFixed(2);
+        status.textContent = statusFor(t);
+      };
+
+      let frame = 0;
+      const onInput = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(render); };
+      eps.addEventListener('input', onInput);
+      // The chart is static (no animation), so the reduced-motion state is the same as the normal one.
+      render();
+
+      return {
+        el: wrap,
+        destroy() {
+          cancelAnimationFrame(frame);
+          eps.removeEventListener('input', onInput);
+          wrap.remove();
+        }
+      };
+    }
+  };
+
+  // Cite toggle + BibTeX box (the "cite" link in research.json, action "bibtex").
+  Demos.cite = {
+    mount(container, bibtex) {
+      const id = `cite-${++uid}`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pill cite-toggle';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', id);
+      btn.textContent = 'cite ↓';
+
+      const box = document.createElement('div');
+      box.className = 'cite-box';
+      box.id = id;
+      box.hidden = true;
+      const pre = document.createElement('pre');
+      pre.textContent = bibtex;
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'copy-btn';
+      copy.textContent = 'copy BibTeX';
+      box.append(pre, copy);
+
+      const toggle = () => {
+        const opening = box.hidden;
+        box.hidden = !opening;
+        btn.setAttribute('aria-expanded', String(opening));
+        btn.textContent = opening ? 'cite ↑' : 'cite ↓';
+      };
+      let timer = 0;
+      const doCopy = async () => {
+        const label = 'copy BibTeX';
+        try {
+          await navigator.clipboard.writeText(bibtex);
+          copy.textContent = 'copied!';
+        } catch (e) {
+          const range = document.createRange();
+          range.selectNodeContents(pre);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          let copied = false;
+          try { copied = document.execCommand('copy'); } catch (err) {}
+          copy.textContent = copied ? 'copied!' : 'selected: press ⌘C or Ctrl+C';
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => { copy.textContent = label; }, 1800);
+      };
+      btn.addEventListener('click', toggle);
+      copy.addEventListener('click', doCopy);
+      container.append(btn, box);
+
+      return {
+        button: btn,
+        box,
+        destroy() {
+          clearTimeout(timer);
+          btn.removeEventListener('click', toggle);
+          copy.removeEventListener('click', doCopy);
+          btn.remove();
+          box.remove();
+        }
+      };
+    }
+  };
+})();

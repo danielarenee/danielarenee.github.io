@@ -1,0 +1,207 @@
+{
+  "tabs": [
+    { "key": "sideQuests", "label": "Side quests" },
+    { "key": "writing", "label": "Writing & talks" },
+    { "key": "honors", "label": "Honors" },
+    { "key": "leadership", "label": "Leadership" },
+    { "key": "lens", "label": "Through my lens" }
+  ],
+  "notes": {
+    "sideQuests": "side quests are things I build for fun, for people, or for a hackathon."
+  },
+  "sideQuests": [
+    {
+      "id": "colorscore",
+      "title": "Colorscore",
+      "label": "Build · CSC2025 · 1st place nationally, accessibility",
+      "color": "#BE123C",
+      "tint": "#FCEEF1",
+      "viz": "colorscore",
+      "short": "A soccer-viewing app for people with color blindness, so both teams stay easy to tell apart.",
+      "body": "With my team, I built Colorscore, an app meant to transform the experience of watching soccer matches for people with color blindness. It uses two machine learning models to detect and classify players in real time, then overlays shapes and customizable colors so viewers can tell the teams apart.",
+      "meta": "Changemakers Social Challenge (CSC2025) · Accessibility category · Enactus & Apple",
+      "links": [
+        { "label": "read the story", "href": "https://blog.udlap.mx/blog/2025/11/20/estudiantes-de-la-udlap-triunfan-en-el-changemakers-social-challenge-csc2025/" }
+      ],
+      "todo": ["short"]
+    }
+  ],
+  "writing": [
+    {
+      "kind": "talk",
+      "chip": "SLIDES",
+      "title": "An Algorithm for Constructing Inter-City Road Connectivity Networks",
+      "meta": "XIV Conference of the Mexican Society for Operations Research · Universidad de Monterrey",
+      "date": "Oct 2026",
+      "project": "fig-3",
+      "href": "https://drive.google.com/file/d/1IFfpKJDc5H90REQ1ubj3TmydcHsMudCI/view?usp=sharing"
+    },
+    {
+      "kind": "poster",
+      "chip": "POSTER",
+      "title": "Bacterial Bioremediation of Para-Nitrophenol",
+      "gist": "Using bacteria to break down para-nitrophenol, a toxic industrial pollutant.",
+      "meta": "Atoyac River Rehabilitation Forum (2025); 22nd National Conference of Biological Sciences (2026)",
+      "date": "2025–2026"
+    },
+    {
+      "kind": "article",
+      "chip": "ES",
+      "lang": "es",
+      "title": "Del campus a los caminos mínimos: cómo encontrar la mejor ruta entre edificios",
+      "gist": "How shortest-path algorithms like Dijkstra’s find the quickest walk between campus buildings.",
+      "meta": "La Catarina, UDLAP · Science reporter",
+      "date": "2025",
+      "href": "https://lacatarina.udlap.mx/2025/04/del-campus-a-los-caminos-minimos-como-encontrar-la-mejor-ruta-entre-edificios/"
+    },
+    {
+      "kind": "article",
+      "chip": "ES",
+      "lang": "es",
+      "title": "Worldcoin: ¿Escanearías tu iris a cambio de dinero?",
+      "gist": "A look at Worldcoin, which pays in crypto for iris scans, and what that means for biometric privacy.",
+      "meta": "La Catarina, UDLAP · Science reporter",
+      "date": "2024",
+      "href": "https://lacatarina.udlap.mx/2024/09/worldcoin-escanearias-tu-iris-a-cambio-de-dinero/"
+    },
+    {
+      "kind": "article",
+      "chip": "ES",
+      "lang": "es",
+      "title": "La feminización de la inteligencia artificial y la antropomorfización de los asistentes virtuales",
+      "gist": "On the feminization of AI and why virtual assistants are given human, often female, personas.",
+      "meta": "Contexto, UDLAP",
+      "date": "2024",
+      "href": "https://contexto.udlap.mx/la-feminizacion-de-la-inteligencia-artificial-y-la-antropomorfizacion-de-los-asistentes-virtuales/"
+    }
+  ],
+  "honors": [
+    {
+      "year": "2025",
+      "title": "National 1st Place, Changemakers Social Challenge (CSC2025)",
+      "meta": "Accessibility category · Enactus & Apple · for Colorscore",
+      "related": "colorscore",
+      "links": [
+        { "label": "read the story", "href": "https://blog.udlap.mx/blog/2025/11/20/estudiantes-de-la-udlap-triunfan-en-el-changemakers-social-challenge-csc2025/" }
+      ]
+    },
+    {
+      "year": "2025",
+      "title": "Applied Mathematics School, KAUST",
+      "body": "A one-week KAUST program introducing undergraduate and master’s students to research topics in applied mathematics and computational science.",
+      "meta": "Selected participant · KAUST · Saudi Arabia",
+      "links": [
+        { "label": "explore the Applied Mathematics School", "href": "https://cemse.kaust.edu.sa/internship-opportunities/applied-mathematics-school-ams" },
+        { "label": "official KAUST post", "href": "https://www.linkedin.com/posts/ams25-kaust-ams25-ugcPost-7404074164619268096-6kjr/" }
+      ]
+    },
+    {
+      "year": "2024–present",
+      "title": "Telmex–Telcel Foundation Scholar",
+      "body": "A scholarship recognizing my academic performance and supporting students in higher education.",
+      "links": [
+        { "label": "about the scholarship", "href": "https://www.fundaciontelmextelcel.org/es/becas" }
+      ]
+    },
+    {
+      "year": "TODO",
+      "title": "Honors Program, UDLAP",
+      "body": "Top 15% for academic excellence.",
+      "todo": ["year"]
+    }
+  ],
+  "leadership": [
+    {
+      "when": "2026–27",
+      "title": "School of Sciences Student Representative, UDLAP",
+      "body": "After a year as President of the Data Science Student Board, I was elected UDLAP’s School of Sciences Student Representative for 2026–27. Now I get to represent students across ALL science majors! With great power comes great responsibility…",
+      "links": [
+        { "label": "LinkedIn", "href": "https://www.linkedin.com/feed/update/urn:li:activity:7452734833773957120/" }
+      ],
+      "todo": ["body"]
+    },
+    {
+      "when": "Oct 2025",
+      "title": "President, Data Science Student Board",
+      "body": "As President of the Data Science Student Board, I led the organization of the II National Data Science Conference at UDLAP: we hosted talks, workshops, a datathon, a poster competition, and more.",
+      "links": [
+        { "label": "conference website", "href": "https://sites.google.com/view/iicncd/iicncd" }
+      ],
+      "todo": ["body"]
+    },
+    {
+      "when": "Apr 2026",
+      "title": "Micron Global Women’s Mentorship Program",
+      "body": "Just joined the Micron Global Women’s Mentorship Program cohort. Excited to learn from women scientists and engineers from all over the world! <3",
+      "todo": ["body"]
+    },
+    {
+      "when": "Feb 2026",
+      "title": "Panel moderator, International Day of Women and Girls in Science",
+      "body": "I recently moderated a panel for the International Day of Women and Girls in Science at UDLAP, with three women scientists I deeply admire.",
+      "links": [
+        { "label": "LinkedIn", "href": "https://www.linkedin.com/feed/update/urn:li:activity:7427592019134476288/" }
+      ],
+      "todo": ["body"]
+    },
+    {
+      "when": "Feb 2026",
+      "title": "Judge, ExpoScience",
+      "body": "Full-circle moment: I was a judge at the ExpoScience contest organized by my high school, the same competition that sparked my research journey years ago hehe",
+      "todo": ["body"]
+    }
+  ],
+  "lens": [
+    {
+      "n": "01",
+      "where": "KAUST",
+      "caption": "My desk at KAUST, working on simulations for the paper!",
+      "alt": "My desk at KAUST: a laptop showing simulation plots, sticky notes with the model's equations, a KAUST cup and a KAUST teddy bear",
+      "src": "lens/lens-1.jpg",
+      "width": 800,
+      "height": 1200,
+      "thumb": "lens/lens-1-t.jpg"
+    },
+    {
+      "n": "02",
+      "where": "KAUST",
+      "caption": "The Applied Mathematics School cohort, my friends from all over the world",
+      "alt": "The Applied Mathematics School cohort giving thumbs up in front of a glass building at KAUST",
+      "src": "lens/lens-2.jpg",
+      "width": 1200,
+      "height": 800,
+      "thumb": "lens/lens-2-t.jpg"
+    },
+    {
+      "n": "03",
+      "where": "UDLAP",
+      "caption": "My beautiful uni",
+      "alt": "A brick building at UDLAP with a row of international flags under an evening sky",
+      "src": "lens/lens-3.jpg",
+      "width": 800,
+      "height": 1200,
+      "thumb": "lens/lens-3-t.jpg"
+    },
+    {
+      "n": "04",
+      "where": "UDLAP",
+      "caption": "The Honors Program ceremony, ft. my best friend",
+      "alt": "Me holding my Honors Program certificate next to my best friend on the UDLAP lawn",
+      "src": "lens/lens-4.jpg",
+      "width": 800,
+      "height": 1200,
+      "thumb": "lens/lens-4-t.jpg"
+    },
+    {
+      "n": "05",
+      "where": "LAB",
+      "caption": "I used to do microbiology research for fun!",
+      "alt": "Holding a small beaker of my bacterial strain vials, labeled Cepas Daniela, outside the Medical Microbiology and Biotechnology Research Laboratory",
+      "src": "lens/lens-5.jpg",
+      "width": 800,
+      "height": 1200,
+      "thumb": "lens/lens-5-t.jpg"
+    }
+  ],
+  "todo": ["notes.sideQuests"]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "country": "México",
+    "institution": "UDLAP",
+    "city": "Puebla",
+    "lat": 19.05,
+    "lon": -98.28,
+    "status": "done",
+    "when": "home",
+    "color": "#1E3A8A"
+  },
+  {
+    "country": "Saudi Arabia",
+    "institution": "KAUST",
+    "lat": 22.31,
+    "lon": 39.10,
+    "status": "done",
+    "when": "2025–26",
+    "color": "#0F766E"
+  },
+  {
+    "country": "Canada",
+    "institution": "INRS",
+    "city": "Québec",
+    "lat": 46.81,
+    "lon": -71.21,
+    "status": "incoming",
+    "when": "summer 2027",
+    "program": "Mitacs Globalink",
+    "color": "#C2410C"
+  }
+]
