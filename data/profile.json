@@ -95,11 +95,11 @@
   ],
   "mentoring": {
     "lead": "Starting out in research, or applying abroad from Latin America? I’ve been there, and I’d love to help.",
-    "es": "Si estás en prepa o en la universidad y quieres empezar a investigar, o aplicar a internships, estancias de investigación o posgrados en el extranjero, con gusto te ayudo.",
+    "es": "Si estás en prepa o en la universidad y quieres empezar a investigar, o aplicar a internships, estancias de investigación o posgrados en el extranjero, ¡te puedo ayudar!",
     "help": [
       "Finding internships, summer research and grad programs that fit you",
-      "Your CV, statement of purpose or motivation letter",
-      "Your portfolio and LinkedIn",
+      "Reviewing your CV, statement of purpose or motivation letter",
+      "Curating your portfolio and LinkedIn",
       "Networking and reaching out to professors",
       "For high school students: getting started in research and science fairs like ExpoCiencias"
     ],
@@ -108,31 +108,36 @@
         "from": "MEX",
         "to": "SAU",
         "place": "Thuwal, Saudi Arabia",
-        "program": "KAUST Applied Mathematics School (AMS)"
+        "program": "KAUST Applied Mathematics School (AMS)",
+        "href": "https://cemse.kaust.edu.sa/internship-opportunities/applied-mathematics-school-ams"
       },
       {
         "from": "MEX",
         "to": "SAU",
         "place": "Thuwal, Saudi Arabia",
-        "program": "KAUST Visiting Student Research Program (VSRP)"
+        "program": "KAUST Visiting Student Research Program (VSRP)",
+        "href": "https://admissions.kaust.edu.sa/study/internships"
       },
       {
         "from": "MEX",
         "to": "CAN",
         "place": "Québec, Canada",
-        "program": "Mitacs Globalink Research Internship (GRI)"
+        "program": "Mitacs Globalink Research Internship (GRI)",
+        "href": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/"
       },
       {
         "from": "MEX",
         "to": "JPN",
         "place": "Okinawa, Japan",
-        "program": "OIST Research Internship"
+        "program": "OIST Research Internship",
+        "href": "https://www.oist.jp/admissions/research-internship"
       },
       {
         "from": "MEX",
         "to": "CAN",
         "place": "Vancouver, Canada",
-        "program": "UBC Outstanding International Student Scholarship"
+        "program": "UBC Outstanding International Student Award",
+        "href": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/"
       }
     ],
     "cta": {

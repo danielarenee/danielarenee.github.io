@@ -274,3 +274,9 @@ Mandan sobre lo de arriba donde choquen.
 - **Postal:** “…or just to say hi.”
 - **§2:** Community suma “Panelist, Science Connection Program · UPAEP” (jun 2025, fecha tomada del ID del post de LinkedIn). Through my lens suma la foto del póster de bacterias que degradan p-nitrofenol (caption por revisar).
 - **Por pensar:** si el globo se queda con 3 lugares; cómo presentar el proyecto de biorremediación (p-nitrofenol) con fotos; favicon con una caricatura de Daniela con lentes en blanco y negro.
+
+### Ronda 5 (30 dic 2026)
+- **Ícono del sitio:** caricatura de Daniela en blanco y negro (rizos a los lados, lentes redondos, ojitos de punto), en insignia circular. `favicon.svg`, `favicon.ico` (48), `favicon-96.png`, `apple-touch-icon.png` (180, fondo papel). URLs con `?v=2` para saltar la caché.
+- **§3 Mentoring:** “Reviewing your CV…”, “Curating your portfolio and LinkedIn”, “¡te puedo ayudar!”. Boletos horizontales (~320×130) encimados en filas de tres: el talón “admit one” queda bajo el boleto anterior; el que está bajo el mouse sube al frente. Todo el boleto es link a la página oficial del programa (KAUST AMS, VSRP, Mitacs GRI, OIST, UBC). En celular la fila se desliza de lado.
+- **Banner de LinkedIn (`og-image.jpg`):** sin foto: nombre, frase del abstract, danielarenee.me y las figuras 2, 4 y 5 como tarjetas encimadas.
+- UBC se llama “Outstanding International Student Award” (nombre oficial). VSRP enlaza a admissions.kaust.edu.sa/study/internships.
