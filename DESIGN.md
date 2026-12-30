@@ -288,5 +288,5 @@ Mandan sobre lo de arriba donde choquen.
 
 ### Ronda 7 (30 dic 2026)
 - **Correo:** hola@danielarenee.me en el hero, en Mentoring (asunto “Mentoring”) y en la postal (Cloudflare Email Routing).
-- **§3:** dos columnas como antes: a la izquierda la pregunta en dos líneas (“Starting out in research,” / “or applying abroad from Latin America?”), debajo “I’ve been there, and I’d love to help.”, el párrafo en español y el botón; a la derecha los bullets. El tamaño de la pregunta sigue el ancho de su columna (unidades de contenedor) para que la línea 2 siempre quepa. En celular 24px y las líneas fluyen solas.
+- **§3:** dos columnas como antes: a la izquierda la pregunta en dos líneas (“Starting out in research, or” / “applying abroad from Latin America?”), debajo “I’ve been there, and I’d love to help.”, el párrafo en español y el botón; a la derecha los bullets. El tamaño de la pregunta sigue el ancho de su columna (unidades de contenedor) para que la línea 2 siempre quepa. En celular 24px y las líneas fluyen solas.
 - Mitacs GRI = Globalink Research Internship (confirmado).
