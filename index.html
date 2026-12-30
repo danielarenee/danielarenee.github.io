@@ -44,6 +44,9 @@
 }
 </script>
 <script src="js/site.js" defer></script>
+<script src="js/globe.js" defer></script>
+<script src="js/sheet.js" defer></script>
+<script src="js/tabs.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -74,10 +77,8 @@
 <main id="main">
   <section class="hero" id="abstract" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
+      <h1 id="hero-title">Hola, I’m Daniela Renée!</h1>
       <div class="hero-text">
-        <p class="hola">Hola!</p>
-        <h1 id="hero-title">I’m Daniela Renée</h1>
-
         <p class="label">Abstract</p>
         <p class="abstract">I’m a data science undergraduate from Mexico, passionate about the interdisciplinary applications of statistics and mathematics, especially where they meet biology<sup class="fn"><a href="#note-1" id="ref-1" aria-label="Note 1">1</a></sup>. Right now I’m a Data Science Intern at Pfizer U.S.; next summer, Québec<sup class="fn"><a href="#note-2" id="ref-2" aria-label="Note 2">2</a></sup>.</p>
 
@@ -90,9 +91,9 @@
 
         <ul class="pills" aria-label="Contact and profiles">
           <li><a class="pill pill--ink" href="mailto:danielarenee.ram@gmail.com">email me <span aria-hidden="true">↗</span></a></li>
-          <li><a class="pill" href="https://scholar.google.com/citations?user=3csJ9rwAAAAJ" target="_blank" rel="noreferrer">Scholar</a></li>
-          <li><a class="pill" href="https://github.com/danielarenee" target="_blank" rel="noreferrer">GitHub</a></li>
-          <li><a class="pill" href="https://www.linkedin.com/in/danielarenee/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+          <li><a class="pill" href="https://scholar.google.com/citations?user=3csJ9rwAAAAJ" target="_blank" rel="noreferrer">Scholar <span aria-hidden="true">↗</span></a></li>
+          <li><a class="pill" href="https://github.com/danielarenee" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a class="pill" href="https://www.linkedin.com/in/danielarenee/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
         </ul>
 
         <ol class="margin-notes" aria-label="Notes">
@@ -103,14 +104,14 @@
 
       <figure class="hero-globe" aria-labelledby="fig-1-caption">
         <div class="globe-slot" data-globe aria-hidden="true"></div>
-        <figcaption id="fig-1-caption"><span class="fig-no">Fig. 1</span> · where the research happens: México (home), Saudi Arabia (KAUST, 2025–26), Canada (INRS, summer 2027, incoming).</figcaption>
+        <figcaption id="fig-1-caption"><span class="fig-no">Fig. 1</span> · where the research happens: México (home), Saudi Arabia (KAUST, 2025–26), Canada (INRS, summer 2027, incoming).<span class="globe-hint" hidden> drag to spin.</span></figcaption>
       </figure>
     </div>
   </section>
 
   <section class="kpis" aria-label="Academic profile">
     <div class="wrap">
-      <dl class="kpi-grid">
+      <dl class="kpi-grid reveal">
         <div><dt>Degree</dt><dd class="kpi-value">B.Sc. Data Science</dd><dd class="kpi-note">UDLAP, Puebla</dd></div>
         <div><dt>Expected</dt><dd class="kpi-value">2027</dd><dd class="kpi-note">graduation</dd></div>
         <div><dt>GPA</dt><dd class="kpi-value">9.9 / 10</dd><dd class="kpi-note">cumulative</dd></div>
@@ -122,13 +123,29 @@
 
   <section class="research" id="research" aria-labelledby="research-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2 id="research-title"><span class="sec">§1</span> Research</h2>
         <p class="section-note">click a figure to open it</p>
       </div>
       <ol class="rows">
-        <li class="row" id="row-fig-2" data-project="fig-2">
-          <div class="row-art" aria-hidden="true"></div>
+        <li class="row reveal" id="row-fig-2" data-project="fig-2">
+          <div class="row-art" aria-hidden="true">
+            <svg class="art" viewBox="0 0 480 300" focusable="false">
+              <rect x="250" y="36" width="78" height="214" fill="currentColor" opacity=".11"/>
+              <text class="art-label" x="289" y="56" text-anchor="middle">instability band</text>
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path class="art-grid" d="M60 210H420M60 170H420M60 130H420M60 90H420"/>
+                <path class="art-axis" d="M60 36V250H420" stroke-width="1.8"/>
+                <path class="art-muted" d="M60 58C112 60 140 172 192 192C236 208 300 198 420 178" stroke-width="2.6"/>
+                <path class="art-blue" d="M60 248C122 246 172 172 240 160C292 151 360 154 420 157" stroke-width="2.6" stroke-dasharray="7 7"/>
+                <path d="M60 248C80 220 100 108 130 108C160 108 176 206 206 206C236 206 252 118 282 118C308 118 322 190 347 190C372 190 386 148 406 148C413 148 418 156 420 160" stroke="currentColor" stroke-width="4.2"/>
+              </g>
+              <text class="art-label art-label--ink" x="430" y="153">C</text>
+              <text class="art-label art-label--ink" x="430" y="168">I</text>
+              <text class="art-label art-label--ink" x="430" y="183">S</text>
+              <text class="art-label art-label--ink" x="414" y="272">t</text>
+            </svg>
+          </div>
           <div class="row-text">
             <p class="row-meta"><span>Fig. 2 · KAUST</span> <span class="row-status">Preprint · under review</span></p>
             <h3><a class="row-link" href="#fig-2">Compartmental models with infection-driven immune escape</a></h3>
@@ -136,8 +153,19 @@
             <p class="row-open" aria-hidden="true">open fig. 2 <span class="arrow">→</span></p>
           </div>
         </li>
-        <li class="row" id="row-fig-3" data-project="fig-3">
-          <div class="row-art" aria-hidden="true"></div>
+        <li class="row reveal" id="row-fig-3" data-project="fig-3">
+          <div class="row-art" aria-hidden="true">
+            <svg class="art" viewBox="0 0 480 300" focusable="false">
+              <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
+                <path d="M112 196L184 124L240 52M184 124L304 170L380 92L436 178L362 214L304 170M112 196L230 226L304 170"/>
+              </g>
+              <g fill="currentColor">
+                <circle cx="112" cy="196" r="10"/><circle cx="184" cy="124" r="10"/><circle cx="240" cy="52" r="7"/>
+                <circle cx="380" cy="92" r="10"/><circle cx="436" cy="178" r="10"/><circle cx="362" cy="214" r="7"/><circle cx="230" cy="226" r="7"/>
+              </g>
+              <circle class="art-accent" cx="304" cy="170" r="13"/>
+            </svg>
+          </div>
           <div class="row-text">
             <p class="row-meta"><span>Fig. 3 · UDLAP</span> <span class="row-status">Presented Oct 2026</span></p>
             <h3><a class="row-link" href="#fig-3">Constructing inter-city road connectivity networks</a></h3>
@@ -145,8 +173,19 @@
             <p class="row-open" aria-hidden="true">open fig. 3 <span class="arrow">→</span></p>
           </div>
         </li>
-        <li class="row" id="row-fig-4" data-project="fig-4">
-          <div class="row-art" aria-hidden="true"></div>
+        <li class="row reveal" id="row-fig-4" data-project="fig-4">
+          <div class="row-art" aria-hidden="true">
+            <svg class="art" viewBox="0 0 480 300" focusable="false">
+              <g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
+                <path d="M240 72L150 140M240 72L330 140M150 158L100 236M150 158L196 236M330 158L284 236M330 158L380 236"/>
+              </g>
+              <circle cx="240" cy="68" r="18" fill="currentColor"/>
+              <rect x="133" y="130" width="34" height="34" fill="var(--tint, #fff)" stroke="currentColor" stroke-width="4"/>
+              <rect x="313" y="130" width="34" height="34" fill="var(--tint, #fff)" stroke="currentColor" stroke-width="4"/>
+              <g fill="currentColor" opacity=".42"><circle cx="100" cy="240" r="11"/><circle cx="284" cy="240" r="11"/><circle cx="380" cy="240" r="11"/></g>
+              <circle class="art-accent" cx="196" cy="240" r="11"/>
+            </svg>
+          </div>
           <div class="row-text">
             <p class="row-meta"><span>Fig. 4 · UDLAP</span> <span class="row-status">Honors thesis · ongoing</span></p>
             <h3><a class="row-link" href="#fig-4">Optimal pollution control with POMDPs</a></h3>
@@ -154,8 +193,22 @@
             <p class="row-open" aria-hidden="true">open fig. 4 <span class="arrow">→</span></p>
           </div>
         </li>
-        <li class="row" id="row-fig-5" data-project="fig-5">
-          <div class="row-art" aria-hidden="true"></div>
+        <li class="row reveal" id="row-fig-5" data-project="fig-5">
+          <div class="row-art" aria-hidden="true">
+            <svg class="art" viewBox="0 0 480 300" focusable="false">
+              <text class="art-label art-label--ink" x="90" y="46">water quality by station</text>
+              <path d="M40 214C92 196 148 198 200 214C252 230 300 222 350 202C392 186 424 192 450 214" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" opacity=".18"/>
+              <path d="M40 214C92 196 148 198 200 214C252 230 300 222 350 202C392 186 424 192 450 214" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+              <g class="art-axis" fill="none" stroke-width="1.6"><path d="M96 140H150M206 140H266M332 140H386"/></g>
+              <g class="art-axis" fill="none" stroke-width="1.6" stroke-dasharray="4 4"><path d="M123 142V200M236 142V220M359 142V196"/></g>
+              <g fill="currentColor"><rect x="103" y="100" width="12" height="40"/><rect x="119" y="84" width="12" height="56"/><rect x="135" y="108" width="12" height="32"/><rect x="339" y="96" width="12" height="44"/><rect x="355" y="110" width="12" height="30"/><rect x="371" y="90" width="12" height="50"/></g>
+              <g class="art-accent"><rect x="214" y="72" width="12" height="68"/><rect x="230" y="56" width="12" height="84"/><rect x="246" y="78" width="12" height="62"/></g>
+              <g class="art-ink"><circle cx="123" cy="201" r="7"/><circle cx="236" cy="221" r="7"/><circle cx="359" cy="198" r="7"/></g>
+              <text class="art-label art-label--ink" x="123" y="268" text-anchor="middle">st. 1</text>
+              <text class="art-label art-label--ink" x="236" y="268" text-anchor="middle">st. 2</text>
+              <text class="art-label art-label--ink" x="359" y="268" text-anchor="middle">st. 3</text>
+            </svg>
+          </div>
           <div class="row-text">
             <p class="row-meta"><span>Fig. 5 · UDLAP</span> <span class="row-status">In progress</span></p>
             <h3><a class="row-link" href="#fig-5">Wastewater treatment for the Río Atoyac basin</a></h3>
@@ -169,11 +222,10 @@
 
   <section class="beyond" id="beyond" aria-labelledby="beyond-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2 id="beyond-title"><span class="sec">§2</span> Beyond research</h2>
-        <p class="section-note">side quests, writing &amp; talks, honors, leadership, and photos</p>
       </div>
-      <div class="beyond-body" data-beyond>
+      <div class="beyond-body reveal" data-beyond>
         <noscript><p class="section-note">This part of the page needs JavaScript. Everything here is also on my <a href="https://www.linkedin.com/in/danielarenee/">LinkedIn</a>.</p></noscript>
       </div>
     </div>
@@ -182,7 +234,7 @@
 
 <footer class="hola-section" id="hola" aria-labelledby="hola-title">
   <div class="wrap">
-    <div class="postcard">
+    <div class="postcard reveal">
       <div class="postcard-msg">
         <h2 id="hola-title">Say hola</h2>
         <p class="postcard-thanks" data-field="postcard.thanks" hidden></p>
@@ -222,11 +274,11 @@
           <li><span class="label">Email</span><span class="addr-row"><a id="email-link" href="mailto:danielarenee.ram@gmail.com">danielarenee.ram@gmail.com</a><button class="copy-btn" type="button" data-copy-email="#email-link">copy</button></span></li>
           <li><span class="label">GitHub</span><a href="https://github.com/danielarenee" target="_blank" rel="noreferrer">github.com/danielarenee</a></li>
           <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/danielarenee/" target="_blank" rel="noreferrer">linkedin.com/in/danielarenee</a></li>
-          <li><span class="label">Scholar</span><a href="https://scholar.google.com/citations?user=3csJ9rwAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a></li>
+          <li><span class="label">Scholar</span><a href="https://scholar.google.com/citations?user=3csJ9rwAAAAJ" target="_blank" rel="noreferrer">Google Scholar <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
     </div>
-    <p class="credit">Daniela Renée Ramírez Gutiérrez · Data Science, UDLAP <span aria-hidden="true">·</span> <span lang="es">hecho en México</span></p>
+    <div class="credit"><p>Daniela Renée Ramírez Gutiérrez · Data Science, UDLAP</p><p lang="es">hecho en México</p></div>
   </div>
 </footer>
 </body>

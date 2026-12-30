@@ -1,9 +1,11 @@
-/* danielarenee.github.io · site bootstrap (Phase 1, Base).
+/* danielarenee.github.io · site bootstrap.
    - Loads data/*.json once and shares it as Site.data (a Promise).
-   - Tracks prefers-reduced-motion live (§5) as Site.reduced.
+   - Tracks prefers-reduced-motion live (§5) as Site.reduced, and fires
+     "site:motion" when it changes.
    - Copy email (§6.1).
-   - Renders §2 Beyond from data/beyond.json as plain groups (Phase 4 turns
-     them into tabs) and fills small data-driven fields.
+   - Scroll reveal fallback (§5): CSS scroll-driven animations where supported,
+     IntersectionObserver otherwise. Nothing is hidden without JS.
+   - Small DOM helpers (Site.dom) used by tabs.js.
    The essential content (name, abstract, KPIs, project titles, postcard)
    is in index.html itself, for SEO and no-JS. */
 (() => {
@@ -20,6 +22,7 @@
   setMotion(motion.matches);
   const onMotionChange = (e) => {
     setMotion(e.matches);
+    if (e.matches) document.querySelectorAll('.reveal').forEach((n) => n.classList.add('is-in'));
     document.dispatchEvent(new CustomEvent('site:motion', { detail: { reduced: e.matches } }));
   };
   if (motion.addEventListener) motion.addEventListener('change', onMotionChange);
@@ -34,13 +37,14 @@
     })
   )).then(([profile, research, beyond, places]) => ({ profile, research, beyond, places }));
 
+  /* --- DOM helpers ------------------------------------------------------------ */
   const isTodo = (v) => v == null || v === '' || v === 'TODO';
-
   const el = (tag, attrs = {}, ...children) => {
     const node = document.createElement(tag);
     Object.entries(attrs).forEach(([k, v]) => {
       if (v == null || v === false) return;
       if (k === 'class') node.className = v;
+      else if (k === 'style') Object.entries(v).forEach(([p, val]) => node.style.setProperty(p, val));
       else node.setAttribute(k, v === true ? '' : v);
     });
     children.flat().forEach((c) => {
@@ -50,12 +54,10 @@
     return node;
   };
   const isExternal = (href) => /^https?:\/\//.test(href);
-  const link = ({ label, href }) => el('a', isExternal(href)
-    ? { href, target: '_blank', rel: 'noreferrer' }
-    : { href }, label, isExternal(href) ? el('span', { 'aria-hidden': 'true' }, ' ↗') : null);
-  const links = (list) => (list && list.length
-    ? el('p', { class: 'bitem-links' }, list.filter((l) => l.href).map(link))
-    : null);
+  const link = ({ label, href }, cls) => el('a', isExternal(href)
+    ? { href, target: '_blank', rel: 'noreferrer', class: cls }
+    : { href, class: cls }, label, isExternal(href) ? el('span', { 'aria-hidden': 'true' }, ' ↗') : null);
+  Site.dom = { el, link, isTodo, isExternal };
 
   /* --- Copy email (§6.1) ------------------------------------------------------ */
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {
@@ -68,8 +70,9 @@
       try {
         await navigator.clipboard.writeText(source.textContent.trim());
         btn.textContent = 'copied!';
+        btn.classList.add('is-done');
         clearTimeout(timer);
-        timer = setTimeout(() => { btn.textContent = label; }, 1800);
+        timer = setTimeout(() => { btn.textContent = label; btn.classList.remove('is-done'); }, 1800);
       } catch (e) {
         // Silent fallback: select the address so it can be copied by hand.
         const range = document.createRange();
@@ -80,6 +83,28 @@
       }
     });
   });
+
+  /* --- Scroll reveal fallback ------------------------------------------------- */
+  // Browsers with scroll-driven animations do it all in CSS. Elsewhere, items
+  // already on screen are marked first (no flash), then the rest fade in.
+  const cssReveal = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  if (!cssReveal) {
+    const items = [...document.querySelectorAll('.reveal')];
+    if (Site.reduced || !('IntersectionObserver' in window)) {
+      items.forEach((n) => n.classList.add('is-in'));
+    } else {
+      items.forEach((n) => { if (n.getBoundingClientRect().top < window.innerHeight) n.classList.add('is-in'); });
+      root.classList.add('reveal-ready');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      items.filter((n) => !n.classList.contains('is-in')).forEach((n) => io.observe(n));
+    }
+  }
 
   /* --- Small data-driven fields --------------------------------------------- */
   const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
@@ -100,67 +125,10 @@
     });
   };
 
-  /* --- §2 Beyond (plain groups for now) ------------------------------------- */
-  const GROUP_IDS = { sideQuests: 'side-quests', writing: 'writing', honors: 'honors', leadership: 'leadership', lens: 'lens' };
-
-  const renderers = {
-    sideQuests: (item) => el('li', { class: 'bitem', 'data-project': item.id },
-      el('p', { class: 'bitem-label' }, item.label),
-      el('h4', { class: 'bitem-title' }, item.title),
-      !isTodo(item.short) && el('p', {}, item.short),
-      item.meta && el('p', { class: 'bitem-meta' }, item.meta),
-      links(item.links)),
-
-    writing: (item) => el('li', { class: 'bitem' },
-      el('div', { class: 'bitem-top' },
-        el('span', { class: 'chip' }, item.chip),
-        el('span', { class: 'bitem-when' }, item.date)),
-      el('h4', { class: 'bitem-title', lang: item.lang },
-        item.href ? link({ label: item.title, href: item.href }) : item.title),
-      item.gist && el('p', {}, item.gist),
-      item.meta && el('p', { class: 'bitem-meta' }, item.meta)),
-
-    honors: (item) => el('li', { class: 'bitem' },
-      el('div', { class: 'bitem-top' },
-        !isTodo(item.year) && el('span', { class: 'bitem-when bitem-when--year' }, item.year),
-        el('h4', { class: 'bitem-title' }, item.title)),
-      item.body && el('p', {}, item.body),
-      item.meta && el('p', { class: 'bitem-meta' }, item.meta),
-      links(item.links)),
-
-    leadership: (item) => el('li', { class: 'bitem' },
-      el('div', { class: 'bitem-top' },
-        el('span', { class: 'bitem-when' }, item.when),
-        el('h4', { class: 'bitem-title' }, item.title)),
-      item.body && el('p', {}, item.body),
-      links(item.links)),
-
-    lens: (item) => el('li', {},
-      el('figure', {},
-        el('img', { src: item.src, alt: item.alt, width: item.width, height: item.height, loading: 'lazy', decoding: 'async' }),
-        el('figcaption', {},
-          el('span', { class: 'lens-where' }, `${item.n} · ${item.where}`),
-          el('span', {}, item.caption))))
-  };
-
-  const renderBeyond = (beyond) => {
-    const host = document.querySelector('[data-beyond]');
-    if (!host) return;
-    host.replaceChildren(...beyond.tabs.map(({ key, label }) => {
-      const items = beyond[key] || [];
-      const note = beyond.notes && beyond.notes[key];
-      return el('section', { class: 'bgroup', id: GROUP_IDS[key], 'aria-labelledby': `${GROUP_IDS[key]}-title` },
-        el('h3', { id: `${GROUP_IDS[key]}-title` }, label),
-        note && el('p', { class: 'section-note' }, note),
-        el('ul', { class: key === 'lens' ? 'lens-grid' : 'blist' }, items.map(renderers[key])));
-    }));
-  };
-
   Site.data
     .then((data) => {
       fillFields(data.profile);
       checkRows(data.research);
-      renderBeyond(data.beyond);
       document.dispatchEvent(new CustomEvent('site:data', { detail: data }));
     })
     .catch((err) => console.error('[site] could not load content', err));

@@ -75,14 +75,15 @@
 
       const wrap = document.createElement('div');
       wrap.className = 'netdemo';
-      const map = make('svg', { class: 'netdemo-map', viewBox: '0 0 576 382', role: 'img', 'aria-label': 'Illustrative road network between 28 Mexican cities' });
+      const map = make('svg', { class: 'netdemo-map', viewBox: '0 0 576 382', role: 'group', 'aria-label': 'Illustrative road network between 28 Mexican cities. Choose a city to draw the shortest paths from it.' });
       map.appendChild(make('path', { d: OUTLINE, fill: 'currentColor', 'fill-opacity': '.07', stroke: 'currentColor', 'stroke-width': '3.4', 'stroke-linejoin': 'round' }));
       const edges = make('path', { class: 'mx-edges', d: EDGES, fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', opacity: '.7' });
       map.appendChild(edges);
       const layer = make('g', { fill: 'none', stroke: 'currentColor', 'stroke-width': '2.6', 'stroke-linecap': 'round' });
       map.appendChild(layer);
       const nodeGroup = make('g', { class: 'mx-nodes', fill: 'currentColor' });
-      const nodes = CITIES.map(([, x, y]) => make('circle', { cx: x, cy: y, r: key(x, y) === key(...START) ? '7' : '5' }));
+      // Each city is a keyboard stop: Tab moves between cities, Enter or Space draws its paths.
+      const nodes = CITIES.map(([name, x, y]) => make('circle', { cx: x, cy: y, r: key(x, y) === key(...START) ? '7' : '5', tabindex: '0', role: 'button', 'aria-label': `Shortest paths from ${name}` }));
       nodeGroup.append(...nodes);
       map.appendChild(nodeGroup);
       const marker = make('circle', { class: 'map-marker', r: '11', fill: 'none', 'stroke-width': '3', visibility: 'hidden' });
@@ -191,6 +192,18 @@
         const k = nearest(...locate(e), 60);
         if (k) draw(k, animate);
       };
+      const nodeKey = (c) => key(c.getAttribute('cx'), c.getAttribute('cy'));
+      const onFocus = (e) => { if (e.target.tagName === 'circle') point(nodeKey(e.target)); };
+      const onBlur = () => point(null);
+      const onKey = (e) => {
+        if (e.target.tagName !== 'circle' || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault();
+        draw(nodeKey(e.target), animate);
+        point(nodeKey(e.target));
+      };
+      nodeGroup.addEventListener('focusin', onFocus);
+      nodeGroup.addEventListener('focusout', onBlur);
+      nodeGroup.addEventListener('keydown', onKey);
       map.addEventListener('pointermove', onMove);
       map.addEventListener('pointerleave', onLeave);
       map.addEventListener('click', onClick);
@@ -210,6 +223,9 @@
           map.removeEventListener('pointermove', onMove);
           map.removeEventListener('pointerleave', onLeave);
           map.removeEventListener('click', onClick);
+          nodeGroup.removeEventListener('focusin', onFocus);
+          nodeGroup.removeEventListener('focusout', onBlur);
+          nodeGroup.removeEventListener('keydown', onKey);
           wrap.remove();
         }
       };

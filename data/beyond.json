@@ -160,7 +160,9 @@
       "src": "lens/lens-1.jpg",
       "width": 800,
       "height": 1200,
-      "thumb": "lens/lens-1-t.jpg"
+      "thumb": "lens/lens-1-t.jpg",
+      "thumbWidth": 440,
+      "thumbHeight": 660
     },
     {
       "n": "02",
@@ -170,7 +172,9 @@
       "src": "lens/lens-2.jpg",
       "width": 1200,
       "height": 800,
-      "thumb": "lens/lens-2-t.jpg"
+      "thumb": "lens/lens-2-t.jpg",
+      "thumbWidth": 660,
+      "thumbHeight": 440
     },
     {
       "n": "03",
@@ -180,7 +184,9 @@
       "src": "lens/lens-3.jpg",
       "width": 800,
       "height": 1200,
-      "thumb": "lens/lens-3-t.jpg"
+      "thumb": "lens/lens-3-t.jpg",
+      "thumbWidth": 440,
+      "thumbHeight": 660
     },
     {
       "n": "04",
@@ -190,7 +196,9 @@
       "src": "lens/lens-4.jpg",
       "width": 800,
       "height": 1200,
-      "thumb": "lens/lens-4-t.jpg"
+      "thumb": "lens/lens-4-t.jpg",
+      "thumbWidth": 440,
+      "thumbHeight": 660
     },
     {
       "n": "05",
@@ -200,7 +208,9 @@
       "src": "lens/lens-5.jpg",
       "width": 800,
       "height": 1200,
-      "thumb": "lens/lens-5-t.jpg"
+      "thumb": "lens/lens-5-t.jpg",
+      "thumbWidth": 440,
+      "thumbHeight": 660
     }
   ],
   "todo": ["notes.sideQuests"]

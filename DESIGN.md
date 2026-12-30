@@ -93,7 +93,7 @@ Header sticky → **§0 Hero/Abstract** (+ globo) → **franja de KPIs** → **�
 
 ### 4.2 Hero (§0)
 Dos columnas que se apilan en móvil:
-- **Izquierda:** “Hola!” (Geist 600, ~28px, `--blue`, sin subrayado) → H1 **“I’m Daniela Renée”** (sin punto final) → etiqueta `ABSTRACT` → abstract corto en su voz:
+- **Izquierda:** H1 **“Hola, I’m Daniela Renée!”** (a todo el ancho del hero, en una línea en escritorio), todo en `--ink`, “Hola,” incluido (cambio de Daniela, 30 dic 2026; antes “Hola!” aparte + “I’m Daniela Renée”) → etiqueta `ABSTRACT` → abstract corto en su voz:
   > I’m a data science undergraduate from Mexico, passionate about the interdisciplinary applications of statistics and mathematics, especially where they meet biology¹. Right now I’m a Data Science Intern at Pfizer U.S.; next summer, Québec².
   
   → `QUESTIONS I’M WORKING ON` (3 preguntas con flecha del color de su proyecto) → pills: **email me** (negra), Scholar, GitHub, LinkedIn → notas al margen (mono 12px): ¹ microbiología “for fun” (enlaza a lens), ² INRS vía Mitacs Globalink, verano 2027.
