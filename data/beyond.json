@@ -28,9 +28,52 @@
       "color": "#BE123C",
       "tint": "#FCEEF1",
       "viz": "colorscore",
+      "gallery": {
+        "label": "slide & photos",
+        "title": "Colorscore at CSC2025",
+        "items": [
+          {
+            "src": "assets/colorscore/csc2025-slide.webp",
+            "width": 2400,
+            "height": 1350,
+            "wide": true,
+            "full": true,
+            "alt": "Our Colorscore pitch slide, in Spanish: app screens for team stats, picking a symbol and color per team, adding teams, live match detection and real-time classification, plus the tech stack.",
+            "caption": "The slide we used to pitch Colorscore at CSC2025 (in Spanish)."
+          },
+          {
+            "src": "assets/colorscore/pitch.webp",
+            "width": 2000,
+            "height": 1125,
+            "alt": "Our team of four presenting Colorscore to three judges, with the pitch slide on a big screen.",
+            "caption": "Pitching Colorscore to the judges."
+          },
+          {
+            "src": "assets/colorscore/demo.webp",
+            "width": 2000,
+            "height": 1125,
+            "alt": "The live demo on the big screen: a soccer match where one team’s players are marked with blue shapes and the other team’s with yellow ones.",
+            "caption": "The live demo: each team gets its own shape and color."
+          },
+          {
+            "src": "assets/colorscore/team.webp",
+            "width": 1400,
+            "height": 1400,
+            "alt": "Our team of four on stage holding the plaque for first place in Accessibility.",
+            "caption": "Our team with the plaque: national 1st place, Accessibility."
+          },
+          {
+            "src": "assets/colorscore/plaque.webp",
+            "width": 1400,
+            "height": 1400,
+            "alt": "Me sitting on the stage, smiling, holding my badge and the first-place plaque.",
+            "caption": "And me, with the plaque."
+          }
+        ]
+      },
       "short": "A soccer-viewing app for people with color blindness, so both teams stay easy to tell apart.",
       "body": [
-        "With my team, I built Colorscore, an app meant to transform the experience of watching soccer matches for people with color blindness. It uses two machine learning models to detect and classify players in real time, then overlays shapes and customizable colors so viewers can tell the teams apart.",
+        "With my team, I built Colorscore, an app meant to transform the experience of watching soccer matches for people with color blindness. It uses two machine learning models to detect and classify players in real time, then overlays shapes and customizable colors so viewers can tell the teams apart. I trained the models and made sure they were fast enough, yet light enough, to run on an iPhone.",
         "We built it for the Changemakers Social Challenge (CSC2025), a hackathon by Enactus and Apple, and won national 1st place in the Accessibility category."
       ],
       "links": [
@@ -46,15 +89,6 @@
     }
   ],
   "writing": [
-    {
-      "kind": "talk",
-      "chip": "Talk slides",
-      "title": "An Algorithm for Constructing Inter-City Road Connectivity Networks",
-      "meta": "Presented at the XIV Conference of the Mexican Society for Operations Research, Universidad de Monterrey.",
-      "date": "Oct 2026",
-      "project": "fig-3",
-      "href": "https://drive.google.com/file/d/1IFfpKJDc5H90REQ1ubj3TmydcHsMudCI/view?usp=sharing"
-    },
     {
       "kind": "poster",
       "chip": "Poster",
@@ -133,7 +167,7 @@
       "when": "2026–27",
       "title": "School of Sciences Student Representative",
       "org": "UDLAP",
-      "body": "Elected to represent students from every science major in the School of Sciences, after a year leading the Data Science Student Board.",
+      "body": "Elected to represent 1,500+ students from 11 science programs as a voting member of the university’s academic, administrative and advisory councils. I work on initiatives that advocate for students, like student data protection and responsible AI use, and follow up on individual student cases.",
       "links": [
         {
           "label": "LinkedIn",
@@ -143,10 +177,10 @@
     },
     {
       "group": "Leadership",
-      "when": "Oct 2025",
+      "when": "2025–26",
       "title": "President, Data Science Student Board",
       "org": "UDLAP",
-      "body": "Led the organization of the II National Data Science Conference at UDLAP: talks, workshops, a datathon, a poster competition and more.",
+      "body": "Led a five-member board representing ~100 data science students. I led the organization of the II National Data Science Conference at UDLAP, two days of talks, workshops, an expert panel, a student poster competition and a data ethics forum, and organized two datathons where students worked with data on real scientific problems: one on water contamination and one on exoplanets.",
       "links": [
         {
           "label": "conference website",

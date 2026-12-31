@@ -66,12 +66,56 @@
       : null);
     const paras = (body) => (Array.isArray(body) ? body : body ? [body] : []).map((t) => el('p', {}, t));
 
+    /* Gallery viewer: a side quest with "gallery" opens its images (later also
+       photos or a video) large in a modal <dialog>. Esc, the × or a click
+       outside closes it, and focus goes back to what opened it. */
+    let viewer = null;
+    let opener = null;
+    const closeGallery = () => viewer && viewer.open && viewer.close();
+    const openGallery = (g, from) => {
+      if (!viewer) {
+        viewer = el('dialog', { class: 'viewer' });
+        viewer.addEventListener('click', (e) => { if (e.target === viewer) closeGallery(); });
+        viewer.addEventListener('close', () => {
+          document.documentElement.classList.remove('viewer-open');
+          if (opener && opener.isConnected) opener.focus();
+        });
+        document.body.append(viewer);
+      }
+      opener = from;
+      const close = el('button', { class: 'sheet-close viewer-close', type: 'button', 'aria-label': 'Close' }, el('span', { 'aria-hidden': 'true' }, '×'));
+      close.addEventListener('click', closeGallery);
+      viewer.setAttribute('aria-label', g.title || g.label);
+      viewer.replaceChildren(
+        el('div', { class: 'viewer-bar' }, el('p', { class: 'viewer-title' }, g.title || g.label), close),
+        el('div', { class: 'viewer-items' }, g.items.map((it, i) => el('figure', { class: it.wide ? 'viewer-item viewer-item--wide' : 'viewer-item' },
+          el('img', { src: it.src, alt: it.alt || '', width: it.width, height: it.height, decoding: 'async', loading: i ? 'lazy' : null }),
+          (it.caption || it.full) && el('figcaption', {}, it.caption,
+            it.full && el('a', { href: it.src, target: '_blank', rel: 'noreferrer', class: 'viewer-full' }, 'full size', el('span', { 'aria-hidden': 'true' }, ' ↗')))))));
+      document.documentElement.classList.add('viewer-open');
+      viewer.showModal();
+      close.focus();
+    };
+
     const panels = {
       sideQuests: (items) => el('div', { class: 'quests' },
         intros.sideQuests && el('p', { class: 'panel-intro' }, intros.sideQuests),
         items.map((q) => {
-          const art = el('div', { class: 'quest-art', 'aria-hidden': 'true' });
+          const g = q.gallery && q.gallery.items && q.gallery.items.length ? q.gallery : null;
+          const art = g
+            ? el('button', { class: 'quest-art quest-art--open', type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `See the ${g.label}` })
+            : el('div', { class: 'quest-art', 'aria-hidden': 'true' });
           if (q.viz === 'colorscore') art.innerHTML = COLORSCORE_ART;
+          if (g) {
+            art.append(el('span', { class: 'quest-art-hint', 'aria-hidden': 'true' }, `see the ${g.label} →`));
+            art.addEventListener('click', () => openGallery(g, art));
+          }
+          const links = linkRow(q.links) || (g && el('p', { class: 'item-links' }));
+          if (g) {
+            const btn = el('button', { class: 'link-btn', type: 'button', 'aria-haspopup': 'dialog' }, g.label, el('span', { 'aria-hidden': 'true' }, ' →'));
+            btn.addEventListener('click', () => openGallery(g, btn));
+            links.prepend(btn);
+          }
           return el('article', { class: 'quest', 'data-project': q.id },
             art,
             el('div', { class: 'quest-text' },
@@ -79,7 +123,7 @@
               el('h3', { class: 'quest-title' }, q.title),
               !isTodo(q.short) && el('p', { class: 'quest-short' }, q.short),
               el('div', { class: 'quest-body' }, paras(q.body)),
-              linkRow(q.links)));
+              links));
         })),
 
       writing: (items) => el('ul', { class: 'writing-list' }, items.map((w) => el('li', {},

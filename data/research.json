@@ -45,8 +45,8 @@
   {
     "id": "fig-3",
     "fig": 3,
-    "file": "fig-3_udlap.pdf",
-    "where": "UDLAP",
+    "file": "fig-3_udlap-uacm.pdf",
+    "where": "UDLAP & UACM",
     "status": "Presented Oct 2026 · manuscript in preparation",
     "color": "#1E3A8A",
     "tint": "#EEF1F8",
@@ -121,7 +121,7 @@
     "date": "Aug 2026–present",
     "short": "A treatment design for the river that crosses Puebla, grounded in what the lab measured.",
     "question": "How can data help clean up one of Mexico’s most polluted rivers?",
-    "did": "The Río Atoyac, which runs through Tlaxcala and Puebla, is considered one of the most polluted rivers in Mexico, receiving industrial and municipal wastewater along its course. I’m analyzing laboratory water-quality measurements to estimate textile-industry contamination, and clustering the contaminants to design a treatment plan for a river-remediation initiative.",
+    "did": "The Río Atoyac, which runs through Tlaxcala and Puebla, is considered one of the most polluted rivers in Mexico, receiving wastewater from factories and towns along its course. I’m analyzing laboratory water-quality measurements to estimate textile-industry contamination, and clustering the contaminants to design a treatment plan for a river-remediation initiative.",
     "methods": [
       "Water quality",
       "Clustering",
