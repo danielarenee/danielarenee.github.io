@@ -164,6 +164,6 @@
     { "text": "olá", "lang": "pt" }
   ],
   "copySays": ["talk soon!"],
-  "copySaysAgain": ["copied it again?", "it’s the same email, I promise", "are you collecting them?", "ok, you definitely have it now", "my email is blushing", "now paste it and hit send :)"],
+  "copySaysAgain": ["copied it again?", "it’s the same email, I promise", "are you collecting them?", "ok, you definitely have it now", { "text": "my email is blushing", "hearts": true }, "now paste it and hit send :)"],
   "postcardSays": ["happy to talk!", "hi you", "bonjour!", "on peut parler en français", "también en español", "we can talk about science", "we can also talk about art", "or coffee", "I love coffee", "are you still here?", "wow...", "idk what to say anymore"]
 }

@@ -324,6 +324,9 @@ sup { line-height: 0; }
 }
 .face.is-saying .face-says { opacity: 1; translate: 0 0; transition: opacity .18s ease, translate .2s var(--ease); }
 .reduce-motion .face-says { translate: none; }
+/* When the email is copied, the header doodle talks to its right (if there's room). */
+.face.says-right .face-says { top: 50%; right: auto; left: calc(100% + 2px); translate: -4px -50%; }
+.face.says-right.is-saying .face-says, .reduce-motion .face.says-right .face-says { translate: 0 -50%; }
 @media (max-width: 900px) {
   .brand-version { display: none; }
 }
@@ -1016,6 +1019,9 @@ html.viewer-open { overflow: hidden; }
 .postcard-doodle .doodle-closed { position: absolute; top: 0; left: 0; visibility: hidden; }
 .postcard-doodle.is-saying .doodle-closed { visibility: visible; }
 .postcard-doodle.is-saying .doodle-open { visibility: hidden; }
+/* Happy (email copied): eyes closed for a moment, then open again while it talks. */
+.postcard-doodle.is-saying.is-awake .doodle-closed { visibility: hidden; }
+.postcard-doodle.is-saying.is-awake .doodle-open { visibility: visible; }
 .doodle-says {
   position: absolute;
   top: 26%;

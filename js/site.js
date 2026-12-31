@@ -87,25 +87,33 @@
       const list = d.profile[talker.dataset.says];
       lines = Array.isArray(list) ? list : [];
     }).catch(() => {});
-    const hide = () => { clearTimeout(timer); talker.classList.remove('is-saying', 'is-happy'); };
-    // A line is a string, or { text, lang } when it isn't English. Happy: eyes
-    // closed, a hop and three little hearts (no hearts with reduced motion).
+    let wake = 0;
+    const hide = () => { clearTimeout(timer); clearTimeout(wake); talker.classList.remove('is-saying', 'is-happy', 'is-awake'); };
+    // A line is a string, or { text, lang, hearts } when it isn't plain English.
+    // Happy (the email was copied): a hop, eyes closed for a moment only, and
+    // hearts on the postcard doodle when the line asks for them (never with
+    // reduced motion). The header one says it to its right when there's room.
     const show = (line, autoHide, happy = false) => {
       out.textContent = typeof line === 'string' ? line : line.text;
       if (line && line.lang) out.lang = line.lang; else out.removeAttribute('lang');
       talker.classList.add('is-saying');
       talker.classList.toggle('is-happy', happy);
+      talker.classList.remove('is-awake');
+      clearTimeout(wake);
+      if (happy) wake = setTimeout(() => talker.classList.add('is-awake'), 900);
+      const room = window.innerWidth - talker.getBoundingClientRect().right;
+      talker.classList.toggle('says-right', happy && talker.classList.contains('face') && room >= out.offsetWidth + 12);
       // A little hop with each new line (restarted every time; CSS decides who hops).
       talker.classList.remove('is-hop');
       void talker.offsetWidth;
       talker.classList.add('is-hop');
-      if (happy && !Site.reduced) {
+      if (happy && line && line.hearts && talker.classList.contains('postcard-doodle') && !Site.reduced) {
         const hearts = el('span', { class: 'hearts', 'aria-hidden': 'true' }, el('span', {}, '♥'), el('span', {}, '♥'), el('span', {}, '♥'));
         talker.append(hearts);
         setTimeout(() => hearts.remove(), 1400);
       }
       clearTimeout(timer);
-      if (autoHide) timer = setTimeout(hide, happy ? 3000 : 2600);
+      if (autoHide) timer = setTimeout(hide, 2600);
     };
     const say = (autoHide) => {
       if (!lines.length) return;
@@ -167,8 +175,9 @@
 
   /* --- Copying the email makes a doodle happy ------------------------------ */
   // The postcard doodle if it's on screen, otherwise the one in the header. The
-  // first copies get profile.json → copySays in order; after that copySaysAgain
-  // takes over and loops (someone copying it over and over).
+  // header one always says the first line of profile.json → copySays. The
+  // postcard one goes through copySays in order, then copySaysAgain on a loop
+  // (someone copying it over and over).
   const EMAIL = 'hola@danielarenee.me';
   let copies = 0;
   const onScreen = (node) => {
@@ -181,9 +190,10 @@
     Site.data.then((d) => {
       const first = d.profile.copySays || [];
       const again = d.profile.copySaysAgain || [];
-      const line = n <= first.length ? first[n - 1] : again.length ? again[(n - first.length - 1) % again.length] : first[first.length - 1];
-      const who = speakers.find((s) => s.talker.classList.contains('postcard-doodle') && onScreen(s.talker))
-        || speakers.find((s) => s.talker.classList.contains('face'));
+      const card = speakers.find((s) => s.talker.classList.contains('postcard-doodle') && onScreen(s.talker));
+      const who = card || speakers.find((s) => s.talker.classList.contains('face'));
+      const line = !card ? first[0]
+        : n <= first.length ? first[n - 1] : again.length ? again[(n - first.length - 1) % again.length] : first[first.length - 1];
       if (line && who) who.show(line, true, true);
     }).catch(() => {});
   };
