@@ -254,19 +254,46 @@
       "fr": "coucou toi"
     },
     {
-      "en": "bonjour!",
-      "es": "bonjour!",
-      "fr": "¡hola!"
+      "en": {
+        "text": "bonjour!",
+        "lang": "fr"
+      },
+      "es": {
+        "text": "bonjour!",
+        "lang": "fr"
+      },
+      "fr": {
+        "text": "¡hola!",
+        "lang": "es"
+      }
     },
     {
-      "en": "on peut parler en français",
-      "es": "on peut parler en français",
-      "fr": "on peut aussi parler espagnol"
+      "en": {
+        "text": "on peut parler en français",
+        "lang": "fr"
+      },
+      "es": {
+        "text": "on peut parler en français",
+        "lang": "fr"
+      },
+      "fr": {
+        "text": "podemos hablar en español",
+        "lang": "es"
+      }
     },
     {
-      "en": "también en español",
-      "es": "and in English too",
-      "fr": "et en anglais aussi"
+      "en": {
+        "text": "también en español",
+        "lang": "es"
+      },
+      "es": {
+        "text": "and in English too",
+        "lang": "en"
+      },
+      "fr": {
+        "text": "and in English too",
+        "lang": "en"
+      }
     },
     {
       "en": "we can talk about science",
