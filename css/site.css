@@ -578,24 +578,25 @@ sup { line-height: 0; }
 .sheet-scroll { overflow: auto; overscroll-behavior: contain; }
 .sheet-body { padding: clamp(24px, 4vw, 44px); }
 .sheet-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted-2); font: 500 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.sheet-status { color: var(--c); }
 .sheet-title { margin-top: 12px; font-size: clamp(28px, 4vw, 36px); line-height: 1.1; letter-spacing: -.03em; }
-.sheet-byline { margin-top: 10px; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
-.sheet-question { margin-top: 28px; padding: 4px 0 4px 18px; border-left: 3px solid var(--c); }
+.sheet-question { margin-bottom: 28px; padding: 4px 0 4px 18px; border-left: 3px solid var(--c); }
 .sheet-question-text { margin-top: 6px; color: var(--ink); font-size: 20px; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; }
-.sheet-grid { display: grid; gap: 28px; margin-top: 32px; }
-@media (min-width: 700px) {
-  .sheet-grid { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.sheet-grid { display: grid; gap: 32px; margin-top: 28px; }
+@media (min-width: 760px) {
+  .sheet-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 56px; align-items: start; }
 }
 @media (min-width: 1000px) {
   .sheet-body { padding: 48px 60px 52px; }
 }
-/* Keywords and links share a small tinted card beside "What I did". */
-.sheet-side { padding: 20px 22px 22px; border-radius: 14px; background: var(--tint, var(--paper)); }
+/* Spec sheet beside the text: label / value rows between thin rules. */
+.sheet-spec { border-bottom: 1px solid var(--line); }
+.spec-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 11px 0 12px; border-top: 1px solid var(--line); }
+.spec-row dt { color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.spec-row dd { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.45; }
+.spec-dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--c); vertical-align: .08em; }
 .sheet-grid .label { margin-bottom: 10px; }
 .sheet-did p { color: var(--ink-2); font-size: 17px; line-height: 1.6; }
-.sheet-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 18px; border-top: 1.5px dashed var(--line-2); }
-.sheet-links .pill { background: var(--surface); }
+.sheet-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .sheet-links:empty { display: none; }
 .sheet-links .cite-box { flex-basis: 100%; }
 .sheet-cite .cite-box { margin-top: 24px; }

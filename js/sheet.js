@@ -49,14 +49,13 @@
           <div class="sheet-body">
             <p class="sheet-meta"></p>
             <h2 class="sheet-title" id="sheet-title"></h2>
-            <p class="sheet-byline"></p>
-            <div class="sheet-question"><p class="label">Research question</p><p class="sheet-question-text"></p></div>
             <div class="sheet-grid">
-              <div class="sheet-did"><h3 class="label">What I did</h3><p></p></div>
-              <div class="sheet-side">
-                <div class="sheet-methods"><h3 class="label">Keywords</h3><ul class="chips"></ul></div>
+              <div class="sheet-main">
+                <div class="sheet-question"><p class="label">Research question</p><p class="sheet-question-text"></p></div>
+                <div class="sheet-did"><h3 class="label">What I did</h3><p></p></div>
                 <div class="sheet-links"></div>
               </div>
+              <dl class="sheet-spec"></dl>
             </div>
             <div class="sheet-cite"></div>
           </div>
@@ -69,8 +68,8 @@
     const sheet = q('.sheet');
     const ui = {
       file: q('.sheet-file'), visual: q('.sheet-visual'), demoTitle: q('.sheet-demo-title'), meta: q('.sheet-meta'), title: q('.sheet-title'),
-      byline: q('.sheet-byline'), question: q('.sheet-question'), questionText: q('.sheet-question-text'),
-      did: q('.sheet-did p'), methods: q('.sheet-methods ul'), links: q('.sheet-links'), cite: q('.sheet-cite'), scroll: q('.sheet-scroll')
+      spec: q('.sheet-spec'), question: q('.sheet-question'), questionText: q('.sheet-question-text'),
+      did: q('.sheet-did p'), links: q('.sheet-links'), cite: q('.sheet-cite'), scroll: q('.sheet-scroll')
     };
 
     let current = null;      // id of the open figure
@@ -86,17 +85,30 @@
       layer.style.setProperty('--c', item.color);
       layer.style.setProperty('--tint', item.tint);
       ui.file.textContent = item.file || `${item.id}.pdf`;
-      ui.meta.replaceChildren(make('span', '', `Fig. ${item.fig} · ${item.where}`), make('span', 'sheet-status', item.status));
+      ui.meta.textContent = `Fig. ${item.fig}`;
       ui.title.textContent = item.title;
 
-      // The people line: coauthors, supervisor or group lead (context lives in "What I did").
-      ui.byline.textContent = item.people || '';
-      ui.byline.hidden = !item.people;
+      // The spec sheet beside the text: only fields the project has.
+      const status = item.status ? [make('span', 'spec-dot'), item.status] : null;
+      const rows = [
+        ['Where', item.where],
+        ['When', item.date],
+        ['Status', status],
+        ['People', item.people],
+        ['Venue', item.venue],
+        ['Keywords', (item.methods || []).join(', ')]
+      ].filter(([, v]) => v && !isTodo(v) && (!Array.isArray(v) || v.length));
+      ui.spec.replaceChildren(...rows.map(([k, v]) => {
+        const row = make('div', 'spec-row');
+        const dd = make('dd');
+        dd.append(...(Array.isArray(v) ? v : [v]));
+        row.append(make('dt', '', k), dd);
+        return row;
+      }));
 
       ui.question.hidden = isTodo(item.question);
       ui.questionText.textContent = isTodo(item.question) ? '' : item.question;
       ui.did.textContent = isTodo(item.did) ? '' : item.did;
-      ui.methods.replaceChildren(...(item.methods || []).map((m) => make('li', 'chip', m)));
 
       ui.links.replaceChildren(...(item.links || []).filter((l) => l.href).map((l) => {
         const a = make('a', 'pill', l.label);
