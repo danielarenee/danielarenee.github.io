@@ -280,7 +280,7 @@ Mandan sobre lo de arriba donde choquen.
 - **§3 Mentoring:** “Reviewing your CV…”, “Curating your portfolio and LinkedIn”, “¡te puedo ayudar!”. Boletos horizontales (~320×130) encimados en filas de tres: el talón “admit one” queda bajo el boleto anterior; el que está bajo el mouse sube al frente. Todo el boleto es link a la página oficial del programa (KAUST AMS, VSRP, Mitacs GRI, OIST, UBC). En celular la fila se desliza de lado.
 - **Banner de LinkedIn (`og-image.jpg`):** sin foto: "Daniela Renée" (sin apellidos), frase del abstract, las figuras 2, 4 y 5 como tarjetas encimadas y el dibujo de Daniela grande, asomándose desde abajo a la izquierda. Sin "Research portfolio" ni la URL. `?v=3`.
 - **404:** "Fig. 404 · page not found": una figura vacía (marco punteado, ejes sin datos, "no data") con el dibujo asomándose; dice una frase en cada hover o tap (lista dentro de `404.html`). Botón de regreso a la página principal.
-- **Frases de los dibujitos:** `profile.json → says` (header: "hola" en español, inglés, francés, árabe, alemán, chino y portugués, cada uno con su `lang`) y `postcardSays` (postal); cada hover o tap dice la siguiente.
+- **Frases de los dibujitos:** `profile.json → says` (header: "hola" en español, inglés, francés, árabe, alemán, chino y portugués, cada uno con su `lang`) y `postcardSays` (postal); cada hover o tap dice la siguiente. En la postal el dibujo tiene los ojos abiertos (`doodle-open.webp`) y los cierra mientras habla (`doodle-closed.webp`, mismo encuadre); las frases largas van en dos líneas (17ch, `text-wrap: balance`).
 - UBC se llama “Outstanding International Student Award” (nombre oficial). VSRP enlaza a admissions.kaust.edu.sa/study/internships.
 
 ### Ronda 6 (30 dic 2026)

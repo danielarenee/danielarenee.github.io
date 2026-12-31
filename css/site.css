@@ -902,12 +902,17 @@ sup { line-height: 0; }
   cursor: pointer;
 }
 .postcard-doodle img { width: 100%; height: auto; }
+/* Eyes open while it listens, closed while it talks (two aligned drawings, swapped). */
+.postcard-doodle .doodle-closed { position: absolute; top: 0; left: 0; visibility: hidden; }
+.postcard-doodle.is-saying .doodle-closed { visibility: visible; }
+.postcard-doodle.is-saying .doodle-open { visibility: hidden; }
 .doodle-says {
   position: absolute;
   top: 26%;
   left: calc(100% + 10px);
   width: max-content;
-  max-width: min(200px, calc(100vw - 104px - 4 * var(--gutter)));
+  max-width: min(17ch, calc(100vw - 104px - 4 * var(--gutter)));
+  text-wrap: balance;
   color: var(--accent);
   font: 500 13px/1.35 var(--mono);
   letter-spacing: .02em;
@@ -931,7 +936,7 @@ sup { line-height: 0; }
 .reduce-motion .postcard-doodle.is-hop img { animation: none; }
 @media (min-width: 860px) {
   .postcard-doodle { align-self: flex-end; width: 132px; margin-top: auto; translate: 0 10px; }
-  .doodle-says { left: auto; right: calc(100% + 12px); max-width: 220px; text-align: right; translate: 4px 0; }
+  .doodle-says { left: auto; right: calc(100% + 12px); max-width: 17ch; text-align: right; translate: 4px 0; }
 }
 .postcard-divider { border-top: 2px dashed var(--line-2); }
 @media (min-width: 860px) {
