@@ -96,6 +96,9 @@ sup { line-height: 0; }
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+/* Languages: text comes in pairs (data-lang="en" / "es"); only the one picked shows. */
+html[data-show="en"] [data-lang="es"], html[data-show="es"] [data-lang="en"] { display: none !important; }
+
 .skip {
   position: absolute;
   top: 8px;
@@ -289,6 +292,32 @@ sup { line-height: 0; }
 .site-nav a.nav-hola { color: var(--accent); }
 .site-nav .nav-hola:hover .nav-dot { border-color: var(--accent); }
 .site-nav .nav-hola[aria-current] .nav-dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 2.5px var(--paper), 0 0 0 4px rgba(194, 65, 12, .2); }
+/* EN / ES switch, between the line and the doodle. The language you're reading
+   is dark (CSS follows <html data-show>, so it's right from the first paint). */
+.langs { flex: none; display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.langs button {
+  min-width: 38px;
+  min-height: 30px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: 500 12px/1 var(--mono);
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.langs button:hover { color: var(--ink); }
+html[data-show="en"] .langs [data-set="en"], html[data-show="es"] .langs [data-set="es"] { background: var(--ink); color: var(--paper); cursor: default; }
+.langs button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* Phones: just the other language, as one small button, so the line keeps its room. */
+@media (max-width: 740px) {
+  .langs { padding: 0; margin: 0 -4px 0 -6px; }
+  html[data-show="en"] .langs [data-set="en"], html[data-show="es"] .langs [data-set="es"] { display: none; }
+  .langs button { min-width: 34px; min-height: 30px; padding: 0; font-size: 11.5px; }
+}
+
 /* Daniela's doodle, on its own at the right end of the header. With a mouse it says
    the next line (profile.json → says) on each hover; on touch, on each tap. */
 .face {
@@ -332,7 +361,21 @@ sup { line-height: 0; }
   .brand-version { display: none; }
 }
 /* Narrow screens: only the dots, plus the name of the section you're in. The other
-   names stay for screen readers. */
+   names stay for screen readers. The Spanish names are longer, so in Spanish this
+   starts on wider screens. */
+@media (max-width: 1000px) {
+  html[data-show="es"] .site-nav a:not([aria-current]) .nav-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  html[data-show="es"] .site-nav a:first-of-type .nav-word { justify-self: start; }
+  html[data-show="es"] .site-nav a:last-of-type .nav-word { justify-self: end; }
+}
 @media (max-width: 740px) {
   .site-nav { margin: 0 6px 0 16px; }
   .site-nav a:not([aria-current]) .nav-word {

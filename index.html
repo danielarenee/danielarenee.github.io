@@ -1,9 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-show="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FBFAF7">
+<script>
+/* Language before the first paint: ?lang=es / ?lang=en, else the saved choice, else English. */
+(function () {
+  var lang = 'en';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'es' || q === 'en') { lang = q; localStorage.setItem('lang', q); }
+    else if (localStorage.getItem('lang') === 'es') lang = 'es';
+  } catch (e) {}
+  document.documentElement.lang = lang;
+  document.documentElement.setAttribute('data-show', lang);
+})();
+</script>
 <meta name="description" content="Data science undergraduate at UDLAP, Mexico. I love math and statistics, especially where they meet biology, and I’m most drawn to problems in public health and the environment.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Daniela Renée">
@@ -24,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=29">
+<link rel="stylesheet" href="css/site.css?v=31">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,7 +56,7 @@
   ]
 }
 </script>
-<script src="js/site.js?v=14" defer></script>
+<script src="js/site.js?v=16" defer></script>
 <script src="js/globe.js?v=5" defer></script>
 <script src="js/sheet.js?v=4" defer></script>
 <script src="js/tabs.js?v=9" defer></script>
@@ -52,7 +65,7 @@
 <script src="js/cursor.js?v=5" defer></script>
 </head>
 <body id="top">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main"><span data-lang="en">Skip to content</span><span data-lang="es">Saltar al contenido</span></a>
 <svg class="sr-defs" aria-hidden="true" focusable="false">
   <defs>
     <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
@@ -70,51 +83,54 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Daniela Renée, back to top"><span class="brand-handle">daniela_renée/</span><span class="brand-version">preprint v3</span></a>
-    <nav class="site-nav" aria-label="Sections">
+    <a class="brand" href="#top" aria-label="Daniela Renée, back to top" data-es-aria-label="Daniela Renée, volver arriba"><span class="brand-handle">daniela_renée/</span><span class="brand-version">preprint v3</span></a>
+    <nav class="site-nav" aria-label="Sections" data-es-aria-label="Secciones">
       <span class="nav-track" aria-hidden="true"><span class="nav-fill"></span></span>
-      <a href="#abstract"><i class="nav-dot" aria-hidden="true"></i><span class="nav-word">abstract</span></a>
-      <a href="#research"><i class="nav-dot" aria-hidden="true"></i><span class="nav-word">research</span></a>
-      <a href="#beyond"><i class="nav-dot" aria-hidden="true"></i><span class="nav-word">beyond</span></a>
-      <a href="#mentoring"><i class="nav-dot" aria-hidden="true"></i><span class="nav-word">mentoring</span></a>
-      <a class="nav-hola" href="#hola"><i class="nav-dot" aria-hidden="true"></i><span class="nav-word">say hola</span></a>
+      <a href="#abstract"><i class="nav-dot" aria-hidden="true"></i><span class="nav-word"><span data-lang="en">abstract</span><span data-lang="es">resumen</span></span></a>
+      <a href="#research"><i class="nav-dot" aria-hidden="true"></i><span class="nav-word"><span data-lang="en">research</span><span data-lang="es">investigación</span></span></a>
+      <a href="#beyond"><i class="nav-dot" aria-hidden="true"></i><span class="nav-word"><span data-lang="en">beyond</span><span data-lang="es">más allá</span></span></a>
+      <a href="#mentoring"><i class="nav-dot" aria-hidden="true"></i><span class="nav-word"><span data-lang="en">mentoring</span><span data-lang="es">mentoría</span></span></a>
+      <a class="nav-hola" href="#hola"><i class="nav-dot" aria-hidden="true"></i><span class="nav-word"><span data-lang="en">say hola</span><span data-lang="es">di hola</span></span></a>
     </nav>
-    <button class="face" type="button" data-says="says" aria-label="my doodle, click for a hello"><img src="favicon-96.png?v=4" alt="" width="34" height="34" decoding="async"><span class="face-says" data-says-out dir="auto" aria-live="polite"></span></button>
+    <div class="langs" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set="en" lang="en" title="English" aria-pressed="true">EN</button><button type="button" data-set="es" lang="es" title="Español" aria-pressed="false">ES</button>
+    </div>
+    <button class="face" type="button" data-says="says" aria-label="my doodle, click for a hello" data-es-aria-label="mi dibujo, haz clic para un hola"><img src="favicon-96.png?v=4" alt="" width="34" height="34" decoding="async"><span class="face-says" data-says-out dir="auto" aria-live="polite"></span></button>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" id="abstract" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
-      <h1 id="hero-title">Hola, I’m Daniela Renée!</h1>
+      <h1 id="hero-title"><span data-lang="en">Hola, I’m Daniela Renée!</span><span data-lang="es">¡Hola, soy Daniela Renée!</span></h1>
       <div class="hero-text">
-        <p class="hero-meta"><span><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg><span class="sr-only">Location: </span>Puebla, Mexico</span><span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.6V16c0 1.9 3 3.8 6.8 3.8s6.8-1.9 6.8-3.8v-3.4L12 16.3l-6.8-3.7z"/></svg><span class="sr-only">Education: </span>B.Sc. Data Science, UDLAP</span></p>
-        <p class="abstract">I love <strong>math</strong> and <strong>statistics</strong>, and their applications across disciplines, especially where they meet <strong>biology</strong><sup class="fn"><a href="#note-1" id="ref-1" aria-label="Note 1">1</a></sup>. I’m most drawn to problems in <strong>public health</strong> and the <strong>environment</strong>.</p>
-        <p class="abstract">Right now I’m a Data Science Intern at Pfizer&nbsp;U.S. Next summer, I’m flying to Québec<sup class="fn"><a href="#note-2" id="ref-2" aria-label="Note 2">2</a></sup> to do research (and to improve my French along the way).</p>
+        <p class="hero-meta"><span><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg><span class="sr-only"><span data-lang="en">Location: </span><span data-lang="es">Ubicación: </span></span><span data-lang="en">Puebla, Mexico</span><span data-lang="es">Puebla, México</span></span><span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.6V16c0 1.9 3 3.8 6.8 3.8s6.8-1.9 6.8-3.8v-3.4L12 16.3l-6.8-3.7z"/></svg><span class="sr-only"><span data-lang="en">Education: </span><span data-lang="es">Estudios: </span></span><span data-lang="en">B.Sc. Data Science, UDLAP</span><span data-lang="es">Lic. en Ciencia de Datos, UDLAP</span></span></p>
+        <p class="abstract"><span data-lang="en">I love <strong>math</strong> and <strong>statistics</strong>, and their applications across disciplines, especially where they meet <strong>biology</strong></span><span data-lang="es">Me encantan las <strong>matemáticas</strong> y la <strong>estadística</strong>, y sus aplicaciones en otras disciplinas, sobre todo donde se cruzan con la <strong>biología</strong></span><sup class="fn"><a href="#note-1" id="ref-1" aria-label="Note 1" data-es-aria-label="Nota 1">1</a></sup><span data-lang="en">. I’m most drawn to problems in <strong>public health</strong> and the <strong>environment</strong>.</span><span data-lang="es">. Lo que más me atrae son los problemas de <strong>salud pública</strong> y <strong>medio ambiente</strong>.</span></p>
+        <p class="abstract"><span data-lang="en">Right now I’m a Data Science Intern at Pfizer&nbsp;U.S. Next summer, I’m flying to Québec</span><span data-lang="es">Ahora mismo soy Data Science Intern en Pfizer&nbsp;U.S. El próximo verano vuelo a Québec</span><sup class="fn"><a href="#note-2" id="ref-2" aria-label="Note 2" data-es-aria-label="Nota 2">2</a></sup><span data-lang="en"> to do research (and to improve my French along the way).</span><span data-lang="es"> para hacer investigación (y, de paso, mejorar mi francés).</span></p>
 
-        <p class="label">Questions I’m working on</p>
+        <p class="label"><span data-lang="en">Questions I’m working on</span><span data-lang="es">Preguntas en las que estoy trabajando</span></p>
         <ul class="questions">
-          <li data-project="fig-2">How do infection and immunity shape epidemic dynamics?</li>
-          <li data-project="fig-5">How can data and models guide environmental decisions?</li>
-          <li data-project="fig-3">How do you turn a country’s road map into a network of cities?</li>
+          <li data-project="fig-2"><span><span data-lang="en">How do infection and immunity shape epidemic dynamics?</span><span data-lang="es">¿Cómo moldean la infección y la inmunidad la dinámica de una epidemia?</span></span></li>
+          <li data-project="fig-5"><span><span data-lang="en">How can data and models guide environmental decisions?</span><span data-lang="es">¿Cómo pueden los datos y los modelos guiar decisiones ambientales?</span></span></li>
+          <li data-project="fig-3"><span><span data-lang="en">How do you turn a country’s road map into a network of cities?</span><span data-lang="es">¿Cómo conviertes el mapa de carreteras de un país en una red de ciudades?</span></span></li>
         </ul>
 
-        <ul class="pills" aria-label="Contact and profiles">
-          <li><a class="pill pill--ink" href="mailto:hola@danielarenee.me">email me <span aria-hidden="true">↗</span></a></li>
+        <ul class="pills" aria-label="Contact and profiles" data-es-aria-label="Contacto y perfiles">
+          <li><a class="pill pill--ink" href="mailto:hola@danielarenee.me"><span data-lang="en">email me</span><span data-lang="es">escríbeme</span> <span aria-hidden="true">↗</span></a></li>
           <li><a class="pill" href="https://scholar.google.com/citations?user=3csJ9rwAAAAJ" target="_blank" rel="noreferrer">Scholar <span aria-hidden="true">↗</span></a></li>
           <li><a class="pill" href="https://github.com/danielarenee" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
           <li><a class="pill" href="https://www.linkedin.com/in/danielarenee/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
         </ul>
 
-        <ol class="margin-notes" aria-label="Notes">
-          <li id="note-1"><span class="fn-mark">1</span> <a href="#bioremediation">I used to do microbiology research for fun!</a></li>
-          <li id="note-2"><span class="fn-mark">2</span> INRS via Mitacs Globalink, summer 2027 · <span class="incoming">incoming</span></li>
+        <ol class="margin-notes" aria-label="Notes" data-es-aria-label="Notas">
+          <li id="note-1"><span class="fn-mark">1</span> <a href="#bioremediation"><span data-lang="en">I used to do microbiology research for fun!</span><span data-lang="es">¡Antes hacía investigación en microbiología por puro gusto!</span></a></li>
+          <li id="note-2"><span class="fn-mark">2</span> <span data-lang="en">INRS via Mitacs Globalink, summer 2027 · <span class="incoming">incoming</span></span><span data-lang="es">INRS con Mitacs Globalink, verano 2027 · <span class="incoming">próximamente</span></span></li>
         </ol>
       </div>
 
       <figure class="hero-globe" aria-labelledby="fig-1-caption">
         <div class="globe-slot" data-globe aria-hidden="true"></div>
-        <figcaption id="fig-1-caption"><span class="fig-no">Fig. 1</span> · where the research happens: Mexico (home), Saudi Arabia (KAUST, 2025–26), Canada (INRS, summer 2027, incoming).<span class="globe-hint" hidden> drag to spin.</span></figcaption>
+        <figcaption id="fig-1-caption"><span class="fig-no">Fig. 1</span> · <span data-lang="en">where the research happens: Mexico (home), Saudi Arabia (KAUST, 2025–26), Canada (INRS, summer 2027, incoming).</span><span data-lang="es">dónde pasa la investigación: México (casa), Arabia Saudita (KAUST, 2025–26), Canadá (INRS, verano 2027, próximamente).</span><span class="globe-hint" hidden> <span data-lang="en">drag to spin.</span><span data-lang="es">arrástralo para girarlo.</span></span></figcaption>
       </figure>
     </div>
   </section>
@@ -122,15 +138,15 @@
   <section class="research" id="research" aria-labelledby="research-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="research-title"><span class="sec">§1</span> Research</h2>
-        <p class="section-note">click a figure to open it</p>
+        <h2 id="research-title"><span class="sec">§1</span> <span data-lang="en">Research</span><span data-lang="es">Investigación</span></h2>
+        <p class="section-note"><span data-lang="en">click a figure to open it</span><span data-lang="es">haz clic en una figura para abrirla</span></p>
       </div>
       <ol class="rows">
         <li class="row" id="row-fig-2" data-project="fig-2">
           <div class="row-art" aria-hidden="true">
             <svg class="art" viewBox="0 0 480 300" focusable="false">
               <g class="draw-fade d2"><rect x="250" y="36" width="78" height="214" fill="currentColor" opacity=".11"/>
-              <text class="art-label" x="289" y="56" text-anchor="middle">instability band</text></g>
+              <text class="art-label" x="289" y="56" text-anchor="middle" data-lang="en">instability band</text><text class="art-label" x="289" y="56" text-anchor="middle" data-lang="es">banda de inestabilidad</text></g>
               <g fill="none" stroke-linecap="round" stroke-linejoin="round">
                 <path class="art-grid" d="M60 210H420M60 170H420M60 130H420M60 90H420"/>
                 <path class="art-axis" d="M60 36V250H420" stroke-width="1.8"/>
@@ -147,10 +163,10 @@
             </svg>
           </div>
           <div class="row-text">
-            <p class="row-meta"><span>Fig. 2 · KAUST</span> <span class="row-status">Preprint · under review</span></p>
+            <p class="row-meta"><span>Fig. 2 · KAUST</span> <span class="row-status"><span data-lang="en">Preprint · under review</span><span data-lang="es">Preprint · en revisión</span></span></p>
             <h3><a class="row-link" href="#fig-2">Compartmental models with infection-driven immune escape</a></h3>
-            <p class="row-short">What happens to an epidemic when infection itself drives the mutations that let a pathogen escape immunity?</p>
-            <p class="row-open" aria-hidden="true">open fig. 2 <span class="arrow">→</span></p>
+            <p class="row-short"><span data-lang="en">What happens to an epidemic when infection itself drives the mutations that let a pathogen escape immunity?</span><span data-lang="es">¿Qué le pasa a una epidemia cuando la propia infección provoca las mutaciones que le permiten a un patógeno escapar de la inmunidad?</span></p>
+            <p class="row-open" aria-hidden="true"><span data-lang="en">open fig. 2</span><span data-lang="es">abrir fig. 2</span> <span class="arrow">→</span></p>
           </div>
         </li>
         <li class="row" id="row-fig-3" data-project="fig-3">
@@ -158,10 +174,10 @@
             <svg class="art" viewBox="0 0 576 382" focusable="false"><use href="#mx-outline" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/></svg>
           </div>
           <div class="row-text">
-            <p class="row-meta"><span>Fig. 3 · UDLAP &amp; UACM</span> <span class="row-status">Presented Oct 2026 · manuscript in preparation</span></p>
+            <p class="row-meta"><span>Fig. 3 · UDLAP &amp; UACM</span> <span class="row-status"><span data-lang="en">Presented Oct 2026 · manuscript in preparation</span><span data-lang="es">Presentado en oct 2026 · manuscrito en preparación</span></span></p>
             <h3><a class="row-link" href="#fig-3">Constructing inter-city road connectivity networks</a></h3>
-            <p class="row-short">Turning a detailed road graph of Mexico into a clean network of which cities connect to which.</p>
-            <p class="row-open" aria-hidden="true">open fig. 3 <span class="arrow">→</span></p>
+            <p class="row-short"><span data-lang="en">Turning a detailed road graph of Mexico into a clean network of which cities connect to which.</span><span data-lang="es">Convertir un grafo detallado de las carreteras de México en una red clara de qué ciudades se conectan con cuáles.</span></p>
+            <p class="row-open" aria-hidden="true"><span data-lang="en">open fig. 3</span><span data-lang="es">abrir fig. 3</span> <span class="arrow">→</span></p>
           </div>
         </li>
         <li class="row" id="row-fig-4" data-project="fig-4">
@@ -179,10 +195,10 @@
             </svg>
           </div>
           <div class="row-text">
-            <p class="row-meta"><span>Fig. 4 · UDLAP</span> <span class="row-status">Honors thesis · ongoing</span></p>
+            <p class="row-meta"><span>Fig. 4 · UDLAP</span> <span class="row-status"><span data-lang="en">Honors thesis · ongoing</span><span data-lang="es">Tesis de honores · en curso</span></span></p>
             <h3><a class="row-link" href="#fig-4">Optimal pollution control with POMDPs</a></h3>
-            <p class="row-short">Deciding how to control pollution when you never fully observe the system you are controlling.</p>
-            <p class="row-open" aria-hidden="true">open fig. 4 <span class="arrow">→</span></p>
+            <p class="row-short"><span data-lang="en">Deciding how to control pollution when you never fully observe the system you are controlling.</span><span data-lang="es">Decidir cómo controlar la contaminación cuando nunca observas por completo el sistema que estás controlando.</span></p>
+            <p class="row-open" aria-hidden="true"><span data-lang="en">open fig. 4</span><span data-lang="es">abrir fig. 4</span> <span class="arrow">→</span></p>
           </div>
         </li>
         <li class="row" id="row-fig-5" data-project="fig-5">
@@ -195,16 +211,16 @@
               <g class="draw-grow d2" fill="currentColor"><rect x="103" y="100" width="12" height="40"/><rect x="119" y="84" width="12" height="56"/><rect x="135" y="108" width="12" height="32"/><rect x="339" y="96" width="12" height="44"/><rect x="355" y="110" width="12" height="30"/><rect x="371" y="90" width="12" height="50"/></g>
               <g class="art-accent draw-grow d3"><rect x="214" y="72" width="12" height="68"/><rect x="230" y="56" width="12" height="84"/><rect x="246" y="78" width="12" height="62"/></g>
               <g class="art-ink"><circle cx="123" cy="201" r="7"/><circle cx="236" cy="221" r="7"/><circle cx="359" cy="198" r="7"/></g>
-              <text class="art-label art-label--ink" x="123" y="268" text-anchor="middle">st. 1</text>
-              <text class="art-label art-label--ink" x="236" y="268" text-anchor="middle">st. 2</text>
-              <text class="art-label art-label--ink" x="359" y="268" text-anchor="middle">st. 3</text>
+              <text class="art-label art-label--ink" x="123" y="268" text-anchor="middle" data-lang="en">st. 1</text><text class="art-label art-label--ink" x="123" y="268" text-anchor="middle" data-lang="es">est. 1</text>
+              <text class="art-label art-label--ink" x="236" y="268" text-anchor="middle" data-lang="en">st. 2</text><text class="art-label art-label--ink" x="236" y="268" text-anchor="middle" data-lang="es">est. 2</text>
+              <text class="art-label art-label--ink" x="359" y="268" text-anchor="middle" data-lang="en">st. 3</text><text class="art-label art-label--ink" x="359" y="268" text-anchor="middle" data-lang="es">est. 3</text>
             </svg>
           </div>
           <div class="row-text">
-            <p class="row-meta"><span>Fig. 5 · UDLAP</span> <span class="row-status">In progress</span></p>
+            <p class="row-meta"><span>Fig. 5 · UDLAP</span> <span class="row-status"><span data-lang="en">In progress</span><span data-lang="es">En progreso</span></span></p>
             <h3><a class="row-link" href="#fig-5">Wastewater treatment for the Río Atoyac basin</a></h3>
-            <p class="row-short">A treatment design for the river that crosses Puebla, grounded in what the lab measured.</p>
-            <p class="row-open" aria-hidden="true">open fig. 5 <span class="arrow">→</span></p>
+            <p class="row-short"><span data-lang="en">A treatment design for the river that crosses Puebla, grounded in what the lab measured.</span><span data-lang="es">Un diseño de tratamiento para el río que cruza Puebla, basado en lo que midió el laboratorio.</span></p>
+            <p class="row-open" aria-hidden="true"><span data-lang="en">open fig. 5</span><span data-lang="es">abrir fig. 5</span> <span class="arrow">→</span></p>
           </div>
         </li>
         <li class="row row--soon" id="row-fig-6" data-project="fig-6">
@@ -219,13 +235,13 @@
                 <path d="M60 196C104 188 132 150 176 142C220 134 244 170 290 158C334 146 360 92 420 80" stroke="currentColor" stroke-width="4.2"/>
                 <path class="art-muted" d="M60 214H120L136 186L152 232L168 204H232L248 176L264 226L280 196H344L360 168L376 222L392 190H420" stroke-width="2.4"/>
               </g>
-              <text class="art-label" x="153" y="57" text-anchor="middle">coming soon</text>
+              <text class="art-label" x="153" y="57" text-anchor="middle" data-lang="en">coming soon</text><text class="art-label" x="153" y="57" text-anchor="middle" data-lang="es">muy pronto</text>
             </svg>
           </div>
           <div class="row-text">
-            <p class="row-meta"><span>Fig. 6 · INRS</span> <span class="row-status">Under construction · summer 2027</span></p>
+            <p class="row-meta"><span>Fig. 6 · INRS</span> <span class="row-status"><span data-lang="en">Under construction · summer 2027</span><span data-lang="es">En construcción · verano 2027</span></span></p>
             <h3>Climate effects on public health</h3>
-            <p class="row-short">Next summer, through Mitacs Globalink, I’ll join the Data Science and Environmental Science lab with Prof. Fateh Chebana at INRS in Québec, using data science methods to study how climate affects public health.</p>
+            <p class="row-short"><span data-lang="en">Next summer, through Mitacs Globalink, I’ll join the Data Science and Environmental Science lab with Prof. Fateh Chebana at INRS in Québec, using data science methods to study how climate affects public health.</span><span data-lang="es">El próximo verano, con Mitacs Globalink, me voy a unir al laboratorio de ciencia de datos y ciencias ambientales del Prof. Fateh Chebana en el INRS, en Québec, para estudiar con métodos de ciencia de datos cómo afecta el clima a la salud pública.</span></p>
           </div>
         </li>
       </ol>
@@ -235,10 +251,10 @@
   <section class="beyond" id="beyond" aria-labelledby="beyond-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="beyond-title"><span class="sec">§2</span> Beyond research</h2>
+        <h2 id="beyond-title"><span class="sec">§2</span> <span data-lang="en">Beyond research</span><span data-lang="es">Más allá de la investigación</span></h2>
       </div>
       <div class="beyond-body reveal" data-beyond>
-        <noscript><p class="section-note">This part of the page needs JavaScript. Everything here is also on my <a href="https://www.linkedin.com/in/danielarenee/">LinkedIn</a>.</p></noscript>
+        <noscript><p class="section-note"><span data-lang="en">This part of the page needs JavaScript. Everything here is also on my <a href="https://www.linkedin.com/in/danielarenee/">LinkedIn</a>.</span><span data-lang="es">Esta parte de la página necesita JavaScript. Todo lo que hay aquí también está en mi <a href="https://www.linkedin.com/in/danielarenee/">LinkedIn</a>.</span></p></noscript>
       </div>
     </div>
   </section>
@@ -246,74 +262,74 @@
   <section class="mentoring" id="mentoring" aria-labelledby="mentoring-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="mentoring-title"><span class="sec">§3</span> Mentoring</h2>
+        <h2 id="mentoring-title"><span class="sec">§3</span> <span data-lang="en">Mentoring</span><span data-lang="es">Mentoría</span></h2>
       </div>
       <div class="mentor reveal">
         <div class="mentor-intro">
-          <p class="mentor-lead"><span>Starting out in research, or</span> <span>applying abroad from Latin America?</span></p>
-          <p class="mentor-sub">I’ve been there, and I’d love to help.</p>
-          <p class="mentor-es">If you’re in high school or university and want to get started in research, or apply to internships, research stays or programs abroad, let’s talk!</p>
-          <p class="mentor-cta pills"><a class="pill pill--ink" href="mailto:hola@danielarenee.me?subject=Mentoring">email me <span aria-hidden="true">↗</span></a><a class="pill" href="agenda/">book a call <span aria-hidden="true">→</span></a><a class="pill" href="notes/">my notes <span aria-hidden="true">→</span></a></p>
+          <p class="mentor-lead"><span data-lang="en"><span>Starting out in research, or</span> <span>applying abroad from Latin America?</span></span><span data-lang="es"><span>¿Empezando a investigar, o</span> <span>aplicando al extranjero desde Latinoamérica?</span></span></p>
+          <p class="mentor-sub"><span data-lang="en">I’ve been there, and I’d love to help.</span><span data-lang="es">Yo pasé por lo mismo y me encantaría ayudarte.</span></p>
+          <p class="mentor-es"><span data-lang="en">If you’re in high school or university and want to get started in research, or apply to internships, research stays or programs abroad, let’s talk!</span><span data-lang="es">Si estás en prepa o en la universidad y quieres empezar a investigar, o aplicar a internships, estancias de investigación o universidades en el extranjero, ¡te puedo ayudar!</span></p>
+          <p class="mentor-cta pills"><a class="pill pill--ink" href="mailto:hola@danielarenee.me?subject=Mentoring" data-es-href="mailto:hola@danielarenee.me?subject=Mentor%C3%ADa"><span data-lang="en">email me</span><span data-lang="es">escríbeme</span> <span aria-hidden="true">↗</span></a><a class="pill" href="agenda/"><span data-lang="en">book a call</span><span data-lang="es">agenda una llamada</span> <span aria-hidden="true">→</span></a><a class="pill" href="notes/"><span data-lang="en">my notes</span><span data-lang="es">mis notas</span> <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="mentor-help">
-          <h3 class="mentor-help-title">I can help with</h3>
+          <h3 class="mentor-help-title"><span data-lang="en">I can help with</span><span data-lang="es">Te puedo ayudar con</span></h3>
           <ul>
-            <li>Finding internships, summer research and grad programs that fit you</li>
-            <li>Feedback on your CV, statement of purpose or motivation letter</li>
-            <li>Curating your portfolio and LinkedIn</li>
-            <li>Networking and reaching out to professors</li>
-            <li>For high school students: getting started in research and science fairs like ExpoCiencias</li>
+            <li><span data-lang="en">Finding internships, summer research and grad programs that fit you</span><span data-lang="es">Encontrar internships, veranos de investigación y posgrados que vayan contigo</span></li>
+            <li><span data-lang="en">Feedback on your CV, statement of purpose or motivation letter</span><span data-lang="es">Retroalimentación de tu CV, statement of purpose o carta de motivación</span></li>
+            <li><span data-lang="en">Curating your portfolio and LinkedIn</span><span data-lang="es">Armar tu portafolio y tu LinkedIn</span></li>
+            <li><span data-lang="en">Networking and reaching out to professors</span><span data-lang="es">Hacer networking y contactar a profesores</span></li>
+            <li><span data-lang="en">For high school students: getting started in research and science fairs like ExpoCiencias</span><span data-lang="es">Si estás en prepa: empezar a investigar y participar en ferias de ciencias como ExpoCiencias</span></li>
           </ul>
         </div>
         <div class="mentor-proof">
-          <h3 class="mentor-help-title">Programs I’ve been admitted to &amp; awards I’ve received</h3>
+          <h3 class="mentor-help-title"><span data-lang="en">Programs I’ve been admitted to &amp; awards I’ve received</span><span data-lang="es">Programas en los que me han admitido y premios que he recibido</span></h3>
           <ul class="tickets">
             <li class="ticket" style="--z: 6">
-              <span class="ticket-stub" aria-hidden="true">program</span>
+              <span class="ticket-stub" aria-hidden="true"><span data-lang="en">program</span><span data-lang="es">programa</span></span>
               <div class="ticket-body">
-                <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only">to</span><span>SAU</span></p>
-                <p class="ticket-prog"><span class="sr-only">Program: </span><a class="ticket-link" href="https://cemse.kaust.edu.sa/internship-opportunities/applied-mathematics-school-ams" target="_blank" rel="noreferrer">KAUST Applied Mathematics School (AMS)</a></p>
-                <p class="ticket-place">Thuwal, Saudi Arabia<span class="ticket-go" aria-hidden="true">↗</span></p>
+                <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only"><span data-lang="en">to</span><span data-lang="es">a</span></span><span>SAU</span></p>
+                <p class="ticket-prog"><span class="sr-only"><span data-lang="en">Program: </span><span data-lang="es">Programa: </span></span><a class="ticket-link" href="https://cemse.kaust.edu.sa/internship-opportunities/applied-mathematics-school-ams" target="_blank" rel="noreferrer">KAUST Applied Mathematics School (AMS)</a></p>
+                <p class="ticket-place">Thuwal, <span data-lang="en">Saudi Arabia</span><span data-lang="es">Arabia Saudita</span><span class="ticket-go" aria-hidden="true">↗</span></p>
               </div>
             </li>
             <li class="ticket" style="--z: 5">
-              <span class="ticket-stub" aria-hidden="true">program</span>
+              <span class="ticket-stub" aria-hidden="true"><span data-lang="en">program</span><span data-lang="es">programa</span></span>
               <div class="ticket-body">
-                <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only">to</span><span>SAU</span></p>
-                <p class="ticket-prog"><span class="sr-only">Program: </span><a class="ticket-link" href="https://admissions.kaust.edu.sa/study/internships" target="_blank" rel="noreferrer">KAUST Visiting Student Research Program (VSRP)</a></p>
-                <p class="ticket-place">Thuwal, Saudi Arabia<span class="ticket-go" aria-hidden="true">↗</span></p>
+                <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only"><span data-lang="en">to</span><span data-lang="es">a</span></span><span>SAU</span></p>
+                <p class="ticket-prog"><span class="sr-only"><span data-lang="en">Program: </span><span data-lang="es">Programa: </span></span><a class="ticket-link" href="https://admissions.kaust.edu.sa/study/internships" target="_blank" rel="noreferrer">KAUST Visiting Student Research Program (VSRP)</a></p>
+                <p class="ticket-place">Thuwal, <span data-lang="en">Saudi Arabia</span><span data-lang="es">Arabia Saudita</span><span class="ticket-go" aria-hidden="true">↗</span></p>
               </div>
             </li>
             <li class="ticket" style="--z: 4">
-              <span class="ticket-stub" aria-hidden="true">program</span>
+              <span class="ticket-stub" aria-hidden="true"><span data-lang="en">program</span><span data-lang="es">programa</span></span>
               <div class="ticket-body">
-                <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only">to</span><span>CAN</span></p>
-                <p class="ticket-prog"><span class="sr-only">Program: </span><a class="ticket-link" href="https://www.mitacs.ca/our-programs/globalink-research-internship-students/" target="_blank" rel="noreferrer">Mitacs Globalink Research Internship (GRI)</a></p>
-                <p class="ticket-place">Québec, Canada<span class="ticket-go" aria-hidden="true">↗</span></p>
+                <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only"><span data-lang="en">to</span><span data-lang="es">a</span></span><span>CAN</span></p>
+                <p class="ticket-prog"><span class="sr-only"><span data-lang="en">Program: </span><span data-lang="es">Programa: </span></span><a class="ticket-link" href="https://www.mitacs.ca/our-programs/globalink-research-internship-students/" target="_blank" rel="noreferrer">Mitacs Globalink Research Internship (GRI)</a></p>
+                <p class="ticket-place">Québec, <span data-lang="en">Canada</span><span data-lang="es">Canadá</span><span class="ticket-go" aria-hidden="true">↗</span></p>
               </div>
             </li>
             <li class="ticket" style="--z: 3">
-              <span class="ticket-stub" aria-hidden="true">program</span>
+              <span class="ticket-stub" aria-hidden="true"><span data-lang="en">program</span><span data-lang="es">programa</span></span>
               <div class="ticket-body">
-                <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only">to</span><span>JPN</span></p>
-                <p class="ticket-prog"><span class="sr-only">Program: </span><a class="ticket-link" href="https://www.oist.jp/admissions/research-internship" target="_blank" rel="noreferrer">OIST Research Internship</a></p>
-                <p class="ticket-place">Okinawa, Japan<span class="ticket-go" aria-hidden="true">↗</span></p>
+                <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only"><span data-lang="en">to</span><span data-lang="es">a</span></span><span>JPN</span></p>
+                <p class="ticket-prog"><span class="sr-only"><span data-lang="en">Program: </span><span data-lang="es">Programa: </span></span><a class="ticket-link" href="https://www.oist.jp/admissions/research-internship" target="_blank" rel="noreferrer">OIST Research Internship</a></p>
+                <p class="ticket-place">Okinawa, <span data-lang="en">Japan</span><span data-lang="es">Japón</span><span class="ticket-go" aria-hidden="true">↗</span></p>
               </div>
             </li>
             <li class="ticket ticket--award" style="--z: 2">
-              <span class="ticket-stub" aria-hidden="true">award</span>
+              <span class="ticket-stub" aria-hidden="true"><span data-lang="en">award</span><span data-lang="es">premio</span></span>
               <div class="ticket-body">
-                <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only">to</span><span>CAN</span></p>
-                <p class="ticket-prog"><span class="sr-only">Award: </span><a class="ticket-link" href="https://you.ubc.ca/financial-planning/scholarships-awards-international-students/" target="_blank" rel="noreferrer">UBC Outstanding International Student Award</a></p>
-                <p class="ticket-place">Vancouver, Canada<span class="ticket-go" aria-hidden="true">↗</span></p>
+                <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only"><span data-lang="en">to</span><span data-lang="es">a</span></span><span>CAN</span></p>
+                <p class="ticket-prog"><span class="sr-only"><span data-lang="en">Award: </span><span data-lang="es">Premio: </span></span><a class="ticket-link" href="https://you.ubc.ca/financial-planning/scholarships-awards-international-students/" target="_blank" rel="noreferrer">UBC Outstanding International Student Award</a></p>
+                <p class="ticket-place">Vancouver, <span data-lang="en">Canada</span><span data-lang="es">Canadá</span><span class="ticket-go" aria-hidden="true">↗</span></p>
               </div>
             </li>
             <li class="ticket ticket--soon" style="--z: 1">
-              <span class="ticket-stub" aria-hidden="true">next</span>
+              <span class="ticket-stub" aria-hidden="true"><span data-lang="en">next</span><span data-lang="es">próximo</span></span>
               <div class="ticket-body">
-                <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only">to</span><span>···</span></p>
-                <p class="ticket-prog">and more soon</p>
-                <p class="ticket-place">Next stop</p>
+                <p class="ticket-route"><span>MEX</span><span class="ticket-path" aria-hidden="true"><svg focusable="false"><use href="#plane"/></svg></span><span class="sr-only"><span data-lang="en">to</span><span data-lang="es">a</span></span><span>···</span></p>
+                <p class="ticket-prog"><span data-lang="en">and more soon</span><span data-lang="es">y más muy pronto</span></p>
+                <p class="ticket-place"><span data-lang="en">Next stop</span><span data-lang="es">Próxima parada</span></p>
               </div>
             </li>
           </ul>
@@ -327,14 +343,14 @@
   <div class="wrap">
     <div class="postcard reveal">
       <div class="postcard-msg">
-        <h2 id="hola-title">Say hola</h2>
-        <p class="postcard-thanks">Thanks for stopping by! My inbox is always open, so reach out anytime, whether it’s about research, a collaboration or just to say hi.</p>
-        <button class="postcard-doodle" type="button" data-says="postcardSays" aria-label="my doodle, click for a hello"><img class="doodle-open" src="doodle-open.webp?v=1" alt="" width="360" height="436" loading="lazy" decoding="async"><img class="doodle-closed" src="doodle-closed.webp?v=1" alt="" width="360" height="436" loading="lazy" decoding="async"><img class="doodle-blush" src="doodle-blush.webp?v=1" alt="" width="360" height="436" loading="lazy" decoding="async"><span class="doodle-says" data-says-out aria-live="polite"></span></button>
+        <h2 id="hola-title"><span data-lang="en">Say hola</span><span data-lang="es">Di hola</span></h2>
+        <p class="postcard-thanks"><span data-lang="en">Thanks for stopping by! My inbox is always open, so reach out anytime, whether it’s about research, a collaboration or just to say hi.</span><span data-lang="es">¡Gracias por pasar! Mi bandeja de entrada siempre está abierta, así que escríbeme cuando quieras, ya sea sobre investigación, una colaboración o solo para saludar.</span></p>
+        <button class="postcard-doodle" type="button" data-says="postcardSays" aria-label="my doodle, click for a hello" data-es-aria-label="mi dibujo, haz clic para un hola"><img class="doodle-open" src="doodle-open.webp?v=1" alt="" width="360" height="436" loading="lazy" decoding="async"><img class="doodle-closed" src="doodle-closed.webp?v=1" alt="" width="360" height="436" loading="lazy" decoding="async"><img class="doodle-blush" src="doodle-blush.webp?v=1" alt="" width="360" height="436" loading="lazy" decoding="async"><span class="doodle-says" data-says-out aria-live="polite"></span></button>
       </div>
       <div class="postcard-divider" aria-hidden="true"></div>
       <div class="postcard-addr">
         <div class="postcard-marks">
-        <a class="tile" href="https://artsandculture.google.com/story/how-did-the-talavera-pottery-become-a-symbol-of-the-puebla-kitchen-museo-amparo/9wUR35HRu4rYgA?hl=en" target="_blank" rel="noreferrer" title="What is Talavera?" aria-label="What is Talavera? (Google Arts &amp; Culture, Museo Amparo)"><svg viewBox="0 0 100 100" aria-hidden="true">
+        <a class="tile" href="https://artsandculture.google.com/story/how-did-the-talavera-pottery-become-a-symbol-of-the-puebla-kitchen-museo-amparo/9wUR35HRu4rYgA?hl=en" target="_blank" rel="noreferrer" title="What is Talavera?" aria-label="What is Talavera? (Google Arts &amp; Culture, Museo Amparo)" data-es-title="¿Qué es la Talavera?" data-es-aria-label="¿Qué es la Talavera? (Google Arts &amp; Culture, Museo Amparo)" data-es-href="https://artsandculture.google.com/story/how-did-the-talavera-pottery-become-a-symbol-of-the-puebla-kitchen-museo-amparo/9wUR35HRu4rYgA?hl=es"><svg viewBox="0 0 100 100" aria-hidden="true">
           <rect x="1" y="1" width="98" height="98" rx="3" fill="#fbfaf5" stroke="#d9d3c4"/>
           <g fill="#1f45b5">
             <path d="M1 1h20A20 20 0 0 1 1 21z"/><path d="M99 1v20A20 20 0 0 1 79 1z"/><path d="M99 99H79a20 20 0 0 1 20-20z"/><path d="M1 99V79a20 20 0 0 1 20 20z"/>
@@ -356,7 +372,7 @@
         </svg></a>
         </div>
         <ul class="address">
-          <li><span class="label">Email</span><span class="addr-row"><a id="email-link" href="mailto:hola@danielarenee.me">hola@danielarenee.me</a><button class="copy-btn" type="button" data-copy-email="#email-link">copy</button></span></li>
+          <li><span class="label"><span data-lang="en">Email</span><span data-lang="es">Correo</span></span><span class="addr-row"><a id="email-link" href="mailto:hola@danielarenee.me">hola@danielarenee.me</a><button class="copy-btn" type="button" data-copy-email="#email-link">copy</button></span></li>
           <li><span class="label">GitHub</span><a href="https://github.com/danielarenee" target="_blank" rel="noreferrer">github.com/danielarenee</a></li>
           <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/danielarenee/" target="_blank" rel="noreferrer">linkedin.com/in/danielarenee</a></li>
         </ul>

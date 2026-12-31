@@ -1,19 +1,18 @@
-/* Notes: English / Español switch, remembered between pages.
-   First visit: the browser's language decides; ?lang=es or ?lang=en wins. */
+/* Notes and agenda: English / Español switch, shared with the main page
+   (same saved choice). First visit: English; ?lang=es or ?lang=en wins. */
 (() => {
   const root = document.documentElement;
-  const KEY = 'notes-lang';
+  const KEY = 'lang';
   const param = new URLSearchParams(location.search).get('lang');
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { /* private mode */ }
-  const guess = (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
   const set = (lang) => {
     root.dataset.show = lang;
     root.lang = lang;
     document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
     try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode */ }
   };
-  set(param === 'es' || param === 'en' ? param : saved || guess);
+  set(param === 'es' || param === 'en' ? param : saved === 'es' ? 'es' : 'en');
   document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => set(b.dataset.set)));
 
   // Copy buttons: copy the template in the language on screen.

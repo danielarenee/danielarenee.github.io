@@ -9,6 +9,7 @@
    - Scroll reveal fallback (§5): CSS scroll-driven animations where supported,
      IntersectionObserver otherwise. Nothing is hidden without JS.
    - Small DOM helpers (Site.dom) used by tabs.js.
+   - Language (EN / ES): see the block below.
    The essential content (name, abstract, project titles, postcard)
    is in index.html itself, for SEO and no-JS. */
 (() => {
@@ -31,6 +32,68 @@
   if (motion.addEventListener) motion.addEventListener('change', onMotionChange);
   else if (motion.addListener) motion.addListener(onMotionChange);
 
+  /* --- Language (EN / ES) ----------------------------------------------------- */
+  // The small script in <head> already chose it (?lang=es, then the saved choice,
+  // otherwise English) and set <html lang> and data-show, so the right text is on
+  // screen from the first paint. Where each language lives:
+  //   - index.html: text in pairs, <span data-lang="en">…</span><span data-lang="es">…</span>
+  //     (CSS hides the other one); attributes as data-es-aria-label, data-es-title…
+  //   - data/*.json: any string can be {"en": "…", "es": "…"}; Site.data gives
+  //     the scripts plain strings in the current language.
+  //   - scripts: Site.t('English', 'Español').
+  // Switching reloads the page (like going to another language version), and
+  // brings you back to the same spot and tab.
+  const LANG = root.dataset.show === 'es' ? 'es' : 'en';
+  Site.lang = LANG;
+  Site.t = (en, es) => (LANG === 'es' && es != null ? es : en);
+  const isPair = (v) => 'en' in v && Object.keys(v).every((k) => k === 'en' || k === 'es');
+  const localize = (v) => {
+    if (Array.isArray(v)) return v.map(localize);
+    if (!v || typeof v !== 'object') return v;
+    if (isPair(v)) return v[LANG] != null ? v[LANG] : v.en;
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, localize(x)]));
+  };
+  if (LANG === 'es') {
+    ['aria-label', 'title', 'alt', 'href', 'content'].forEach((attr) => {
+      const key = `es${attr.replace(/(^|-)(\w)/g, (m, d, c) => c.toUpperCase())}`;
+      document.querySelectorAll(`[data-es-${attr}]`).forEach((n) => n.setAttribute(attr, n.dataset[key]));
+    });
+  }
+  const RETURN = 'lang-return';
+  const headerBottom = () => (document.querySelector('.site-header') || { offsetHeight: 0 }).offsetHeight + 1;
+  // The most specific element with an id that's at the top of the screen now,
+  // and how far into it you've scrolled (as a share of its height, since the
+  // other language is longer or shorter).
+  const spot = () => {
+    const line = headerBottom();
+    let best = null;
+    document.querySelectorAll('main [id], footer[id]').forEach((n) => {
+      if (n.closest('[hidden]') || n.offsetParent === null) return;
+      const r = n.getBoundingClientRect();
+      if (r.height > 0 && r.top <= line && r.bottom > line && (!best || r.top >= best.r.top)) best = { n, r };
+    });
+    return best ? { id: best.n.id, f: (line - best.r.top) / best.r.height } : { y: window.scrollY };
+  };
+  document.querySelectorAll('.langs [data-set]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.set === LANG));
+    b.addEventListener('click', () => {
+      const next = b.dataset.set;
+      if (next === LANG) return;
+      try {
+        localStorage.setItem('lang', next);
+        sessionStorage.setItem(RETURN, JSON.stringify({ ...spot(), tab: Site.tabs ? Site.tabs.active : 0 }));
+      } catch (e) { /* private mode: the ?lang below still works */ }
+      const url = new URL(window.location.href);
+      url.hash = '';
+      if (next === 'es') url.searchParams.set('lang', 'es');
+      else url.searchParams.delete('lang');
+      window.location.replace(url.href);
+    });
+  });
+  let back = null;
+  try { back = JSON.parse(sessionStorage.getItem(RETURN) || 'null'); sessionStorage.removeItem(RETURN); } catch (e) { back = null; }
+  if (back && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+
   /* --- Content --------------------------------------------------------------- */
   const FILES = ['profile', 'research', 'beyond', 'places'];
   // no-cache: the browser asks the server whether the file changed (a cheap
@@ -41,7 +104,7 @@
       if (!res.ok) throw new Error(`data/${name}.json → HTTP ${res.status}`);
       return res.json();
     })
-  )).then(([profile, research, beyond, places]) => ({ profile, research, beyond, places }));
+  )).then((all) => localize(all)).then(([profile, research, beyond, places]) => ({ profile, research, beyond, places }));
 
   /* --- DOM helpers ------------------------------------------------------------ */
   const isTodo = (v) => v == null || v === '' || v === 'TODO';
@@ -222,8 +285,7 @@
     a.append(tip);
     let timer = 0;
     const show = (copied) => {
-      const es = (a.closest('[lang]') || root).lang === 'es';
-      const text = copied ? `${es ? 'copiado' : 'copied'}: ${addr}` : addr;
+      const text = copied ? `${Site.t('copied', 'copiado')}: ${addr}` : addr;
       tip.textContent = text;
       mailNote.textContent = text;
       a.classList.add('is-tipping');
@@ -238,7 +300,8 @@
 
   /* --- Copy email (§6.1) ------------------------------------------------------ */
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {
-    const label = btn.textContent;
+    const label = Site.t('copy', 'copiar');
+    btn.textContent = label;
     let timer = 0;
     btn.setAttribute('aria-live', 'polite');
     btn.addEventListener('click', async () => {
@@ -247,7 +310,7 @@
       try {
         await navigator.clipboard.writeText(source.textContent.trim());
         emailCopied();
-        btn.textContent = 'copied!';
+        btn.textContent = Site.t('copied!', '¡copiado!');
         btn.classList.add('is-done');
         clearTimeout(timer);
         timer = setTimeout(() => { btn.textContent = label; btn.classList.remove('is-done'); }, 1800);
@@ -320,6 +383,14 @@
       fillFields(data.profile);
       checkRows(data.research);
       document.dispatchEvent(new CustomEvent('site:data', { detail: data }));
+      // After a language switch: the same tab, and the same place on the page.
+      // (Waits a frame so the tabs, which also wait for the data, are built.)
+      if (back) requestAnimationFrame(() => setTimeout(() => {
+        if (Site.tabs && back.tab) Site.tabs.select(back.tab, false);
+        const n = back.id && document.getElementById(back.id);
+        const y = n ? n.getBoundingClientRect().top + window.scrollY + back.f * n.offsetHeight - headerBottom() : back.y;
+        if (y != null) window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+      }, 0));
     })
     .catch((err) => console.error('[site] could not load content', err));
 })();
