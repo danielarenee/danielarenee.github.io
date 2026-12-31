@@ -93,8 +93,9 @@ Header sticky → **§0 Hero/Abstract** (+ globo) → **§1 Research** → **§2
 
 ### 4.2 Hero (§0)
 Dos columnas que se apilan en móvil:
-- **Izquierda:** H1 **“Hola, I’m Daniela Renée!”** (a todo el ancho del hero, en una línea en escritorio), todo en `--ink`, “Hola,” incluido (cambio de Daniela, 30 dic 2026; antes “Hola!” aparte + “I’m Daniela Renée”) → etiqueta `ABSTRACT` → abstract corto en su voz:
-  > I’m a data science undergraduate from Mexico, passionate about the interdisciplinary applications of statistics and mathematics, especially where they meet biology¹. Right now I’m a Data Science Intern at Pfizer U.S.; next summer, Québec².
+- **Izquierda:** H1 **“Hola, I’m Daniela Renée!”** (a todo el ancho del hero, en una línea en escritorio), todo en `--ink`, “Hola,” incluido (cambio de Daniela, 30 dic 2026; antes “Hola!” aparte + “I’m Daniela Renée”) → línea gris con pin “Puebla, Mexico” y birrete “B.Sc. Data Science, UDLAP” (`.hero-meta`) → etiqueta `ABSTRACT` → abstract corto en su voz (texto de Daniela, 31 dic 2026):
+  > I love math and statistics, and their applications across disciplines, especially where they meet biology¹. I’m most drawn to problems in public health and the environment.
+  > Right now I’m a Data Science Intern at Pfizer U.S. Next summer, I’m flying to Québec² to do research (and to improve my French along the way).
   
   → `QUESTIONS I’M WORKING ON` (3 preguntas con flecha del color de su proyecto) → pills: **email me** (negra), Scholar, GitHub, LinkedIn → notas al margen (mono 12px): ¹ microbiología “for fun” (enlaza a lens), ² INRS vía Mitacs Globalink, verano 2027.
 - **Derecha:** el **globo** (§6.3), máx. 380px, con 3 botones de país **en una sola línea** (México · Saudi Arabia · Canada) y caption `Fig. 1 · where the research happens…`.
@@ -312,4 +313,5 @@ Mandan sobre lo de arriba donde choquen.
 - **Botones de correo:** además de abrir el mailto, copian `hola@danielarenee.me` y lo muestran debajo del botón (“copied:” / “copiado:”), porque sin app de correo el mailto no hace nada.
 - **Pie:** “© {año} Daniela Renée”; el año se pone solo con JS (fallback 2026).
 - **Vista previa al compartir (og:title):** “Daniela Renée”.
-- **Tipografía (dic 2026):** Figtree en lugar de Geist para el texto; Geist Mono se queda. También en 404 y /notes/. La imagen de vista previa (og) sigue con Geist.
+- **Tipografía (dic 2026):** Figtree en lugar de Geist para el texto; Geist Mono se queda. También en 404 y /notes/. La imagen de vista previa (`og-image.jpg?v=4`, fuente `.review/og/og-f.html`) también va en Figtree.
+- **Hero (31 dic 2026):** línea `.hero-meta` bajo el nombre (Puebla, Mexico · B.Sc. Data Science, UDLAP) y abstract nuevo en voz de Daniela. Términos en negrita: math, statistics, biology, public health, environment.

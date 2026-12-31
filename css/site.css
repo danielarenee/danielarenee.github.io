@@ -365,12 +365,17 @@ sup { line-height: 0; }
 }
 /* Wide screens: the globe rises next to the name (the H1 ends before the globe column). */
 @media (min-width: 1024px) {
+  .hero-grid { row-gap: 28px; }
   .hero h1 { grid-row: 1; }
   .hero-text { grid-column: 1; grid-row: 2; }
   .hero-globe { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin-top: 16px; }
 }
 .hero h1 { font-size: var(--h1); line-height: 1.02; letter-spacing: -.045em; }
 .hero-text .label { margin-bottom: 12px; }
+/* Location and degree, just under the name */
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: -14px 0 26px; color: var(--muted-2); font-size: clamp(16px, 1.2vw, 17.5px); line-height: 1.3; }
+.hero-meta > span { display: inline-flex; align-items: center; gap: 9px; }
+.hero-meta svg { flex: none; width: 19px; opacity: .85; }
 .abstract { max-width: 40em; color: var(--ink-2); font-size: clamp(16.5px, 1.25vw, 18px); line-height: 1.6; text-wrap: pretty; }
 .abstract strong { color: var(--ink); font-weight: 600; }
 .abstract + .abstract { margin-top: 10px; }
