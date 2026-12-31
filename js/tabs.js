@@ -121,29 +121,29 @@
       zoomOpener = from;
       const img = el('img', { src: it.src, alt: it.alt || '', width: it.width, height: it.height });
       const stage = el('div', { class: 'zoomer-stage' }, img);
-      const hint = el('p', { class: 'zoomer-hint', 'aria-live': 'polite' }, Site.t('click to zoom in', 'haz clic para acercar'));
-      const close = el('button', { class: 'zoomer-close', type: 'button', 'aria-label': Site.t('Close', 'Cerrar') }, el('span', { 'aria-hidden': 'true' }, '×'));
+      const hint = el('p', { class: 'zoomer-hint', 'aria-live': 'polite' }, Site.t('click to zoom in', 'haz clic para acercar', 'clique pour agrandir'));
+      const close = el('button', { class: 'zoomer-close', type: 'button', 'aria-label': Site.t('Close', 'Cerrar', 'Fermer') }, el('span', { 'aria-hidden': 'true' }, '×'));
       close.addEventListener('click', () => zoomer.close());
       img.addEventListener('click', (e) => {
         const r = img.getBoundingClientRect();
         const fx = (e.clientX - r.left) / r.width;
         const fy = (e.clientY - r.top) / r.height;
         const big = zoomer.classList.toggle('is-actual');
-        hint.textContent = big ? Site.t('click to zoom out', 'haz clic para alejar') : Site.t('click to zoom in', 'haz clic para acercar');
+        hint.textContent = big ? Site.t('click to zoom out', 'haz clic para alejar', 'clique pour réduire') : Site.t('click to zoom in', 'haz clic para acercar', 'clique pour agrandir');
         if (big) {
           stage.scrollLeft = img.offsetLeft + fx * img.offsetWidth - e.clientX;
           stage.scrollTop = img.offsetTop + fy * img.offsetHeight - e.clientY;
         }
       });
       zoomer.classList.remove('is-actual');
-      zoomer.setAttribute('aria-label', it.caption || it.alt || Site.t('Zoomed image', 'Imagen ampliada'));
+      zoomer.setAttribute('aria-label', it.caption || it.alt || Site.t('Zoomed image', 'Imagen ampliada', 'Image agrandie'));
       zoomer.replaceChildren(stage, close, hint);
       zoomer.showModal();
       close.focus();
     };
     // Wraps a picture (or a label) in a button that zooms into the item.
     const zoomable = (it, child, cls = 'viewer-zoom') => {
-      const b = el('button', { class: cls, type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `${Site.t('Zoom in', 'Ampliar')}: ${it.caption || it.alt || Site.t('image', 'imagen')}` }, child);
+      const b = el('button', { class: cls, type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `${Site.t('Zoom in', 'Ampliar', 'Agrandir')}: ${it.caption || it.alt || Site.t('image', 'imagen', 'image')}` }, child);
       b.addEventListener('click', () => openZoom(it, b));
       return b;
     };
@@ -162,7 +162,7 @@
       }
       opener = from;
       viewer.querySelectorAll('video').forEach((v) => v.pause());
-      const close = el('button', { class: 'sheet-close viewer-close', type: 'button', 'aria-label': Site.t('Close', 'Cerrar') }, el('span', { 'aria-hidden': 'true' }, '×'));
+      const close = el('button', { class: 'sheet-close viewer-close', type: 'button', 'aria-label': Site.t('Close', 'Cerrar', 'Fermer') }, el('span', { 'aria-hidden': 'true' }, '×'));
       close.addEventListener('click', closeGallery);
       viewer.setAttribute('aria-label', g.title || g.label);
       viewer.classList.toggle('viewer--story', g.grid === 6);
@@ -186,7 +186,7 @@
             ? el('video', { src: it.src, poster: it.poster, width: it.width, height: it.height, 'aria-label': it.alt, muted: true, loop: true, playsinline: true, preload: 'auto', autoplay: !Site.reduced, disablepictureinpicture: true, disableremoteplayback: true })
             : zoomable(it, el('img', { src: it.src, alt: it.alt || '', width: it.width, height: it.height, decoding: 'async', loading: i ? 'lazy' : null })),
           (it.caption || it.full) && el('figcaption', {}, it.caption,
-            it.full && zoomable(it, el('span', { class: 'viewer-full' }, Site.t('zoom in', 'ampliar'), el('span', { 'aria-hidden': 'true' }, ' +')), 'viewer-full-btn'))))));
+            it.full && zoomable(it, el('span', { class: 'viewer-full' }, Site.t('zoom in', 'ampliar', 'agrandir'), el('span', { 'aria-hidden': 'true' }, ' +')), 'viewer-full-btn'))))));
       viewer.querySelectorAll('video').forEach((v) => { v.muted = true; });
       document.documentElement.classList.add('viewer-open');
       viewer.showModal();
@@ -199,12 +199,12 @@
         items.map((q) => {
           const g = q.gallery && q.gallery.items && q.gallery.items.length ? q.gallery : null;
           const art = g
-            ? el('button', { class: 'quest-art quest-art--open', type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `${Site.t('See the', 'Ver')} ${g.label}` })
+            ? el('button', { class: 'quest-art quest-art--open', type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `${Site.t('See the', 'Ver', 'Voir')} ${g.label}` })
             : el('div', { class: 'quest-art', 'aria-hidden': 'true' });
           if (q.viz === 'colorscore') art.innerHTML = COLORSCORE_ART;
           if (q.viz === 'bioremediation') art.innerHTML = BIO_ART;
           if (g) {
-            art.append(el('span', { class: 'quest-art-hint', 'aria-hidden': 'true' }, `${Site.t('see the', 'ver')} ${g.label} →`));
+            art.append(el('span', { class: 'quest-art-hint', 'aria-hidden': 'true' }, `${Site.t(`see the ${g.label}`, `ver ${g.label}`, g.label)} →`));
             art.addEventListener('click', () => openGallery(g, art));
           }
           const links = linkRow(q.links) || (g && el('p', { class: 'item-links' }));
@@ -244,7 +244,7 @@
 
       leadership: (items) => {
         const groups = [...new Set(items.map((l) => l.group || 'Leadership'))];
-        const names = { Leadership: Site.t('Leadership', 'Liderazgo'), Community: Site.t('Community involvement', 'Comunidad') };
+        const names = { Leadership: Site.t('Leadership', 'Liderazgo', 'Leadership'), Community: Site.t('Community involvement', 'Comunidad', 'Engagement') };
         return el('div', { class: 'lead-groups' }, groups.map((g) => el('section', { class: 'lead-group' },
           el('h3', { class: 'lead-group-title' }, names[g] || g),
           el('ol', { class: 'lead-timeline' }, items.filter((l) => (l.group || 'Leadership') === g).map((l) => el('li', {},
@@ -270,12 +270,12 @@
             el('ul', { class: 'lens-track' },
               items.map((p) => card(p, false)), items.map((p) => card(p, true)))),
           el('div', { class: 'lens-controls' },
-            el('button', { class: 'lens-step', type: 'button', 'data-step': '-1', 'aria-label': Site.t('Previous photos', 'Fotos anteriores') }, '←'),
-            el('button', { class: 'lens-step', type: 'button', 'data-step': '1', 'aria-label': Site.t('Next photos', 'Siguientes fotos') }, '→')));
+            el('button', { class: 'lens-step', type: 'button', 'data-step': '-1', 'aria-label': Site.t('Previous photos', 'Fotos anteriores', 'Photos précédentes') }, '←'),
+            el('button', { class: 'lens-step', type: 'button', 'data-step': '1', 'aria-label': Site.t('Next photos', 'Siguientes fotos', 'Photos suivantes') }, '→')));
       }
     };
 
-    const tablist = el('div', { class: 'tablist', role: 'tablist', 'aria-label': Site.t('Beyond research', 'Más allá de la investigación') });
+    const tablist = el('div', { class: 'tablist', role: 'tablist', 'aria-label': Site.t('Beyond research', 'Más allá de la investigación', 'Au-delà de la recherche') });
     const tabs = [];
     const panes = [];
     beyond.tabs.forEach(({ key, label }, i) => {

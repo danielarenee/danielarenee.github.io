@@ -4,55 +4,65 @@
       "key": "sideQuests",
       "label": {
         "en": "Side quests",
-        "es": "Proyectos extra"
+        "es": "Proyectos extra",
+        "fr": "Quêtes annexes"
       },
       "hint": {
         "en": "things I do for fun, for people, or for a hackathon",
-        "es": "cosas que hago por diversión, por la gente o para un hackathon"
+        "es": "cosas que hago por diversión, por la gente o para un hackathon",
+        "fr": "ce que je fais pour le plaisir, pour les autres ou pour un hackathon"
       }
     },
     {
       "key": "writing",
       "label": {
         "en": "Writing",
-        "es": "Escritos"
+        "es": "Escritos",
+        "fr": "Écrits"
       },
       "hint": {
         "en": "I love science communication, so I write for everyone",
-        "es": "me encanta la divulgación científica, así que escribo para todos"
+        "es": "me encanta la divulgación científica, así que escribo para todos",
+        "fr": "j’adore la vulgarisation scientifique, alors j’écris pour tout le monde"
       }
     },
     {
       "key": "honors",
       "label": {
         "en": "Honors",
-        "es": "Reconocimientos"
+        "es": "Reconocimientos",
+        "fr": "Distinctions"
       },
       "hint": {
         "en": "awards & programs",
-        "es": "premios y programas"
+        "es": "premios y programas",
+        "fr": "prix et programmes"
       }
     },
     {
       "key": "leadership",
       "label": {
         "en": "Leadership & community",
-        "es": "Liderazgo y comunidad"
+        "es": "Liderazgo y comunidad",
+        "fr": "Leadership et engagement"
       },
       "hint": {
         "en": "where I lead & give back",
-        "es": "donde lidero y aporto"
+        "es": "donde lidero y aporto",
+        "fr": "là où je dirige et je m’engage"
       }
     },
     {
       "key": "lens",
       "label": {
         "en": "Through my lens",
-        "es": "Desde mi lente"
+        "es": "Desde mi lente",
+        "fr": "À travers mon objectif"
       },
       "hint": {
         "en": "photos from along the way",
-        "es": "fotos del camino"
+        "es": "fotos del camino",
+        "fr": "des photos prises en chemin"
       }
     }
   ],
@@ -66,11 +76,13 @@
       "gallery": {
         "label": {
           "en": "slide & photos",
-          "es": "diapositiva y fotos"
+          "es": "diapositiva y fotos",
+          "fr": "diapo et photos"
         },
         "title": {
           "en": "Colorscore at CSC2025",
-          "es": "Colorscore en el CSC2025"
+          "es": "Colorscore en el CSC2025",
+          "fr": "Colorscore au CSC2025"
         },
         "items": [
           {
@@ -81,11 +93,13 @@
             "full": true,
             "alt": {
               "en": "Our Colorscore pitch slide, in Spanish: app screens for team stats, picking a symbol and color per team, adding teams, live match detection and real-time classification, plus the tech stack.",
-              "es": "Nuestra diapositiva de Colorscore: pantallas de la app para estadísticas de equipos, elegir un símbolo y un color por equipo, agregar equipos, detección del partido en vivo y clasificación en tiempo real, además del stack tecnológico."
+              "es": "Nuestra diapositiva de Colorscore: pantallas de la app para estadísticas de equipos, elegir un símbolo y un color por equipo, agregar equipos, detección del partido en vivo y clasificación en tiempo real, además del stack tecnológico.",
+              "fr": "Notre diapo de présentation de Colorscore, en espagnol : les écrans de l’app pour les statistiques des équipes, le choix d’un symbole et d’une couleur par équipe, l’ajout d’équipes, la détection du match en direct et la classification en temps réel, plus la stack technique."
             },
             "caption": {
               "en": "The slide we used to pitch Colorscore at CSC2025 (in Spanish).",
-              "es": "La diapositiva con la que presentamos Colorscore en el CSC2025."
+              "es": "La diapositiva con la que presentamos Colorscore en el CSC2025.",
+              "fr": "La diapo avec laquelle nous avons présenté Colorscore au CSC2025 (en espagnol)."
             }
           },
           {
@@ -94,11 +108,13 @@
             "height": 1125,
             "alt": {
               "en": "Our team of four presenting Colorscore to three judges, with the pitch slide on a big screen.",
-              "es": "Nuestro equipo de cuatro presentando Colorscore a tres jueces, con la diapositiva en una pantalla grande."
+              "es": "Nuestro equipo de cuatro presentando Colorscore a tres jueces, con la diapositiva en una pantalla grande.",
+              "fr": "Notre équipe de quatre présente Colorscore à trois membres du jury, avec la diapo sur un grand écran."
             },
             "caption": {
               "en": "Pitching Colorscore to the judges.",
-              "es": "Presentando Colorscore a los jueces."
+              "es": "Presentando Colorscore a los jueces.",
+              "fr": "Présentation de Colorscore devant le jury."
             }
           },
           {
@@ -107,34 +123,40 @@
             "height": 1125,
             "alt": {
               "en": "The live demo on the big screen: a soccer match where one team’s players are marked with blue shapes and the other team’s with yellow ones.",
-              "es": "La demo en vivo en la pantalla grande: un partido de fútbol donde los jugadores de un equipo están marcados con figuras azules y los del otro con figuras amarillas."
+              "es": "La demo en vivo en la pantalla grande: un partido de fútbol donde los jugadores de un equipo están marcados con figuras azules y los del otro con figuras amarillas.",
+              "fr": "La démo en direct sur grand écran : un match de foot où les joueurs d’une équipe sont marqués de formes bleues et ceux de l’autre de formes jaunes."
             },
             "caption": {
               "en": "The live demo: each team gets its own shape and color.",
-              "es": "La demo en vivo: cada equipo tiene su propia figura y color."
+              "es": "La demo en vivo: cada equipo tiene su propia figura y color.",
+              "fr": "La démo en direct : chaque équipe a sa propre forme et sa propre couleur."
             }
           }
         ]
       },
       "short": {
         "en": "A soccer-viewing app for people with color blindness.",
-        "es": "Una app para ver fútbol pensada para personas con daltonismo."
+        "es": "Una app para ver fútbol pensada para personas con daltonismo.",
+        "fr": "Une app pour regarder le foot, pensée pour les personnes daltoniennes."
       },
       "body": [
         {
           "en": "With my team, I built Colorscore, an app meant to transform the experience of watching soccer matches for people with color blindness. It uses two machine learning models to detect and classify players in real time, then overlays shapes and customizable colors so viewers can tell the teams apart. I trained the models and made sure they were fast enough, yet light enough, to run on an iPhone.",
-          "es": "Con mi equipo creé Colorscore, una app para transformar la experiencia de ver partidos de fútbol para las personas con daltonismo. Usa dos modelos de machine learning para detectar y clasificar a los jugadores en tiempo real, y les pone encima figuras y colores personalizables para que se puedan distinguir los equipos. Yo entrené los modelos y me aseguré de que fueran lo bastante rápidos, y a la vez lo bastante ligeros, para correr en un iPhone."
+          "es": "Con mi equipo creé Colorscore, una app para transformar la experiencia de ver partidos de fútbol para las personas con daltonismo. Usa dos modelos de machine learning para detectar y clasificar a los jugadores en tiempo real, y les pone encima figuras y colores personalizables para que se puedan distinguir los equipos. Yo entrené los modelos y me aseguré de que fueran lo bastante rápidos, y a la vez lo bastante ligeros, para correr en un iPhone.",
+          "fr": "Avec mon équipe, j’ai créé Colorscore, une app qui veut transformer l’expérience des matchs de foot pour les personnes daltoniennes. Elle utilise deux modèles de machine learning pour détecter et classer les joueurs en temps réel, puis superpose des formes et des couleurs personnalisables pour qu’on puisse distinguer les équipes. J’ai entraîné les modèles et je me suis assurée qu’ils étaient assez rapides, tout en restant assez légers, pour tourner sur un iPhone."
         },
         {
           "en": "We built it for the Changemakers Social Challenge (CSC2025), a hackathon by Enactus and Apple, and won national 1st place in the Accessibility category.",
-          "es": "La hicimos para el Changemakers Social Challenge (CSC2025), un hackathon de Enactus y Apple, y ganamos el 1er lugar nacional en la categoría de Accesibilidad."
+          "es": "La hicimos para el Changemakers Social Challenge (CSC2025), un hackathon de Enactus y Apple, y ganamos el 1er lugar nacional en la categoría de Accesibilidad.",
+          "fr": "Nous l’avons créée pour le Changemakers Social Challenge (CSC2025), un hackathon organisé par Enactus et Apple, et nous avons remporté la 1re place nationale dans la catégorie Accessibilité."
         }
       ],
       "links": [
         {
           "label": {
             "en": "read the story",
-            "es": "lee la historia"
+            "es": "lee la historia",
+            "fr": "lire l’histoire"
           },
           "href": "https://blog.udlap.mx/blog/2025/11/20/estudiantes-de-la-udlap-triunfan-en-el-changemakers-social-challenge-csc2025/"
         }
@@ -144,38 +166,45 @@
       ],
       "tag": {
         "en": "Hackathon · national 1st place",
-        "es": "Hackathon · 1er lugar nacional"
+        "es": "Hackathon · 1er lugar nacional",
+        "fr": "Hackathon · 1re place nationale"
       }
     },
     {
       "id": "bioremediation",
       "title": {
         "en": "Bacterial bioremediation",
-        "es": "Biorremediación bacteriana"
+        "es": "Biorremediación bacteriana",
+        "fr": "Bioremédiation bactérienne"
       },
       "tag": {
         "en": "Wet lab · since high school",
-        "es": "Laboratorio · desde la prepa"
+        "es": "Laboratorio · desde la prepa",
+        "fr": "Labo · depuis le lycée"
       },
       "short": {
         "en": "Soil bacteria that degrade environmental pollutants.",
-        "es": "Bacterias del suelo que degradan contaminantes ambientales."
+        "es": "Bacterias del suelo que degradan contaminantes ambientales.",
+        "fr": "Des bactéries du sol qui dégradent des polluants environnementaux."
       },
       "body": [
         {
           "en": "I’ve always loved biology, and today it inspires a lot of my math. But for over three years I was also in the lab: at UDLAP, we isolated four soil strains that degrade p-nitrophenol, a compound harmful to the environment and to people.",
-          "es": "Siempre me ha encantado la biología, y hoy inspira mucho de mis matemáticas. Pero por más de tres años también estuve en el laboratorio: en la UDLAP aislamos cuatro cepas del suelo que degradan el p-nitrofenol, un compuesto dañino para el medio ambiente y para las personas."
+          "es": "Siempre me ha encantado la biología, y hoy inspira mucho de mis matemáticas. Pero por más de tres años también estuve en el laboratorio: en la UDLAP aislamos cuatro cepas del suelo que degradan el p-nitrofenol, un compuesto dañino para el medio ambiente y para las personas.",
+          "fr": "J’ai toujours adoré la biologie, et aujourd’hui elle inspire une grande partie de mes maths. Mais pendant plus de trois ans, j’ai aussi travaillé en labo : à l’UDLAP, nous avons isolé quatre souches du sol qui dégradent le p-nitrophénol, un composé nocif pour l’environnement et pour les humains."
         }
       ],
       "viz": "bioremediation",
       "gallery": {
         "label": {
           "en": "story & photos",
-          "es": "historia y fotos"
+          "es": "historia y fotos",
+          "fr": "histoire et photos"
         },
         "title": {
           "en": "Bacterial bioremediation",
-          "es": "Biorremediación bacteriana"
+          "es": "Biorremediación bacteriana",
+          "fr": "Bioremédiation bactérienne"
         },
         "grid": 6,
         "items": [
@@ -186,11 +215,13 @@
               {
                 "heading": {
                   "en": "How it started",
-                  "es": "Cómo empezó"
+                  "es": "Cómo empezó",
+                  "fr": "Comment tout a commencé"
                 },
                 "text": {
                   "en": "My interest in biology began at sixteen, when I started my own research project in high school: using **bacteria to clean up agricultural soils** by breaking down **organophosphate insecticides**. That work received awards at **ExpoCiencias Nacional**, Mexico’s national science fair, and admission to international science fairs in Spain (Recerca) and Indonesia (ISIF). I brought it with me to university and continued this line of research at the **Medical Microbiology and Biotechnology Research Laboratory** at UDLAP during my first three years of university, spending many hours in the lab every week purely out of love for the work.",
-                  "es": "Mi interés por la biología empezó a los dieciséis, cuando inicié mi propio proyecto de investigación en la prepa: usar **bacterias para limpiar suelos agrícolas** degradando **insecticidas organofosforados**. Ese trabajo recibió premios en **ExpoCiencias Nacional**, la feria nacional de ciencias de México, y admisión a ferias internacionales de ciencias en España (Recerca) e Indonesia (ISIF). Me lo llevé a la universidad y seguí con esta línea de investigación en el **Laboratorio de Investigación en Microbiología Médica y Biotecnología** de la UDLAP durante mis primeros tres años de carrera, pasando muchas horas a la semana en el laboratorio solo por amor a lo que hacía."
+                  "es": "Mi interés por la biología empezó a los dieciséis, cuando inicié mi propio proyecto de investigación en la prepa: usar **bacterias para limpiar suelos agrícolas** degradando **insecticidas organofosforados**. Ese trabajo recibió premios en **ExpoCiencias Nacional**, la feria nacional de ciencias de México, y admisión a ferias internacionales de ciencias en España (Recerca) e Indonesia (ISIF). Me lo llevé a la universidad y seguí con esta línea de investigación en el **Laboratorio de Investigación en Microbiología Médica y Biotecnología** de la UDLAP durante mis primeros tres años de carrera, pasando muchas horas a la semana en el laboratorio solo por amor a lo que hacía.",
+                  "fr": "Mon intérêt pour la biologie a commencé à seize ans, quand j’ai lancé mon propre projet de recherche au lycée : utiliser des **bactéries pour dépolluer les sols agricoles** en dégradant les **insecticides organophosphorés**. Ce travail a été récompensé à **ExpoCiencias Nacional**, le concours scientifique national du Mexique, et m’a ouvert les portes de concours internationaux en Espagne (Recerca) et en Indonésie (ISIF). À l’université, j’ai poursuivi cette ligne de recherche au **Laboratoire de recherche en microbiologie médicale et biotechnologie** de l’UDLAP pendant mes trois premières années, en y passant de nombreuses heures chaque semaine, par pure passion."
                 }
               }
             ]
@@ -203,11 +234,13 @@
             "height": 720,
             "alt": {
               "en": "Me in high school, in a lab coat, pipetting into a row of capped tubes with soil samples in an orange rack.",
-              "es": "Yo en la prepa, con bata, pipeteando en una fila de tubos tapados con muestras de suelo en una gradilla naranja."
+              "es": "Yo en la prepa, con bata, pipeteando en una fila de tubos tapados con muestras de suelo en una gradilla naranja.",
+              "fr": "Moi au lycée, en blouse, en train de pipeter dans une rangée de tubes fermés contenant des échantillons de sol, sur un portoir orange."
             },
             "caption": {
               "en": "Me in high school, working on my first bioremediation project.",
-              "es": "Yo en la prepa, trabajando en mi primer proyecto de biorremediación."
+              "es": "Yo en la prepa, trabajando en mi primer proyecto de biorremediación.",
+              "fr": "Moi au lycée, en train de travailler sur mon premier projet de bioremédiation."
             },
             "span": 4
           },
@@ -217,11 +250,13 @@
             "height": 1123,
             "alt": {
               "en": "Me in high school, in a lab coat and gloves, rinsing a slide over a beaker stained purple.",
-              "es": "Yo en la prepa, con bata y guantes, enjuagando un portaobjetos sobre un vaso teñido de morado."
+              "es": "Yo en la prepa, con bata y guantes, enjuagando un portaobjetos sobre un vaso teñido de morado.",
+              "fr": "Moi au lycée, en blouse et en gants, en train de rincer une lame au-dessus d’un bécher teinté de violet."
             },
             "caption": {
               "en": "Gram staining, also back in high school.",
-              "es": "Tinción de Gram, también en la prepa."
+              "es": "Tinción de Gram, también en la prepa.",
+              "fr": "Coloration de Gram, toujours au lycée."
             },
             "span": 2
           },
@@ -232,11 +267,13 @@
               {
                 "heading": {
                   "en": "The problem",
-                  "es": "El problema"
+                  "es": "El problema",
+                  "fr": "Le problème"
                 },
                 "text": {
                   "en": "Organophosphate insecticides like parathion break down into **para-nitrophenol (p-NP)**, a compound harmful to the environment and to people. Some bacteria can degrade the insecticide but stop there, so p-NP builds up in soil and water. At UDLAP, we went looking for soil bacteria that could **degrade p-NP** as well.",
-                  "es": "Los insecticidas organofosforados como el paratión se degradan en **para-nitrofenol (p-NP)**, un compuesto dañino para el medio ambiente y para las personas. Algunas bacterias pueden degradar el insecticida pero se quedan ahí, así que el p-NP se acumula en el suelo y el agua. En la UDLAP buscamos bacterias del suelo que también pudieran **degradar el p-NP**."
+                  "es": "Los insecticidas organofosforados como el paratión se degradan en **para-nitrofenol (p-NP)**, un compuesto dañino para el medio ambiente y para las personas. Algunas bacterias pueden degradar el insecticida pero se quedan ahí, así que el p-NP se acumula en el suelo y el agua. En la UDLAP buscamos bacterias del suelo que también pudieran **degradar el p-NP**.",
+                  "fr": "Les insecticides organophosphorés comme le parathion se dégradent en **para-nitrophénol (p-NP)**, un composé nocif pour l’environnement et pour les humains. Certaines bactéries peuvent dégrader l’insecticide mais s’arrêtent là, si bien que le p-NP s’accumule dans le sol et dans l’eau. À l’UDLAP, nous avons cherché des bactéries du sol capables de **dégrader aussi le p-NP**."
                 }
               }
             ]
@@ -248,11 +285,13 @@
               {
                 "heading": {
                   "en": "What we did",
-                  "es": "Lo que hicimos"
+                  "es": "Lo que hicimos",
+                  "fr": "Ce que nous avons fait"
                 },
                 "text": {
                   "en": "With Carlos Aragón (MS student at Uppsala University), we collected soil samples and grew their bacteria in **minimal medium** with p-NP as the only source of carbon and energy, so only strains able to degrade it could grow. We kept the ones that cleared the yellow p-NP and measured how much they degraded with **spectrophotometry**. Then we identified them with selective media and **Gram staining**, and compared the DNA of strains that kept or lost the ability using **electrophoresis**.",
-                  "es": "Con Carlos Aragón (estudiante de maestría en la Universidad de Uppsala), recolectamos muestras de suelo y cultivamos sus bacterias en **medio mínimo** con p-NP como única fuente de carbono y energía, para que solo crecieran las cepas capaces de degradarlo. Nos quedamos con las que eliminaban el p-NP amarillo y medimos cuánto degradaban con **espectrofotometría**. Después las identificamos con medios selectivos y **tinción de Gram**, y comparamos el ADN de las cepas que conservaban o perdían esa capacidad mediante **electroforesis**."
+                  "es": "Con Carlos Aragón (estudiante de maestría en la Universidad de Uppsala), recolectamos muestras de suelo y cultivamos sus bacterias en **medio mínimo** con p-NP como única fuente de carbono y energía, para que solo crecieran las cepas capaces de degradarlo. Nos quedamos con las que eliminaban el p-NP amarillo y medimos cuánto degradaban con **espectrofotometría**. Después las identificamos con medios selectivos y **tinción de Gram**, y comparamos el ADN de las cepas que conservaban o perdían esa capacidad mediante **electroforesis**.",
+                  "fr": "Avec Carlos Aragón (étudiant en master à l’université d’Uppsala), nous avons prélevé des échantillons de sol et cultivé leurs bactéries dans un **milieu minimum** où le p-NP était la seule source de carbone et d’énergie, pour que seules les souches capables de le dégrader puissent pousser. Nous avons gardé celles qui faisaient disparaître le p-NP jaune et mesuré leur capacité de dégradation par **spectrophotométrie**. Ensuite, nous les avons identifiées grâce à des milieux sélectifs et à la **coloration de Gram**, puis nous avons comparé par **électrophorèse** l’ADN des souches qui gardaient ou perdaient cette capacité."
                 }
               }
             ]
@@ -263,11 +302,13 @@
             "height": 1200,
             "alt": {
               "en": "A lab bench with two bowls of soil slurry, a triple beam balance, a pipette and a rack of labeled microtubes.",
-              "es": "Una mesa de laboratorio con dos recipientes de suelo en suspensión, una balanza de triple brazo, una pipeta y una gradilla de microtubos etiquetados."
+              "es": "Una mesa de laboratorio con dos recipientes de suelo en suspensión, una balanza de triple brazo, una pipeta y una gradilla de microtubos etiquetados.",
+              "fr": "Une paillasse avec deux bols de boue de sol, une balance à trois fléaux, une pipette et un portoir de microtubes étiquetés."
             },
             "caption": {
               "en": "At UDLAP: testing degradation in treated soils.",
-              "es": "En la UDLAP: probando la degradación en suelos tratados."
+              "es": "En la UDLAP: probando la degradación en suelos tratados.",
+              "fr": "À l’UDLAP : test de la dégradation dans des sols traités."
             },
             "span": 2
           },
@@ -277,11 +318,13 @@
             "height": 1200,
             "alt": {
               "en": "A Petri dish labeled M9-1 held up to the light, with streaks of small white colonies.",
-              "es": "Una caja Petri etiquetada M9-1 a contraluz, con estrías de pequeñas colonias blancas."
+              "es": "Una caja Petri etiquetada M9-1 a contraluz, con estrías de pequeñas colonias blancas.",
+              "fr": "Une boîte de Petri étiquetée M9-1, tenue à contre-jour, avec des stries de petites colonies blanches."
             },
             "caption": {
               "en": "At UDLAP: isolating the bacteria on minimal medium.",
-              "es": "En la UDLAP: aislando las bacterias en medio mínimo."
+              "es": "En la UDLAP: aislando las bacterias en medio mínimo.",
+              "fr": "À l’UDLAP : isolement des bactéries sur milieu minimum."
             },
             "span": 2
           },
@@ -291,11 +334,13 @@
             "height": 1200,
             "alt": {
               "en": "A hand holding four culture tubes: two bright yellow and two clear.",
-              "es": "Una mano sosteniendo cuatro tubos de cultivo: dos amarillo brillante y dos transparentes."
+              "es": "Una mano sosteniendo cuatro tubos de cultivo: dos amarillo brillante y dos transparentes.",
+              "fr": "Une main qui tient quatre tubes de culture : deux jaune vif et deux transparents."
             },
             "caption": {
               "en": "p-NP is yellow, so the clear tubes are the ones where the bacteria already degraded it.",
-              "es": "El p-NP es amarillo, así que los tubos transparentes son en los que las bacterias ya lo degradaron."
+              "es": "El p-NP es amarillo, así que los tubos transparentes son en los que las bacterias ya lo degradaron.",
+              "fr": "Le p-NP est jaune, donc les tubes transparents sont ceux où les bactéries l’ont déjà dégradé."
             },
             "span": 2
           },
@@ -306,11 +351,13 @@
               {
                 "heading": {
                   "en": "What we found",
-                  "es": "Lo que encontramos"
+                  "es": "Lo que encontramos",
+                  "fr": "Ce que nous avons trouvé"
                 },
                 "text": {
                   "en": "**Four strains** degraded p-NP within **48 to 72 hours**. Based on their morphology and metabolism, our preliminary IDs are *Rothia mucilaginosa*, *Micrococcus* sp., *Arthrobacter* sp. and *Actinomyces* sp. The gene behind the degradation seems to be on a **plasmid**, a small DNA molecule separate from the chromosome, which the bacteria lose when other carbon sources are available. Isolating and improving that gene could help clean up contaminated soil and water.",
-                  "es": "**Cuatro cepas** degradaron el p-NP en **48 a 72 horas**. Por su morfología y metabolismo, nuestras identificaciones preliminares son *Rothia mucilaginosa*, *Micrococcus* sp., *Arthrobacter* sp. y *Actinomyces* sp. El gen responsable de la degradación parece estar en un **plásmido**, una pequeña molécula de ADN separada del cromosoma, que las bacterias pierden cuando tienen otras fuentes de carbono disponibles. Aislar y mejorar ese gen podría ayudar a limpiar suelos y aguas contaminados."
+                  "es": "**Cuatro cepas** degradaron el p-NP en **48 a 72 horas**. Por su morfología y metabolismo, nuestras identificaciones preliminares son *Rothia mucilaginosa*, *Micrococcus* sp., *Arthrobacter* sp. y *Actinomyces* sp. El gen responsable de la degradación parece estar en un **plásmido**, una pequeña molécula de ADN separada del cromosoma, que las bacterias pierden cuando tienen otras fuentes de carbono disponibles. Aislar y mejorar ese gen podría ayudar a limpiar suelos y aguas contaminados.",
+                  "fr": "**Quatre souches** ont dégradé le p-NP en **48 à 72 heures**. D’après leur morphologie et leur métabolisme, nos identifications préliminaires sont *Rothia mucilaginosa*, *Micrococcus* sp., *Arthrobacter* sp. et *Actinomyces* sp. Le gène responsable de la dégradation semble se trouver sur un **plasmide**, une petite molécule d’ADN distincte du chromosome, que les bactéries perdent quand d’autres sources de carbone sont disponibles. Isoler et améliorer ce gène pourrait aider à dépolluer des sols et des eaux contaminés."
                 },
                 "strip": [
                   {
@@ -318,7 +365,8 @@
                     "caption": "*Rothia mucilaginosa*",
                     "alt": {
                       "en": "Micrograph of Rothia mucilaginosa: small purple clusters on a pink background.",
-                      "es": "Micrografía de Rothia mucilaginosa: pequeños cúmulos morados sobre fondo rosa."
+                      "es": "Micrografía de Rothia mucilaginosa: pequeños cúmulos morados sobre fondo rosa.",
+                      "fr": "Micrographie de Rothia mucilaginosa : petits amas violets sur fond rose."
                     }
                   },
                   {
@@ -326,7 +374,8 @@
                     "caption": "*Micrococcus* sp.",
                     "alt": {
                       "en": "Micrograph of Micrococcus: many small round purple cells on a pale green background.",
-                      "es": "Micrografía de Micrococcus: muchas células pequeñas, redondas y moradas sobre fondo verde pálido."
+                      "es": "Micrografía de Micrococcus: muchas células pequeñas, redondas y moradas sobre fondo verde pálido.",
+                      "fr": "Micrographie de Micrococcus : nombreuses petites cellules rondes et violettes sur fond vert pâle."
                     }
                   },
                   {
@@ -334,7 +383,8 @@
                     "caption": "*Arthrobacter* sp.",
                     "alt": {
                       "en": "Micrograph of Arthrobacter: dark blue clumps on a lilac background.",
-                      "es": "Micrografía de Arthrobacter: grumos azul oscuro sobre fondo lila."
+                      "es": "Micrografía de Arthrobacter: grumos azul oscuro sobre fondo lila.",
+                      "fr": "Micrographie d’Arthrobacter : amas bleu foncé sur fond lilas."
                     }
                   },
                   {
@@ -342,7 +392,8 @@
                     "caption": "*Actinomyces* sp.",
                     "alt": {
                       "en": "Micrograph of Actinomyces: dense pink and purple filaments.",
-                      "es": "Micrografía de Actinomyces: filamentos densos rosas y morados."
+                      "es": "Micrografía de Actinomyces: filamentos densos rosas y morados.",
+                      "fr": "Micrographie d’Actinomyces : filaments denses roses et violets."
                     }
                   }
                 ]
@@ -350,11 +401,13 @@
               {
                 "heading": {
                   "en": "Where we presented it",
-                  "es": "Dónde lo presentamos"
+                  "es": "Dónde lo presentamos",
+                  "fr": "Où nous l’avons présenté"
                 },
                 "text": {
                   "en": "At the Atoyac River Rehabilitation Forum (2025) and the 22nd National Conference of Biological Sciences (2026).",
-                  "es": "En el Foro de Rehabilitación del Río Atoyac (2025) y en el XXII Congreso Nacional de Ciencias Biológicas (2026)."
+                  "es": "En el Foro de Rehabilitación del Río Atoyac (2025) y en el XXII Congreso Nacional de Ciencias Biológicas (2026).",
+                  "fr": "Au Forum de réhabilitation de la rivière Atoyac (2025) et au 22e Congrès national des sciences biologiques (2026)."
                 }
               }
             ]
@@ -366,11 +419,13 @@
             "full": true,
             "alt": {
               "en": "Our poster, in Spanish: Aislamiento de bacterias capaces de degradar p-nitrofenol, with the abstract, methods, micrographs of the four strains and conclusions.",
-              "es": "Nuestro póster, Aislamiento de bacterias capaces de degradar p-nitrofenol, con el resumen, los métodos, micrografías de las cuatro cepas y las conclusiones."
+              "es": "Nuestro póster, Aislamiento de bacterias capaces de degradar p-nitrofenol, con el resumen, los métodos, micrografías de las cuatro cepas y las conclusiones.",
+              "fr": "Notre poster, en espagnol : Aislamiento de bacterias capaces de degradar p-nitrofenol, avec le résumé, les méthodes, les micrographies des quatre souches et les conclusions."
             },
             "caption": {
               "en": "Our poster (in Spanish).",
-              "es": "Nuestro póster."
+              "es": "Nuestro póster.",
+              "fr": "Notre poster (en espagnol)."
             },
             "span": 2
           }
@@ -383,17 +438,20 @@
       "kind": "article",
       "chip": {
         "en": "Newspaper article",
-        "es": "Artículo de periódico"
+        "es": "Artículo de periódico",
+        "fr": "Article de journal"
       },
       "lang": "es",
       "title": "Del campus a los caminos mínimos: cómo encontrar la mejor ruta entre edificios",
       "gist": {
         "en": "How shortest-path algorithms like Dijkstra’s find the quickest walk between campus buildings.",
-        "es": "Cómo los algoritmos de caminos mínimos, como el de Dijkstra, encuentran la ruta más rápida a pie entre los edificios del campus."
+        "es": "Cómo los algoritmos de caminos mínimos, como el de Dijkstra, encuentran la ruta más rápida a pie entre los edificios del campus.",
+        "fr": "Comment les algorithmes de plus court chemin, comme celui de Dijkstra, trouvent le trajet à pied le plus rapide entre les bâtiments du campus."
       },
       "meta": {
         "en": "Written as a science reporter for La Catarina, UDLAP.",
-        "es": "Escrito como reportera de ciencia para La Catarina, UDLAP."
+        "es": "Escrito como reportera de ciencia para La Catarina, UDLAP.",
+        "fr": "Écrit en tant que journaliste scientifique pour La Catarina, UDLAP."
       },
       "date": "2025",
       "href": "https://lacatarina.udlap.mx/2025/04/del-campus-a-los-caminos-minimos-como-encontrar-la-mejor-ruta-entre-edificios/"
@@ -402,17 +460,20 @@
       "kind": "article",
       "chip": {
         "en": "Newspaper article",
-        "es": "Artículo de periódico"
+        "es": "Artículo de periódico",
+        "fr": "Article de journal"
       },
       "lang": "es",
       "title": "Worldcoin: ¿Escanearías tu iris a cambio de dinero?",
       "gist": {
         "en": "A look at Worldcoin, which pays in crypto for iris scans, and what that means for biometric privacy.",
-        "es": "Una mirada a Worldcoin, que paga en criptomonedas por escanear el iris, y lo que eso significa para la privacidad biométrica."
+        "es": "Una mirada a Worldcoin, que paga en criptomonedas por escanear el iris, y lo que eso significa para la privacidad biométrica.",
+        "fr": "Un regard sur Worldcoin, qui paie en cryptomonnaie pour scanner l’iris, et sur ce que cela implique pour la vie privée biométrique."
       },
       "meta": {
         "en": "Written as a science reporter for La Catarina, UDLAP.",
-        "es": "Escrito como reportera de ciencia para La Catarina, UDLAP."
+        "es": "Escrito como reportera de ciencia para La Catarina, UDLAP.",
+        "fr": "Écrit en tant que journaliste scientifique pour La Catarina, UDLAP."
       },
       "date": "2024",
       "href": "https://lacatarina.udlap.mx/2024/09/worldcoin-escanearias-tu-iris-a-cambio-de-dinero/"
@@ -421,17 +482,20 @@
       "kind": "article",
       "chip": {
         "en": "University journal article",
-        "es": "Artículo en revista universitaria"
+        "es": "Artículo en revista universitaria",
+        "fr": "Article dans une revue universitaire"
       },
       "lang": "es",
       "title": "La feminización de la inteligencia artificial y la antropomorfización de los asistentes virtuales",
       "gist": {
         "en": "On the feminization of AI and why virtual assistants are given human, often female, personas.",
-        "es": "Sobre la feminización de la inteligencia artificial y por qué a los asistentes virtuales se les dan personalidades humanas, muchas veces femeninas."
+        "es": "Sobre la feminización de la inteligencia artificial y por qué a los asistentes virtuales se les dan personalidades humanas, muchas veces femeninas.",
+        "fr": "Sur la féminisation de l’IA et les raisons pour lesquelles on donne aux assistants virtuels des personnalités humaines, souvent féminines."
       },
       "meta": {
         "en": "Published in Contexto, UDLAP.",
-        "es": "Publicado en Contexto, UDLAP."
+        "es": "Publicado en Contexto, UDLAP.",
+        "fr": "Publié dans Contexto, UDLAP."
       },
       "date": "2024",
       "href": "https://contexto.udlap.mx/la-feminizacion-de-la-inteligencia-artificial-y-la-antropomorfizacion-de-los-asistentes-virtuales/"
@@ -443,20 +507,23 @@
       "title": "Applied Mathematics School, KAUST",
       "body": {
         "en": "A one-week KAUST program introducing undergraduate and master’s students to research topics in applied mathematics and computational science.",
-        "es": "Un programa de una semana en KAUST que introduce a estudiantes de licenciatura y maestría a temas de investigación en matemáticas aplicadas y ciencia computacional."
+        "es": "Un programa de una semana en KAUST que introduce a estudiantes de licenciatura y maestría a temas de investigación en matemáticas aplicadas y ciencia computacional.",
+        "fr": "Un programme d’une semaine à la KAUST qui initie des étudiants de licence et de master à des thématiques de recherche en mathématiques appliquées et en sciences computationnelles."
       },
       "links": [
         {
           "label": {
             "en": "explore the Applied Mathematics School",
-            "es": "conoce la Applied Mathematics School"
+            "es": "conoce la Applied Mathematics School",
+            "fr": "découvrir l’Applied Mathematics School"
           },
           "href": "https://cemse.kaust.edu.sa/internship-opportunities/applied-mathematics-school-ams"
         },
         {
           "label": {
             "en": "official KAUST post",
-            "es": "publicación oficial de KAUST"
+            "es": "publicación oficial de KAUST",
+            "fr": "publication officielle de la KAUST"
           },
           "href": "https://www.linkedin.com/posts/ams25-kaust-ams25-ugcPost-7404074164619268096-6kjr/"
         }
@@ -465,21 +532,25 @@
     {
       "year": {
         "en": "2024–present",
-        "es": "2024–presente"
+        "es": "2024–presente",
+        "fr": "depuis 2024"
       },
       "title": {
         "en": "Telmex–Telcel Foundation Scholar",
-        "es": "Becaria de la Fundación Telmex Telcel"
+        "es": "Becaria de la Fundación Telmex Telcel",
+        "fr": "Boursière de la Fondation Telmex Telcel"
       },
       "body": {
         "en": "A scholarship recognizing my academic performance and supporting students in higher education.",
-        "es": "Una beca que reconoce mi desempeño académico y apoya a estudiantes de educación superior."
+        "es": "Una beca que reconoce mi desempeño académico y apoya a estudiantes de educación superior.",
+        "fr": "Une bourse qui récompense mes résultats académiques et soutient les étudiants de l’enseignement supérieur."
       },
       "links": [
         {
           "label": {
             "en": "about the scholarship",
-            "es": "sobre la beca"
+            "es": "sobre la beca",
+            "fr": "à propos de la bourse"
           },
           "href": "https://www.fundaciontelmextelcel.org/es/becas"
         }
@@ -488,15 +559,18 @@
     {
       "year": {
         "en": "2024–present",
-        "es": "2024–presente"
+        "es": "2024–presente",
+        "fr": "depuis 2024"
       },
       "title": {
         "en": "Honors Program, UDLAP",
-        "es": "Programa de Honores, UDLAP"
+        "es": "Programa de Honores, UDLAP",
+        "fr": "Programme Honors, UDLAP"
       },
       "body": {
         "en": "Top 15% for academic excellence. 1st in my cohort, with a cumulative GPA of 9.9 / 10.",
-        "es": "Top 15% por excelencia académica. 1er lugar de mi generación, con un promedio acumulado de 9.9 / 10."
+        "es": "Top 15% por excelencia académica. 1er lugar de mi generación, con un promedio acumulado de 9.9 / 10.",
+        "fr": "Top 15 % pour l’excellence académique. 1re de ma promotion, avec une moyenne cumulée de 9,9 / 10."
       }
     }
   ],
@@ -506,12 +580,14 @@
       "when": "2026–27",
       "title": {
         "en": "School of Sciences Student Representative",
-        "es": "Representante estudiantil de la Escuela de Ciencias"
+        "es": "Representante estudiantil de la Escuela de Ciencias",
+        "fr": "Représentante étudiante de l’École des sciences"
       },
       "org": "UDLAP",
       "body": {
         "en": "Elected to represent 1,500+ students from 11 science programs as a voting member of the university’s academic, administrative and advisory councils. I work on initiatives that advocate for students, like student data protection and responsible AI use, and follow up on individual student cases.",
-        "es": "Elegida para representar a más de 1,500 estudiantes de 11 carreras de ciencias como miembro con voto en los consejos académico, administrativo y consultivo de la universidad. Trabajo en iniciativas a favor de los estudiantes, como la protección de sus datos y el uso responsable de la IA, y doy seguimiento a casos individuales de estudiantes."
+        "es": "Elegida para representar a más de 1,500 estudiantes de 11 carreras de ciencias como miembro con voto en los consejos académico, administrativo y consultivo de la universidad. Trabajo en iniciativas a favor de los estudiantes, como la protección de sus datos y el uso responsable de la IA, y doy seguimiento a casos individuales de estudiantes.",
+        "fr": "Élue pour représenter plus de 1 500 étudiants de 11 filières scientifiques, en tant que membre votante des conseils académique, administratif et consultatif de l’université. Je travaille sur des initiatives en faveur des étudiants, comme la protection de leurs données et l’usage responsable de l’IA, et j’assure le suivi de cas individuels."
       },
       "links": [
         {
@@ -525,21 +601,25 @@
       "when": "2025–26",
       "title": {
         "en": "President, Data Science Student Board",
-        "es": "Presidenta, Mesa Directiva Estudiantil de Ciencia de Datos"
+        "es": "Presidenta, Mesa Directiva Estudiantil de Ciencia de Datos",
+        "fr": "Présidente du bureau des étudiants en science des données"
       },
       "org": "UDLAP",
       "body": {
         "en": "Led a five-member board representing ~100 data science students. I led the organization of the II National Data Science Conference at UDLAP, two days of talks, workshops, an expert panel, a student poster competition and a data ethics forum, and organized two datathons where students worked with data on real scientific problems: one on water contamination and one on exoplanets.",
-        "es": "Dirigí una mesa directiva de cinco integrantes que representaba a ~100 estudiantes de ciencia de datos. Encabecé la organización del II Congreso Nacional de Ciencia de Datos en la UDLAP, dos días de charlas, talleres, un panel de expertos, un concurso de pósters estudiantiles y un foro de ética de datos, y organicé dos datatones en los que los estudiantes trabajaron con datos de problemas científicos reales: uno sobre contaminación del agua y otro sobre exoplanetas."
+        "es": "Dirigí una mesa directiva de cinco integrantes que representaba a ~100 estudiantes de ciencia de datos. Encabecé la organización del II Congreso Nacional de Ciencia de Datos en la UDLAP, dos días de charlas, talleres, un panel de expertos, un concurso de pósters estudiantiles y un foro de ética de datos, y organicé dos datatones en los que los estudiantes trabajaron con datos de problemas científicos reales: uno sobre contaminación del agua y otro sobre exoplanetas.",
+        "fr": "J’ai dirigé un bureau de cinq membres qui représentait environ 100 étudiants en science des données. J’ai piloté l’organisation du IIe Congrès national de science des données à l’UDLAP : deux jours de conférences, d’ateliers, une table ronde d’experts, un concours de posters étudiants et un forum sur l’éthique des données. J’ai aussi organisé deux datathons où les étudiants ont travaillé sur des données issues de vrais problèmes scientifiques : l’un sur la contamination de l’eau, l’autre sur les exoplanètes."
       },
       "gallery": {
         "label": {
           "en": "conference photos",
-          "es": "fotos del congreso"
+          "es": "fotos del congreso",
+          "fr": "photos du congrès"
         },
         "title": {
           "en": "II National Data Science Conference",
-          "es": "II Congreso Nacional de Ciencia de Datos"
+          "es": "II Congreso Nacional de Ciencia de Datos",
+          "fr": "IIe Congrès national de science des données"
         },
         "grid": 6,
         "items": [
@@ -550,11 +630,13 @@
             "span": 2,
             "alt": {
               "en": "Five students smiling in front of the UDLAP building, under a banner for the II National Data Science Conference, October 23–24, 2025.",
-              "es": "Cinco estudiantes sonriendo frente al edificio de la UDLAP, bajo una lona del II Congreso Nacional de Ciencia de Datos, 23–24 de octubre de 2025."
+              "es": "Cinco estudiantes sonriendo frente al edificio de la UDLAP, bajo una lona del II Congreso Nacional de Ciencia de Datos, 23–24 de octubre de 2025.",
+              "fr": "Cinq étudiants sourient devant le bâtiment de l’UDLAP, sous une banderole du IIe Congrès national de science des données, les 23 et 24 octobre 2025."
             },
             "caption": {
               "en": "In front of the conference banner, October 2025.",
-              "es": "Frente a la lona del congreso, octubre de 2025."
+              "es": "Frente a la lona del congreso, octubre de 2025.",
+              "fr": "Devant la banderole du congrès, en octobre 2025."
             }
           },
           {
@@ -564,11 +646,13 @@
             "span": 4,
             "alt": {
               "en": "A packed auditorium of students listening and taking notes, with the UDLAP sign on the wall.",
-              "es": "Un auditorio lleno de estudiantes escuchando y tomando notas, con el letrero de la UDLAP en la pared."
+              "es": "Un auditorio lleno de estudiantes escuchando y tomando notas, con el letrero de la UDLAP en la pared.",
+              "fr": "Un amphithéâtre plein d’étudiants qui écoutent et prennent des notes, avec le logo de l’UDLAP au mur."
             },
             "caption": {
               "en": "A full auditorium for the talks.",
-              "es": "Un auditorio lleno para las charlas."
+              "es": "Un auditorio lleno para las charlas.",
+              "fr": "Un amphi plein pour les conférences."
             }
           },
           {
@@ -578,11 +662,13 @@
             "span": 2,
             "alt": {
               "en": "A speaker pointing at an equation projected on a large screen.",
-              "es": "Un ponente señalando una ecuación proyectada en una pantalla grande."
+              "es": "Un ponente señalando una ecuación proyectada en una pantalla grande.",
+              "fr": "Un intervenant montre une équation projetée sur un grand écran."
             },
             "caption": {
               "en": "One of the keynote talks.",
-              "es": "Una de las conferencias magistrales."
+              "es": "Una de las conferencias magistrales.",
+              "fr": "L’une des conférences plénières."
             }
           },
           {
@@ -592,11 +678,13 @@
             "span": 2,
             "alt": {
               "en": "Five panelists in orange armchairs on a dark stage, with the Mexican flag and another flag behind them.",
-              "es": "Cinco panelistas en sillones naranjas en un escenario oscuro, con la bandera de México y otra bandera detrás."
+              "es": "Cinco panelistas en sillones naranjas en un escenario oscuro, con la bandera de México y otra bandera detrás.",
+              "fr": "Cinq intervenants dans des fauteuils orange sur une scène sombre, avec le drapeau mexicain et un autre drapeau derrière eux."
             },
             "caption": {
               "en": "The expert panel.",
-              "es": "El panel de expertos."
+              "es": "El panel de expertos.",
+              "fr": "La table ronde d’experts."
             }
           },
           {
@@ -606,11 +694,13 @@
             "span": 2,
             "alt": {
               "en": "The data ethics forum: three people in armchairs on a dark stage, one of them speaking into a microphone.",
-              "es": "El foro de ética de datos: tres personas en sillones en un escenario oscuro, una de ellas hablando al micrófono."
+              "es": "El foro de ética de datos: tres personas en sillones en un escenario oscuro, una de ellas hablando al micrófono.",
+              "fr": "Le forum sur l’éthique des données : trois personnes dans des fauteuils sur une scène sombre, l’une d’elles parle au micro."
             },
             "caption": {
               "en": "The data ethics forum.",
-              "es": "El foro de ética de datos."
+              "es": "El foro de ética de datos.",
+              "fr": "Le forum sur l’éthique des données."
             }
           },
           {
@@ -620,11 +710,13 @@
             "span": 3,
             "alt": {
               "en": "A student explains his poster to two judges holding score sheets, in a tiled hallway.",
-              "es": "Un estudiante explica su póster a dos jueces con hojas de evaluación, en un pasillo con piso de azulejos."
+              "es": "Un estudiante explica su póster a dos jueces con hojas de evaluación, en un pasillo con piso de azulejos.",
+              "fr": "Un étudiant présente son poster à deux membres du jury munis de grilles d’évaluation, dans un couloir carrelé."
             },
             "caption": {
               "en": "The student poster competition.",
-              "es": "El concurso de pósters estudiantiles."
+              "es": "El concurso de pósters estudiantiles.",
+              "fr": "Le concours de posters étudiants."
             }
           },
           {
@@ -634,11 +726,13 @@
             "span": 3,
             "alt": {
               "en": "Smiling students and a professor shaking hands on stage while prizes are handed out.",
-              "es": "Estudiantes sonrientes y un profesor dándose la mano en el escenario durante la entrega de premios."
+              "es": "Estudiantes sonrientes y un profesor dándose la mano en el escenario durante la entrega de premios.",
+              "fr": "Des étudiants souriants et un professeur se serrent la main sur scène pendant la remise des prix."
             },
             "caption": {
               "en": "Handing out the prizes.",
-              "es": "La entrega de premios."
+              "es": "La entrega de premios.",
+              "fr": "La remise des prix."
             }
           }
         ]
@@ -648,29 +742,34 @@
       "group": "Community",
       "when": {
         "en": "Apr 2026",
-        "es": "abr 2026"
+        "es": "abr 2026",
+        "fr": "avr. 2026"
       },
       "title": "Micron Global Women’s Mentorship Program",
       "org": "Micron",
       "body": {
         "en": "Joined a global cohort to learn from women scientists and engineers from all over the world <3",
-        "es": "Me uní a una generación global para aprender de científicas e ingenieras de todo el mundo <3"
+        "es": "Me uní a una generación global para aprender de científicas e ingenieras de todo el mundo <3",
+        "fr": "J’ai rejoint une promo internationale pour apprendre auprès de scientifiques et d’ingénieures du monde entier <3"
       }
     },
     {
       "group": "Community",
       "when": {
         "en": "Feb 2026",
-        "es": "feb 2026"
+        "es": "feb 2026",
+        "fr": "févr. 2026"
       },
       "title": {
         "en": "Panel moderator, International Day of Women and Girls in Science",
-        "es": "Moderadora de panel, Día Internacional de la Mujer y la Niña en la Ciencia"
+        "es": "Moderadora de panel, Día Internacional de la Mujer y la Niña en la Ciencia",
+        "fr": "Modératrice de table ronde, Journée internationale des femmes et des filles de science"
       },
       "org": "UDLAP",
       "body": {
         "en": "Moderated a panel with three women scientists I deeply admire.",
-        "es": "Moderé un panel con tres científicas a las que admiro profundamente."
+        "es": "Moderé un panel con tres científicas a las que admiro profundamente.",
+        "fr": "J’ai animé une table ronde avec trois scientifiques que j’admire profondément."
       },
       "links": [
         {
@@ -683,35 +782,42 @@
       "group": "Community",
       "when": {
         "en": "Feb 2026",
-        "es": "feb 2026"
+        "es": "feb 2026",
+        "fr": "févr. 2026"
       },
       "title": {
         "en": "Judge, ExpoScience",
-        "es": "Jueza, ExpoCiencias"
+        "es": "Jueza, ExpoCiencias",
+        "fr": "Membre du jury, ExpoCiencias"
       },
       "org": {
         "en": "My high school",
-        "es": "Mi prepa"
+        "es": "Mi prepa",
+        "fr": "Mon lycée"
       },
       "body": {
         "en": "A full-circle moment: judging the same science contest that sparked my research journey years ago.",
-        "es": "Un momento de cerrar el círculo: ser jueza del mismo concurso de ciencias que encendió mi camino en la investigación hace años."
+        "es": "Un momento de cerrar el círculo: ser jueza del mismo concurso de ciencias que encendió mi camino en la investigación hace años.",
+        "fr": "La boucle est bouclée : j’ai fait partie du jury du concours scientifique qui avait lancé mon parcours de recherche, des années plus tôt."
       }
     },
     {
       "group": "Community",
       "when": {
         "en": "Jun 2025",
-        "es": "jun 2025"
+        "es": "jun 2025",
+        "fr": "juin 2025"
       },
       "title": {
         "en": "Panelist, Science Connection Program",
-        "es": "Panelista, Science Connection Program"
+        "es": "Panelista, Science Connection Program",
+        "fr": "Intervenante, Science Connection Program"
       },
       "org": "UPAEP",
       "body": {
         "en": "Shared my experience with the national and international recognitions I’ve received through ExpoCiencias, plus advice for high school students starting out in scientific research.",
-        "es": "Compartí mi experiencia con los reconocimientos nacionales e internacionales que he recibido a través de ExpoCiencias, además de consejos para estudiantes de prepa que empiezan en la investigación científica."
+        "es": "Compartí mi experiencia con los reconocimientos nacionales e internacionales que he recibido a través de ExpoCiencias, además de consejos para estudiantes de prepa que empiezan en la investigación científica.",
+        "fr": "J’ai partagé mon expérience des distinctions nationales et internationales obtenues grâce à ExpoCiencias, ainsi que des conseils pour les lycéens qui débutent dans la recherche scientifique."
       },
       "links": [
         {
@@ -726,11 +832,13 @@
       "where": "KAUST",
       "caption": {
         "en": "My desk at KAUST, working on simulations for the paper!",
-        "es": "¡Mi escritorio en KAUST, trabajando en las simulaciones del paper!"
+        "es": "¡Mi escritorio en KAUST, trabajando en las simulaciones del paper!",
+        "fr": "Mon bureau à la KAUST, en plein travail sur les simulations de l’article !"
       },
       "alt": {
         "en": "My desk at KAUST: a laptop showing simulation plots, sticky notes with the model's equations, a KAUST cup and a KAUST teddy bear",
-        "es": "Mi escritorio en KAUST: una laptop con gráficas de simulaciones, post-its con las ecuaciones del modelo, una taza de KAUST y un osito de peluche de KAUST"
+        "es": "Mi escritorio en KAUST: una laptop con gráficas de simulaciones, post-its con las ecuaciones del modelo, una taza de KAUST y un osito de peluche de KAUST",
+        "fr": "Mon bureau à la KAUST : un ordinateur portable avec des graphiques de simulations, des post-it avec les équations du modèle, une tasse KAUST et un ours en peluche KAUST"
       },
       "src": "lens/lens-1.jpg",
       "width": 800,
@@ -743,11 +851,13 @@
       "where": "KAUST",
       "caption": {
         "en": "The Applied Mathematics School cohort, my friends from all over the world",
-        "es": "La generación de la Applied Mathematics School, mis amigos de todo el mundo"
+        "es": "La generación de la Applied Mathematics School, mis amigos de todo el mundo",
+        "fr": "La promo de l’Applied Mathematics School, mes amis du monde entier"
       },
       "alt": {
         "en": "The Applied Mathematics School cohort giving thumbs up in front of a glass building at KAUST",
-        "es": "La generación de la Applied Mathematics School con el pulgar arriba frente a un edificio de vidrio en KAUST"
+        "es": "La generación de la Applied Mathematics School con el pulgar arriba frente a un edificio de vidrio en KAUST",
+        "fr": "La promo de l’Applied Mathematics School, pouces levés, devant un bâtiment vitré de la KAUST"
       },
       "src": "lens/lens-2.jpg",
       "width": 1200,
@@ -760,11 +870,13 @@
       "where": "UDLAP",
       "caption": {
         "en": "My beautiful uni",
-        "es": "Mi hermosa uni"
+        "es": "Mi hermosa uni",
+        "fr": "Ma belle fac"
       },
       "alt": {
         "en": "A brick building at UDLAP with a row of international flags under an evening sky",
-        "es": "Un edificio de ladrillo de la UDLAP con una fila de banderas internacionales bajo el cielo del atardecer"
+        "es": "Un edificio de ladrillo de la UDLAP con una fila de banderas internacionales bajo el cielo del atardecer",
+        "fr": "Un bâtiment en brique de l’UDLAP avec une rangée de drapeaux internationaux sous un ciel du soir"
       },
       "src": "lens/lens-3.jpg",
       "width": 800,
@@ -777,11 +889,13 @@
       "where": "UDLAP",
       "caption": {
         "en": "The Honors Program ceremony, ft. my best friend",
-        "es": "La ceremonia del Programa de Honores, ft. mi best friend"
+        "es": "La ceremonia del Programa de Honores, ft. mi best friend",
+        "fr": "La cérémonie du programme Honors, ft. my best friend"
       },
       "alt": {
         "en": "Me holding my Honors Program certificate next to my best friend on the UDLAP lawn",
-        "es": "Yo con mi certificado del Programa de Honores junto a mi best friend en el pasto de la UDLAP"
+        "es": "Yo con mi certificado del Programa de Honores junto a mi best friend en el pasto de la UDLAP",
+        "fr": "Moi avec mon certificat du programme Honors et my best friend, sur la pelouse de l’UDLAP"
       },
       "src": "lens/lens-4.jpg",
       "width": 800,
@@ -794,11 +908,13 @@
       "where": "LAB",
       "caption": {
         "en": "I used to do microbiology research for fun!",
-        "es": "¡Antes hacía investigación en microbiología por diversión!"
+        "es": "¡Antes hacía investigación en microbiología por diversión!",
+        "fr": "Avant, je faisais de la recherche en microbiologie pour le plaisir !"
       },
       "alt": {
         "en": "Holding a small beaker of my bacterial strain vials, labeled Cepas Daniela, outside the Medical Microbiology and Biotechnology Research Laboratory",
-        "es": "Sosteniendo un vaso pequeño con los viales de mis cepas bacterianas, etiquetados Cepas Daniela, afuera del Laboratorio de Investigación en Microbiología Médica y Biotecnología"
+        "es": "Sosteniendo un vaso pequeño con los viales de mis cepas bacterianas, etiquetados Cepas Daniela, afuera del Laboratorio de Investigación en Microbiología Médica y Biotecnología",
+        "fr": "Je tiens un petit bécher avec les flacons de mes souches bactériennes, étiquetés Cepas Daniela, devant le Laboratoire de recherche en microbiologie médicale et biotechnologie"
       },
       "src": "lens/lens-5.jpg",
       "width": 800,
@@ -811,11 +927,13 @@
       "where": "Colorscore",
       "caption": {
         "en": "Presenting Colorscore!",
-        "es": "¡Presentando Colorscore!"
+        "es": "¡Presentando Colorscore!",
+        "fr": "Je présente Colorscore !"
       },
       "alt": {
         "en": "Presenting Colorscore next to a large screen showing a soccer match, with blue circles and yellow triangles over the players",
-        "es": "Presentando Colorscore junto a una pantalla grande con un partido de fútbol, con círculos azules y triángulos amarillos sobre los jugadores"
+        "es": "Presentando Colorscore junto a una pantalla grande con un partido de fútbol, con círculos azules y triángulos amarillos sobre los jugadores",
+        "fr": "Je présente Colorscore à côté d’un grand écran qui montre un match de foot, avec des cercles bleus et des triangles jaunes sur les joueurs"
       },
       "src": "lens/lens-6.jpg",
       "width": 675,
@@ -828,15 +946,18 @@
     {
       "where": {
         "en": "Bioremediation",
-        "es": "Biorremediación"
+        "es": "Biorremediación",
+        "fr": "Bioremédiation"
       },
       "caption": {
         "en": "Bacteria that break down p-nitrophenol!",
-        "es": "¡Bacterias que degradan el p-nitrofenol!"
+        "es": "¡Bacterias que degradan el p-nitrofenol!",
+        "fr": "Des bactéries qui dégradent le p-nitrophénol !"
       },
       "alt": {
         "en": "Holding two petri dishes next to our poster, Aislamiento de bacterias capaces de degradar p-nitrofenol",
-        "es": "Sosteniendo dos cajas Petri junto a nuestro póster, Aislamiento de bacterias capaces de degradar p-nitrofenol"
+        "es": "Sosteniendo dos cajas Petri junto a nuestro póster, Aislamiento de bacterias capaces de degradar p-nitrofenol",
+        "fr": "Je tiens deux boîtes de Petri à côté de notre poster, Aislamiento de bacterias capaces de degradar p-nitrofenol"
       },
       "src": "lens/lens-7.jpg",
       "width": 1047,

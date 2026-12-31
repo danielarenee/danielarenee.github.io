@@ -10,7 +10,8 @@
       "n": 1,
       "text": {
         "en": "I used to do microbiology research for fun!",
-        "es": "¡Antes hacía investigación en microbiología por diversión!"
+        "es": "¡Antes hacía investigación en microbiología por diversión!",
+        "fr": "Avant, je faisais de la recherche en microbiologie pour le plaisir !"
       },
       "href": "#bioremediation"
     },
@@ -24,7 +25,8 @@
     {
       "text": {
         "en": "How do infection and immunity shape epidemic dynamics?",
-        "es": "¿Cómo moldean la infección y la inmunidad la dinámica de una epidemia?"
+        "es": "¿Cómo moldean la infección y la inmunidad la dinámica de una epidemia?",
+        "fr": "Comment l’infection et l’immunité façonnent-elles la dynamique d’une épidémie ?"
       },
       "project": "fig-2"
     },
@@ -35,7 +37,8 @@
     {
       "text": {
         "en": "How do you turn a country’s road map into a network of cities?",
-        "es": "¿Cómo conviertes el mapa de carreteras de un país en una red de ciudades?"
+        "es": "¿Cómo conviertes el mapa de carreteras de un país en una red de ciudades?",
+        "fr": "Comment transformer la carte routière d’un pays en un réseau de villes ?"
       },
       "project": "fig-3"
     }
@@ -79,7 +82,8 @@
     "program": "Mitacs Globalink",
     "when": {
       "en": "summer 2027",
-      "es": "verano 2027"
+      "es": "verano 2027",
+      "fr": "été 2027"
     }
   },
   "interests": [
@@ -199,77 +203,101 @@
   "copySays": [
     {
       "en": "talk soon!",
-      "es": "¡hablamos pronto!"
+      "es": "¡hablamos pronto!",
+      "fr": "à bientôt !"
     }
   ],
   "copySaysAgain": [
     {
       "en": "copied it again?",
-      "es": "¿lo copiaste otra vez?"
+      "es": "¿lo copiaste otra vez?",
+      "fr": "tu l’as encore copié ?"
     },
     {
       "en": "it’s the same email, I promise",
-      "es": "es el mismo correo, lo prometo"
+      "es": "es el mismo correo, lo prometo",
+      "fr": "c’est le même e-mail, promis"
     },
     {
       "en": "are you collecting them?",
-      "es": "¿los estás coleccionando?"
+      "es": "¿los estás coleccionando?",
+      "fr": "tu les collectionnes ?"
     },
     {
       "en": "ok, you definitely have it now",
-      "es": "ok, ahora sí ya lo tienes"
+      "es": "ok, ahora sí ya lo tienes",
+      "fr": "ok, là tu l’as forcément"
     },
     {
       "text": {
         "en": "my email is blushing",
-        "es": "mi correo se está sonrojando"
+        "es": "mi correo se está sonrojando",
+        "fr": "mon e-mail rougit"
       },
       "hearts": true
     },
     {
       "en": "now paste it and hit send :)",
-      "es": "ahora pégalo y dale enviar :)"
+      "es": "ahora pégalo y dale enviar :)",
+      "fr": "maintenant colle-le et envoie :)"
     }
   ],
   "postcardSays": [
     {
       "en": "happy to talk!",
-      "es": "¡me encantaría platicar!"
+      "es": "¡me encantaría platicar!",
+      "fr": "ravie de discuter !"
     },
     {
       "en": "hi you",
-      "es": "hola tú"
+      "es": "hola tú",
+      "fr": "coucou toi"
     },
-    "bonjour!",
-    "on peut parler en français",
+    {
+      "en": "bonjour!",
+      "es": "bonjour!",
+      "fr": "¡hola!"
+    },
+    {
+      "en": "on peut parler en français",
+      "es": "on peut parler en français",
+      "fr": "on peut aussi parler espagnol"
+    },
     {
       "en": "también en español",
-      "es": "and in English too"
+      "es": "and in English too",
+      "fr": "et en anglais aussi"
     },
     {
       "en": "we can talk about science",
-      "es": "podemos hablar de ciencia"
+      "es": "podemos hablar de ciencia",
+      "fr": "on peut parler de science"
     },
     {
       "en": "we can also talk about art",
-      "es": "también de arte"
+      "es": "también de arte",
+      "fr": "d’art aussi"
     },
     {
       "en": "or coffee",
-      "es": "o de café"
+      "es": "o de café",
+      "fr": "ou de café"
     },
     {
       "en": "I love coffee",
-      "es": "amo el café"
+      "es": "amo el café",
+      "fr": "j’adore le café"
     },
     {
       "en": "are you still here?",
-      "es": "¿sigues aquí?"
+      "es": "¿sigues aquí?",
+      "fr": "tu es encore là ?"
     },
     "wow...",
     {
       "en": "idk what to say anymore",
-      "es": "ya no sé qué decir"
+      "es": "ya no sé qué decir",
+      "fr": "je ne sais plus quoi dire"
     }
   ]
 }

@@ -15,7 +15,7 @@
   // one "click me" on a circle of r = 27 around the ring
   const LABEL = '<svg class="cursor-label" viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +
     '<path id="cursor-label-path" d="M13 40a27 27 0 1 1 54 0a27 27 0 1 1-54 0" fill="none"/>' +
-    `<text><textPath href="#cursor-label-path">${Site.t ? Site.t('click me', 'haz clic') : 'click me'}</textPath></text></svg>`;
+    `<text><textPath href="#cursor-label-path">${Site.t ? Site.t('click me', 'haz clic', 'clique ici') : 'click me'}</textPath></text></svg>`;
 
   let on = false;
   let dot, ring, raf = 0;

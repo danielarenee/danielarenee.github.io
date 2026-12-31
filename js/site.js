@@ -32,31 +32,35 @@
   if (motion.addEventListener) motion.addEventListener('change', onMotionChange);
   else if (motion.addListener) motion.addListener(onMotionChange);
 
-  /* --- Language (EN / ES) ----------------------------------------------------- */
-  // The small script in <head> already chose it (?lang=es, then the saved choice,
-  // otherwise English) and set <html lang> and data-show, so the right text is on
-  // screen from the first paint. Where each language lives:
-  //   - index.html: text in pairs, <span data-lang="en">…</span><span data-lang="es">…</span>
-  //     (CSS hides the other one); attributes as data-es-aria-label, data-es-title…
-  //   - data/*.json: any string can be {"en": "…", "es": "…"}; Site.data gives
-  //     the scripts plain strings in the current language.
-  //   - scripts: Site.t('English', 'Español').
+  /* --- Language (EN / ES / FR) ------------------------------------------------ */
+  // The small script in <head> already chose it (?lang=es or fr, then the saved
+  // choice, otherwise English) and set <html lang> and data-show, so the right text
+  // is on screen from the first paint. Where each language lives:
+  //   - index.html: text in sets, <span data-lang="en">…</span><span data-lang="es">…</span>
+  //     <span data-lang="fr">…</span> (CSS hides the others); attributes as
+  //     data-es-aria-label, data-fr-title…
+  //   - data/*.json: any string can be {"en": "…", "es": "…", "fr": "…"}; Site.data
+  //     gives the scripts plain strings in the current language (English if one is missing).
+  //   - scripts: Site.t('English', 'Español', 'Français').
   // Switching reloads the page (like going to another language version), and
   // brings you back to the same spot and tab.
-  const LANG = root.dataset.show === 'es' ? 'es' : 'en';
+  const LANG = ['es', 'fr'].includes(root.dataset.show) ? root.dataset.show : 'en';
   Site.lang = LANG;
-  Site.t = (en, es) => (LANG === 'es' && es != null ? es : en);
-  const isPair = (v) => 'en' in v && Object.keys(v).every((k) => k === 'en' || k === 'es');
+  Site.t = (en, es, fr) => {
+    const v = { en, es, fr }[LANG];
+    return v != null ? v : en;
+  };
+  const isPair = (v) => 'en' in v && Object.keys(v).every((k) => k === 'en' || k === 'es' || k === 'fr');
   const localize = (v) => {
     if (Array.isArray(v)) return v.map(localize);
     if (!v || typeof v !== 'object') return v;
     if (isPair(v)) return v[LANG] != null ? v[LANG] : v.en;
     return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, localize(x)]));
   };
-  if (LANG === 'es') {
+  if (LANG !== 'en') {
     ['aria-label', 'title', 'alt', 'href', 'content'].forEach((attr) => {
-      const key = `es${attr.replace(/(^|-)(\w)/g, (m, d, c) => c.toUpperCase())}`;
-      document.querySelectorAll(`[data-es-${attr}]`).forEach((n) => n.setAttribute(attr, n.dataset[key]));
+      const key = `${LANG}${attr.replace(/(^|-)(\w)/g, (m, d, c) => c.toUpperCase())}`;
+      document.querySelectorAll(`[data-${LANG}-${attr}]`).forEach((n) => n.setAttribute(attr, n.dataset[key]));
     });
   }
   const RETURN = 'lang-return';
@@ -85,8 +89,8 @@
       } catch (e) { /* private mode: the ?lang below still works */ }
       const url = new URL(window.location.href);
       url.hash = '';
-      if (next === 'es') url.searchParams.set('lang', 'es');
-      else url.searchParams.delete('lang');
+      if (next === 'en') url.searchParams.delete('lang');
+      else url.searchParams.set('lang', next);
       window.location.replace(url.href);
     });
   });
@@ -285,7 +289,7 @@
     a.append(tip);
     let timer = 0;
     const show = (copied) => {
-      const text = copied ? `${Site.t('copied', 'copiado')}: ${addr}` : addr;
+      const text = copied ? `${Site.t('copied', 'copiado', 'copié')}: ${addr}` : addr;
       tip.textContent = text;
       mailNote.textContent = text;
       a.classList.add('is-tipping');
@@ -300,7 +304,7 @@
 
   /* --- Copy email (§6.1) ------------------------------------------------------ */
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {
-    const label = Site.t('copy', 'copiar');
+    const label = Site.t('copy', 'copiar', 'copier');
     btn.textContent = label;
     let timer = 0;
     btn.setAttribute('aria-live', 'polite');
@@ -310,7 +314,7 @@
       try {
         await navigator.clipboard.writeText(source.textContent.trim());
         emailCopied();
-        btn.textContent = Site.t('copied!', '¡copiado!');
+        btn.textContent = Site.t('copied!', '¡copiado!', 'copié !');
         btn.classList.add('is-done');
         clearTimeout(timer);
         timer = setTimeout(() => { btn.textContent = label; btn.classList.remove('is-done'); }, 1800);

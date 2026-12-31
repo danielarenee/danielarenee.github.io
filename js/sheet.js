@@ -11,8 +11,8 @@
   const root = document.documentElement;
 
   const DEMOS = {
-    sirc: { src: 'js/demos/sirc.js?v=5', label: Site.t('Play with the model', 'Juega con el modelo') },
-    dijkstra: { src: 'js/demos/dijkstra.js?v=5', label: Site.t('Play with the network', 'Juega con la red') }
+    sirc: { src: 'js/demos/sirc.js?v=6', label: Site.t('Play with the model', 'Juega con el modelo', 'Joue avec le modèle') },
+    dijkstra: { src: 'js/demos/dijkstra.js?v=6', label: Site.t('Play with the network', 'Juega con la red', 'Joue avec le réseau') }
   };
   const scripts = {};
   const loadScript = (src) => scripts[src] || (scripts[src] = new Promise((resolve, reject) => {
@@ -39,11 +39,11 @@
     const layer = make('div', 'sheet-layer');
     layer.hidden = true;
     layer.innerHTML = `
-      <button class="sheet-scrim" type="button" tabindex="-1" aria-label="${Site.t('Close figure', 'Cerrar figura')}"></button>
+      <button class="sheet-scrim" type="button" tabindex="-1" aria-label="${Site.t('Close figure', 'Cerrar figura', 'Fermer la figure')}"></button>
       <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
         <div class="sheet-bar">
           <span class="sheet-file"></span>
-          <button class="sheet-close" type="button" aria-label="${Site.t('Close figure', 'Cerrar figura')}"><span aria-hidden="true">×</span></button>
+          <button class="sheet-close" type="button" aria-label="${Site.t('Close figure', 'Cerrar figura', 'Fermer la figure')}"><span aria-hidden="true">×</span></button>
         </div>
         <div class="sheet-scroll">
           <div class="sheet-body">
@@ -51,8 +51,8 @@
             <h2 class="sheet-title" id="sheet-title"></h2>
             <div class="sheet-grid">
               <div class="sheet-main">
-                <div class="sheet-question"><p class="label">${Site.t('Research question', 'Pregunta de investigación')}</p><p class="sheet-question-text"></p></div>
-                <div class="sheet-did"><h3 class="label">${Site.t('What I did', 'Lo que hice')}</h3><p></p></div>
+                <div class="sheet-question"><p class="label">${Site.t('Research question', 'Pregunta de investigación', 'Question de recherche')}</p><p class="sheet-question-text"></p></div>
+                <div class="sheet-did"><h3 class="label">${Site.t('What I did', 'Lo que hice', 'Ce que j’ai fait')}</h3><p></p></div>
                 <div class="sheet-links"></div>
               </div>
               <dl class="sheet-spec"></dl>
@@ -91,12 +91,12 @@
       // The spec sheet beside the text: only fields the project has.
       const status = item.status ? [make('span', 'spec-dot'), item.status] : null;
       const rows = [
-        [Site.t('Where', 'Dónde'), item.where],
-        [Site.t('When', 'Cuándo'), item.date],
-        [Site.t('Status', 'Estado'), status],
-        [Site.t('People', 'Personas'), item.people],
-        [Site.t('Venue', 'Dónde se presentó'), item.venue],
-        [Site.t('Keywords', 'Palabras clave'), (item.methods || []).join(', ')]
+        [Site.t('Where', 'Dónde', 'Où'), item.where],
+        [Site.t('When', 'Cuándo', 'Quand'), item.date],
+        [Site.t('Status', 'Estado', 'Statut'), status],
+        [Site.t('People', 'Personas', 'Personnes'), item.people],
+        [Site.t('Venue', 'Dónde se presentó', 'Publication'), item.venue],
+        [Site.t('Keywords', 'Palabras clave', 'Mots-clés'), (item.methods || []).join(', ')]
       ].filter(([, v]) => v && !isTodo(v) && (!Array.isArray(v) || v.length));
       ui.spec.replaceChildren(...rows.map(([k, v]) => {
         const row = make('div', 'spec-row');
