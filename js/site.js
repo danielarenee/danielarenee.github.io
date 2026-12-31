@@ -78,6 +78,10 @@
       out.textContent = lines[next % lines.length];
       next += 1;
       talker.classList.add('is-saying');
+      // A little hop with each new line (restarted every time; CSS decides who hops).
+      talker.classList.remove('is-hop');
+      void talker.offsetWidth;
+      talker.classList.add('is-hop');
       clearTimeout(timer);
       if (autoHide) timer = setTimeout(hide, 2600);
     };
