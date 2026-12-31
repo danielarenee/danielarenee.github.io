@@ -278,7 +278,8 @@ Mandan sobre lo de arriba donde choquen.
 ### Ronda 5 (30 dic 2026)
 - **Ícono del sitio:** el dibujo de Daniela hecho por ella (crayón, rizos, lentes, ojos cerrados, rubor rosa), fondo transparente. `favicon.svg`, `favicon.ico` (16/32/48), `favicon-96.png`, `apple-touch-icon.png` (180, fondo papel), `doodle.webp` (360 px, postal). URLs con `?v=4`. El dibujo también va en el header (botón a la derecha del menú; dice una frase de `profile.json → says` en cada hover o tap) y en la postal "Say hola".
 - **§3 Mentoring:** “Reviewing your CV…”, “Curating your portfolio and LinkedIn”, “¡te puedo ayudar!”. Boletos horizontales (~320×130) encimados en filas de tres: el talón “admit one” queda bajo el boleto anterior; el que está bajo el mouse sube al frente. Todo el boleto es link a la página oficial del programa (KAUST AMS, VSRP, Mitacs GRI, OIST, UBC). En celular la fila se desliza de lado.
-- **Banner de LinkedIn (`og-image.jpg`):** sin foto: nombre, frase del abstract, danielarenee.me y las figuras 2, 4 y 5 como tarjetas encimadas.
+- **Banner de LinkedIn (`og-image.jpg`):** sin foto: nombre, frase del abstract, las figuras 2, 4 y 5 como tarjetas encimadas y el dibujo de Daniela grande, asomándose desde abajo a la izquierda. Sin "Research portfolio" ni la URL. `?v=3`.
+- **Frases de los dibujitos:** `profile.json → says` (header) y `postcardSays` (postal); cada hover o tap dice la siguiente.
 - UBC se llama “Outstanding International Student Award” (nombre oficial). VSRP enlaza a admissions.kaust.edu.sa/study/internships.
 
 ### Ronda 6 (30 dic 2026)

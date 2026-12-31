@@ -59,35 +59,39 @@
     : { href, class: cls }, label, isExternal(href) ? el('span', { 'aria-hidden': 'true' }, ' ↗') : null);
   Site.dom = { el, link, isTodo, isExternal };
 
-  /* --- The doodle in the header says the next line (profile.json → says) ----- */
-  const face = document.querySelector('.face');
-  const says = face && face.querySelector('.face-says');
-  if (says) {
+  /* --- The doodles (header, postcard) say the next line of their list -------
+     data-says names the list in profile.json; data-says-out is where it shows. */
+  document.querySelectorAll('[data-says]').forEach((talker) => {
+    const out = talker.querySelector('[data-says-out]');
+    if (!out) return;
     let lines = [];
     let next = 0;
     let timer = 0;
     let pointer = '';
-    Site.data.then((d) => { lines = Array.isArray(d.profile.says) ? d.profile.says : []; }).catch(() => {});
-    const hide = () => { clearTimeout(timer); face.classList.remove('is-saying'); };
+    Site.data.then((d) => {
+      const list = d.profile[talker.dataset.says];
+      lines = Array.isArray(list) ? list : [];
+    }).catch(() => {});
+    const hide = () => { clearTimeout(timer); talker.classList.remove('is-saying'); };
     const say = (autoHide) => {
       if (!lines.length) return;
-      says.textContent = lines[next % lines.length];
+      out.textContent = lines[next % lines.length];
       next += 1;
-      face.classList.add('is-saying');
+      talker.classList.add('is-saying');
       clearTimeout(timer);
       if (autoHide) timer = setTimeout(hide, 2600);
     };
     // Mouse: a new line each time the pointer arrives, gone when it leaves.
-    face.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') say(false); });
-    face.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
-    face.addEventListener('pointerdown', (e) => { pointer = e.pointerType; });
+    talker.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') say(false); });
+    talker.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+    talker.addEventListener('pointerdown', (e) => { pointer = e.pointerType; });
     // Click: next line too; on touch or keyboard it fades on its own.
-    face.addEventListener('click', (e) => {
+    talker.addEventListener('click', (e) => {
       say(e.detail === 0 || pointer !== 'mouse');
       pointer = '';
     });
-    face.addEventListener('blur', hide);
-  }
+    talker.addEventListener('blur', hide);
+  });
 
   /* --- Copy email (§6.1) ------------------------------------------------------ */
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {
