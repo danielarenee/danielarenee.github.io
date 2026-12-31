@@ -315,3 +315,6 @@ Mandan sobre lo de arriba donde choquen.
 - **Vista previa al compartir (og:title):** “Daniela Renée”.
 - **Tipografía (dic 2026):** Figtree en lugar de Geist para el texto; Geist Mono se queda. También en 404 y /notes/. La imagen de vista previa (`og-image.jpg?v=4`, fuente `.review/og/og-f.html`) también va en Figtree.
 - **Hero (31 dic 2026):** línea `.hero-meta` bajo el nombre (Puebla, Mexico · B.Sc. Data Science, UDLAP) y abstract nuevo en voz de Daniela. Términos en negrita: math, statistics, biology, public health, environment.
+- **Avatar del header (31 dic 2026):** al pasar el mouse se ladea a la izquierda, la siguiente vez a la derecha, y así (`.face.tilt-right`).
+- **Tarjetas de research (31 dic 2026):** entran una vez desde el lado de su dibujo (40 px, ~0.7 s, `--ease`) y luego su dibujo se dibuja solo; en celular (< 860 px) solo suben 24 px; con movimiento reducido, quietas. Ya no usan el `.reveal` genérico. Demo en `.review/demo-research/`.
+- **Globo (31 dic 2026):** la línea México → Arabia Saudita curva hacia el sur (`"bend": 0.6` en places.json) para no chocar con la de Canadá. `globe.js` acepta `bend` y `from` por lugar.

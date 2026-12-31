@@ -62,6 +62,17 @@
     : { href, class: cls }, label, isExternal(href) ? el('span', { 'aria-hidden': 'true' }, ' ↗') : null);
   Site.dom = { el, link, isTodo, isExternal };
 
+  /* --- Header face tilts left, then right, on each mouse visit -------------- */
+  const face = document.querySelector('.face');
+  if (face) {
+    let right = false;
+    face.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      face.classList.toggle('tilt-right', right);
+      right = !right;
+    });
+  }
+
   /* --- The doodles (header, postcard) say the next line of their list -------
      data-says names the list in profile.json; data-says-out is where it shows. */
   document.querySelectorAll('[data-says]').forEach((talker) => {

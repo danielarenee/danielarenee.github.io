@@ -54,14 +54,27 @@
     }
     return new Float32Array(pts);
   };
-  const slerp = (a, b, n) => {
+  // Great-circle points from a to b. bend > 0 pushes the middle of the arc
+  // toward the south (bend < 0, north), so two arcs can keep out of each other's way.
+  const slerp = (a, b, n, bend = 0) => {
     const dot = clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1);
     const w = Math.acos(dot), s = Math.sin(w);
+    let nx = a[1] * b[2] - a[2] * b[1], ny = a[2] * b[0] - a[0] * b[2], nz = a[0] * b[1] - a[1] * b[0];
+    const nl = Math.hypot(nx, ny, nz) || 1;
+    const flip = nz > 0 ? -1 : 1; // make the normal point south
+    nx *= flip / nl; ny *= flip / nl; nz *= flip / nl;
     const out = [];
     for (let i = 0; i <= n; i++) {
       const t = i / n;
       const k1 = Math.sin((1 - t) * w) / s, k2 = Math.sin(t * w) / s;
-      out.push({ v: [a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2, a[2] * k1 + b[2] * k2], lift: 1 + ARC_LIFT * Math.sin(Math.PI * t) });
+      let v = [a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2, a[2] * k1 + b[2] * k2];
+      if (bend) {
+        const k = bend * Math.sin(Math.PI * t);
+        v = [v[0] + nx * k, v[1] + ny * k, v[2] + nz * k];
+        const l = Math.hypot(v[0], v[1], v[2]);
+        v = [v[0] / l, v[1] / l, v[2] / l];
+      }
+      out.push({ v, lift: 1 + ARC_LIFT * Math.sin(Math.PI * t) });
     }
     return out;
   };
@@ -103,8 +116,9 @@
     const land = landPoints(decodeMask(maskText));
     const pins = places.map((p) => ({ ...p, v: toVec(p.lat, p.lon) }));
     const home = pins.find((p) => p.when === 'home') || pins[0];
+    // Each arc starts at home, or at the place named in "from"; "bend" curves it (see slerp).
     const arcs = pins.filter((p) => p !== home).map((p) => ({
-      pts: slerp(home.v, p.v, 72),
+      pts: slerp((pins.find((q) => q.country === p.from) || home).v, p.v, 72, p.bend || 0),
       color: p.color,
       dashed: p.status === 'incoming'
     }));

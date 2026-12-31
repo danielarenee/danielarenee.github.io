@@ -306,6 +306,7 @@ sup { line-height: 0; }
 }
 .face img { width: 34px; height: 34px; transition: rotate .3s var(--ease); }
 .face:hover img { rotate: -6deg; }
+.face.tilt-right:hover img { rotate: 6deg; }
 .reduce-motion .face:hover img { rotate: none; }
 .face-says {
   position: absolute;
@@ -1105,6 +1106,16 @@ sup { line-height: 0; }
   .reveal-ready .reveal { transition: opacity .7s var(--ease), translate .7s var(--ease); }
   .reveal-ready .row.reveal { transition: opacity .7s var(--ease), translate .7s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease); }
   .reveal-ready .reveal:not(.is-in) { opacity: 0; translate: 0 32px; }
+  /* §1 cards come in once, from the side of their drawing (js/rows.js adds
+     .slide-ready to <html>, then .is-in to each card as it scrolls into view). */
+  .slide-ready .rows .row {
+    transition: opacity .55s ease, translate .7s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease);
+  }
+  .slide-ready .rows .row:not(.is-in) { opacity: 0; translate: var(--from, 0 24px); }
+}
+@media (min-width: 860px) {
+  .rows .row { --from: -40px 0; }
+  .rows .row:nth-child(even) { --from: 40px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

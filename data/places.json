@@ -22,6 +22,7 @@
     "status": "done",
     "when": "2025–26",
     "color": "#0F766E",
+    "bend": 0.6,
     "hello": {
       "text": "مرحبا!",
       "lang": "ar"
