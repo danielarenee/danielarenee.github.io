@@ -74,7 +74,7 @@ lens/                 ← fotos existentes (no borrar)
 | Globo: México / Saudi Arabia / Canada | `#1E3A8A` / `#0F766E` / `#C2410C` (Canada hueco = incoming) | |
 
 ### Tipografía
-- **Geist** (400/500/600) para todo el texto. **Geist Mono** (400/500) para etiquetas, metadatos, nav, botones.
+- **Figtree** (400/500/600) para todo el texto (antes Geist; cambiada en dic 2026 porque es más redondita y cercana). **Geist Mono** (400/500) para etiquetas, metadatos, nav, botones.
 - **Prohibido:** Instrument Serif u otra serif condensada/alargada, letra a mano, Inter/Space Grotesk genéricos.
 - Escala: H1 `clamp(44px, 5.2vw, 76px)` / 600 / tracking `-0.045em` · H2 de sección 44px / 600 / `-0.035em` · títulos de figura 32px / 600 · cuerpo 17–20px / 1.55–1.6 · etiquetas mono 11–13px, `letter-spacing .08–.12em`, MAYÚSCULAS.
 
@@ -203,7 +203,7 @@ Reutiliza el código que **ya existe en el `index.html` actual de `main`**. No l
 - Probar a 375px: hero apilado, botones del globo en una línea (reducir padding si hace falta), filas de research apiladas.
 
 ## 9. Rendimiento y SEO
-- Solo Geist y Geist Mono (`display=swap`, preconnect). Sin librerías de JS.
+- Solo Figtree y Geist Mono (`display=swap`, preconnect). Sin librerías de JS.
 - Fotos: usar los `lens-*-t.jpg` como miniaturas y los grandes solo en la sheet/lightbox; `loading="lazy"`.
 - Mantener metadatos, OG image, JSON-LD, sitemap y robots. Actualizar la descripción de `<meta>` con el nuevo abstract.
 
@@ -312,3 +312,4 @@ Mandan sobre lo de arriba donde choquen.
 - **Botones de correo:** además de abrir el mailto, copian `hola@danielarenee.me` y lo muestran debajo del botón (“copied:” / “copiado:”), porque sin app de correo el mailto no hace nada.
 - **Pie:** “© {año} Daniela Renée”; el año se pone solo con JS (fallback 2026).
 - **Vista previa al compartir (og:title):** “Daniela Renée”.
+- **Tipografía (dic 2026):** Figtree en lugar de Geist para el texto; Geist Mono se queda. También en 404 y /notes/. La imagen de vista previa (og) sigue con Geist.

@@ -28,7 +28,7 @@
   --atoyac: #B45309;     --atoyac-tint: #FBF1E6;
   --colorscore: #BE123C; --colorscore-tint: #FCEEF1;
 
-  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --h1: clamp(44px, 5.2vw, 76px);
   --h2: 44px;
@@ -938,7 +938,7 @@ sup { line-height: 0; }
 }
 .postcard-msg { display: flex; flex-direction: column; }
 .postcard h2 { font-size: clamp(40px, 6vw, 56px); line-height: 1; letter-spacing: -.04em; }
-.postcard-thanks { max-width: 32ch; margin-top: 20px; color: var(--ink-2); font-size: 18px; line-height: 1.6; }
+.postcard-thanks { max-width: 33ch; margin-top: 20px; color: var(--ink-2); font-size: 18px; line-height: 1.6; text-wrap: pretty; }
 /* Daniela's doodle on the postcard, under the thank-you note. Like the one in the
    header, it says the next line (profile.json → postcardSays) on each hover or tap:
    to its right on phones, to its left on the wide postcard. */
