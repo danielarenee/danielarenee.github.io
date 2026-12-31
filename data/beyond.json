@@ -2,23 +2,23 @@
   "tabs": [
     {
       "key": "sideQuests",
-      "label": "Side quests"
+      "label": "Side quests", "hint": "things I do for fun, for people, or for a hackathon"
     },
     {
       "key": "writing",
-      "label": "Writing"
+      "label": "Writing", "hint": "articles I’ve written"
     },
     {
       "key": "honors",
-      "label": "Honors"
+      "label": "Honors", "hint": "awards & programs"
     },
     {
       "key": "leadership",
-      "label": "Leadership & community"
+      "label": "Leadership & community", "hint": "where I lead & give back"
     },
     {
       "key": "lens",
-      "label": "Through my lens"
+      "label": "Through my lens", "hint": "photos from along the way"
     }
   ],
   "sideQuests": [
@@ -77,9 +77,9 @@
       "id": "bioremediation",
       "title": "Bacterial bioremediation",
       "tag": "Wet lab · since high school",
-      "short": "Using soil bacteria to break down pollutants: organophosphate insecticides in high school, then p-nitrophenol at UDLAP.",
+      "short": "Finding soil bacteria that can eat pollutants: insecticides in high school, then p-nitrophenol at UDLAP.",
       "body": [
-        "What started as my own high school project, using bacteria to clean up agricultural soils, I continued for three years at UDLAP’s Medical Microbiology and Biotechnology Research Laboratory, where we isolated four soil strains that break down p-nitrophenol.",
+        "It started as my own high school project: using bacteria to clean up agricultural soils. I kept going for three years at UDLAP’s Medical Microbiology and Biotechnology Research Laboratory, where we found four kinds of soil bacteria that break down p-nitrophenol, a toxic pollutant from pesticides and industry.",
         "We presented it at the Atoyac River Rehabilitation Forum (2025) and the 22nd National Conference of Biological Sciences (2026)."
       ],
       "viz": "bioremediation",
@@ -118,21 +118,21 @@
           },
           {
             "type": "text",
-            "span": 3,
+            "span": 2,
             "sections": [
               {
                 "heading": "The problem",
-                "text": "Para-nitrophenol (p-NP) is a persistent pollutant, harmful to people and to the environment, that ends up in soil and water through pesticides and industrial processes. Some bacteria can break it down, so we went looking for them."
+                "text": "Para-nitrophenol (p-NP) is a toxic pollutant that sticks around for a long time. It ends up in soil and water through pesticides and industrial processes, and it has been linked to DNA damage in plants, which suggests similar risks for people. Some bacteria can break it down, so we went looking for them in soil."
               }
             ]
           },
           {
             "type": "text",
-            "span": 3,
+            "span": 4,
             "sections": [
               {
                 "heading": "What we did",
-                "text": "With Carlos Aragón and Dr. José Luis Sánchez-Salas (Department of Chemical and Biological Sciences, UDLAP), we collected soil samples and grew them in minimal medium (M9) where p-NP was the only source of carbon and energy, so only the bacteria that could use it survived. We isolated the ones that visibly degraded it, identified them with selective media and Gram staining, and compared the DNA of strains that kept or lost the ability using electrophoresis."
+                "text": "With Carlos Aragón (MS student at Uppsala University), we collected soil samples and grew the bacteria in them on a minimal medium: a mix with only the bare essentials, where p-NP was their only food (their only source of carbon and energy). Only the bacteria that could break it down survived. We picked the ones that visibly cleared the yellow p-NP and identified them by growing them on media where only certain bacteria can grow, and with Gram staining, a dye that tells bacteria apart by their cell walls and shows their shape under the microscope. Finally, we compared the DNA of bacteria that kept the ability with bacteria that lost it, running it through a gel (electrophoresis)."
               }
             ]
           },
@@ -149,7 +149,7 @@
             "width": 1200,
             "height": 1200,
             "alt": "A Petri dish labeled M9-1 held up to the light, with streaks of small white colonies.",
-            "caption": "At UDLAP: isolating strains on M9 minimal medium.",
+            "caption": "At UDLAP: isolating the bacteria on minimal medium.",
             "span": 2
           },
           {
@@ -166,7 +166,29 @@
             "sections": [
               {
                 "heading": "What we found",
-                "text": "Four strains degraded p-NP within 48 to 72 hours (preliminary IDs: Rothia mucilaginosa, Micrococcus sp., Arthrobacter sp. and Actinomyces sp.). The gene behind it seems to live on a plasmid that the bacteria drop when other carbon sources are around, so it could be isolated and improved to clean up soil and water."
+                "text": "Four kinds of bacteria broke down p-NP within 48 to 72 hours. Based on their shape and metabolism, they look like *Rothia mucilaginosa*, *Micrococcus* sp., *Arthrobacter* sp. and *Actinomyces* sp. (preliminary IDs). The ability seems to come from a gene on a plasmid, a small extra loop of DNA that bacteria can gain or lose: when they had other food around, they dropped it and stopped breaking down p-NP. That plasmid could be isolated and improved to help clean up soil and water.",
+                "strip": [
+                  {
+                    "src": "assets/bioremediation/micro-rothia.webp",
+                    "caption": "*Rothia mucilaginosa*",
+                    "alt": "Micrograph of Rothia mucilaginosa: small purple clusters on a pink background."
+                  },
+                  {
+                    "src": "assets/bioremediation/micro-micrococcus.webp",
+                    "caption": "*Micrococcus* sp.",
+                    "alt": "Micrograph of Micrococcus: many small round purple cells on a pale green background."
+                  },
+                  {
+                    "src": "assets/bioremediation/micro-arthrobacter.webp",
+                    "caption": "*Arthrobacter* sp.",
+                    "alt": "Micrograph of Arthrobacter: dark blue clumps on a lilac background."
+                  },
+                  {
+                    "src": "assets/bioremediation/micro-actinomyces.webp",
+                    "caption": "*Actinomyces* sp.",
+                    "alt": "Micrograph of Actinomyces: dense pink and purple filaments."
+                  }
+                ]
               },
               {
                 "heading": "Where we presented it",
@@ -272,12 +294,69 @@
       "title": "President, Data Science Student Board",
       "org": "UDLAP",
       "body": "Led a five-member board representing ~100 data science students. I led the organization of the II National Data Science Conference at UDLAP, two days of talks, workshops, an expert panel, a student poster competition and a data ethics forum, and organized two datathons where students worked with data on real scientific problems: one on water contamination and one on exoplanets.",
-      "links": [
-        {
-          "label": "conference website",
-          "href": "https://sites.google.com/view/iicncd/iicncd"
-        }
-      ]
+      "gallery": {
+        "label": "conference photos",
+        "title": "II National Data Science Conference",
+        "grid": 6,
+        "items": [
+          {
+            "src": "assets/conference/team.webp",
+            "width": 900,
+            "height": 1125,
+            "span": 2,
+            "alt": "Five students smiling in front of the UDLAP building, under a banner for the II National Data Science Conference, October 23–24, 2025.",
+            "caption": "In front of the conference banner, October 2025."
+          },
+          {
+            "src": "assets/conference/audience.webp",
+            "width": 1600,
+            "height": 967,
+            "span": 4,
+            "alt": "A packed auditorium of students listening and taking notes, with the UDLAP sign on the wall.",
+            "caption": "A full auditorium for the talks."
+          },
+          {
+            "src": "assets/conference/talk.webp",
+            "width": 1100,
+            "height": 1100,
+            "span": 2,
+            "alt": "A speaker pointing at an equation projected on a large screen.",
+            "caption": "One of the keynote talks."
+          },
+          {
+            "src": "assets/conference/experts.webp",
+            "width": 1100,
+            "height": 1100,
+            "span": 2,
+            "alt": "Five panelists in orange armchairs on a dark stage, with the Mexican flag and another flag behind them.",
+            "caption": "The expert panel."
+          },
+          {
+            "src": "assets/conference/panel.webp",
+            "width": 1100,
+            "height": 1100,
+            "span": 2,
+            "alt": "Three people in armchairs on a dark stage; one of them speaks into a microphone.",
+            "caption": "Another conversation on stage."
+          },
+          {
+            "src": "assets/conference/posters.webp",
+            "width": 1500,
+            "height": 994,
+            "span": 3,
+            "alt": "A student explains his poster to two judges holding score sheets, in a tiled hallway.",
+            "caption": "The student poster competition."
+          },
+          {
+            "src": "assets/conference/prizes.webp",
+            "width": 1500,
+            "height": 994,
+            "span": 3,
+            "alt": "Smiling students and a professor shaking hands on stage while prizes are handed out.",
+            "caption": "Handing out the prizes."
+          }
+        ]
+      }
     },
     {
       "group": "Community",
@@ -404,8 +483,5 @@
   "todo": [
     "lens.5.caption",
     "lens.6.caption"
-  ],
-  "intros": {
-    "sideQuests": "Side quests are things I do for fun, for people, or for a hackathon."
-  }
+  ]
 }

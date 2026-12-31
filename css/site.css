@@ -680,6 +680,18 @@ sup { line-height: 0; }
 @media (max-width: 560px) {
   .tab { padding: 0 16px; font-size: 14px; }
 }
+/* One mono line saying what the selected tab is: beside the bar, like a margin note. */
+.tabbar { margin-bottom: 32px; }
+.tabbar .tablist-wrap { margin-bottom: 0; }
+.tab-note { max-width: 56ch; margin-top: 14px; color: var(--muted); font: 400 13px/1.5 var(--mono); letter-spacing: 0; }
+@media (min-width: 1200px) {
+  .tabbar { display: flex; align-items: center; gap: 24px; }
+  .tabbar .tablist-wrap { flex: 0 0 auto; margin-right: 0; padding-right: 0; }
+  .tab-note { display: flex; gap: 1ch; margin-top: 0; }
+  .tab-note::before { content: "\2190"; flex: none; }
+}
+@keyframes note-in { from { opacity: 0; translate: -6px 0; } }
+.tab-note.is-entering { animation: note-in .3s var(--ease); }
 .tabpanel:focus-visible { outline: 2px solid var(--blue); outline-offset: 8px; border-radius: 12px; }
 @keyframes fade-up { from { opacity: 0; translate: 0 12px; } }
 .tabpanel.is-entering { animation: fade-up .4s var(--ease); }
@@ -762,6 +774,17 @@ html.viewer-open { overflow: hidden; }
 /* A story with photos reads like an article: narrower than the slide viewer. */
 .viewer--story { width: min(1000px, calc(100vw - 24px)); }
 .viewer--story .viewer-h { font-size: 12.5px; }
+/* A thin line between two story columns. */
+@media (min-width: 1000px) {
+  .viewer-text + .viewer-text:not(.span-6) { position: relative; }
+  .viewer-text + .viewer-text:not(.span-6)::before { content: ""; position: absolute; top: 6px; bottom: 0; left: -10px; width: 1px; background: var(--line); }
+}
+.viewer-items--6 video { pointer-events: none; }
+.viewer-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 18px 0 4px; }
+.viewer-strip figure { margin: 0; text-align: center; }
+.viewer-strip img { display: block; width: 100%; max-width: 132px; height: auto; margin: 0 auto; border-radius: 50%; }
+.viewer-strip figcaption { margin-top: 8px; color: var(--muted); font-size: 13.5px; line-height: 1.35; }
+@media (max-width: 520px) { .viewer-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Pictures zoom in: a button around each one. */
 .viewer-zoom { display: block; width: 100%; padding: 0; border: 0; border-radius: 10px; background: none; cursor: zoom-in; }

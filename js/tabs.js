@@ -86,6 +86,9 @@
       ? el('p', { class: cls }, links.filter((l) => l.href).map((l) => link(l)))
       : null);
     const paras = (body) => (Array.isArray(body) ? body : body ? [body] : []).map((t) => el('p', {}, t));
+    // *text* → italics (species names in the viewer's story).
+    const rich = (t) => String(t).split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? el('em', {}, part) : part));
+    const richParas = (body) => (Array.isArray(body) ? body : body ? [body] : []).map((t) => el('p', {}, rich(t)));
 
     /* Gallery viewer: a side quest with "gallery" opens its images (later also
        photos or a video) large in a modal <dialog>. Esc, the × or a click
@@ -167,11 +170,16 @@
         el('div', { class: g.grid === 6 ? 'viewer-items viewer-items--6' : g.columns === 3 ? 'viewer-items viewer-items--3' : 'viewer-items' }, g.items.map((it, i) => it.type === 'text'
           // A piece of the story between the photos (grid: 6 → spans of a 6-column row).
           ? el('div', { class: `viewer-text span-${it.span || 6}` }, it.sections.map((s) => el('section', {},
-            el('h3', { class: 'viewer-h' }, s.heading), paras(s.text))))
+            el('h3', { class: 'viewer-h' }, s.heading), richParas(s.text),
+            // A row of small round pictures under a section (the four strains).
+            s.strip && el('div', { class: 'viewer-strip' }, s.strip.map((f) => el('figure', {},
+              el('img', { src: f.src, alt: f.alt || '', width: 320, height: 320, loading: 'lazy', decoding: 'async' }),
+              el('figcaption', {}, rich(f.caption))))))))
           : el('figure', { class: `${it.wide ? 'viewer-item viewer-item--wide' : it.span === 2 && g.grid !== 6 ? 'viewer-item viewer-item--span2' : 'viewer-item'}${g.grid === 6 ? ` span-${it.span || 2}` : ''}` },
           it.type === 'video'
-            // Silent clip: plays on a loop, but only by itself without reduced motion.
-            ? el('video', { src: it.src, poster: it.poster, width: it.width, height: it.height, 'aria-label': it.alt, controls: true, muted: true, loop: true, playsinline: true, preload: 'metadata', autoplay: !Site.reduced })
+            // Silent clip on a loop, no controls (like a moving photo); with reduced
+            // motion it stays on its first frame.
+            ? el('video', { src: it.src, poster: it.poster, width: it.width, height: it.height, 'aria-label': it.alt, muted: true, loop: true, playsinline: true, preload: 'auto', autoplay: !Site.reduced, disablepictureinpicture: true, disableremoteplayback: true })
             : zoomable(it, el('img', { src: it.src, alt: it.alt || '', width: it.width, height: it.height, decoding: 'async', loading: i ? 'lazy' : null })),
           (it.caption || it.full) && el('figcaption', {}, it.caption,
             it.full && zoomable(it, el('span', { class: 'viewer-full' }, 'zoom in', el('span', { 'aria-hidden': 'true' }, ' +')), 'viewer-full-btn'))))));
@@ -239,7 +247,8 @@
             el('p', { class: 'lead-when' }, l.when),
             el('h4', { class: 'item-title' }, l.title, l.org && el('span', { class: 'lead-org' }, ` · ${l.org}`)),
             l.body && el('p', {}, l.body),
-            linkRow(l.links)))))));
+            linkRow(l.links),
+            l.gallery && el('p', { class: 'item-links' }, galleryButton(l.gallery, 'link-btn'))))))));
       },
 
       lens: (items) => {
@@ -275,7 +284,16 @@
       panes.push(pane);
       tablist.append(tab);
     });
-    host.replaceChildren(el('div', { class: 'tablist-wrap' }, tablist), ...panes);
+    // What each tab is, in one mono line beside the bar (under it on phones).
+    const hints = beyond.tabs.map((t) => t.hint || '');
+    const note = el('p', { class: 'tab-note', 'aria-live': 'polite' }, hints[0]);
+    host.replaceChildren(el('div', { class: 'tabbar' }, el('div', { class: 'tablist-wrap' }, tablist), note), ...panes);
+    const showNote = (i) => {
+      note.textContent = hints[i];
+      note.classList.remove('is-entering');
+      if (!Site.reduced) { void note.offsetWidth; note.classList.add('is-entering'); }
+    };
+    note.addEventListener('animationend', () => note.classList.remove('is-entering'));
 
     let active = 0;
     const select = (i, focus) => {
@@ -293,6 +311,7 @@
         pane.classList.add('is-entering');
       }
       active = i;
+      showNote(i);
       // On narrow screens the track scrolls sideways: bring the tab into view without moving the page.
       const wrap = tablist.parentElement;
       if (wrap && wrap.scrollWidth > wrap.clientWidth) {
