@@ -123,6 +123,7 @@
       dashed: p.status === 'incoming'
     }));
 
+    const segs = []; // arc points on screen this frame, for label placement
     let size = 0, ratio = 2, R = 0, cx = 0, cy = 0;
     let lon0 = HOME.lon, lat0 = HOME.lat;
     let raf = 0, last = 0, visible = true, dragging = false, fly = null, selected = -1, resumeAt = 0;
@@ -195,15 +196,16 @@
       ctx.arc(cx, cy, R * 1.09, 0, Math.PI * 2);
       ctx.clip();
       ctx.lineCap = 'round';
+      segs.length = 0;
       arcs.forEach((arc) => {
         ctx.beginPath();
-        let pen = false;
+        let pen = false, lx = 0, ly = 0;
         arc.pts.forEach(({ v, lift }) => {
           const [px, py, d] = project(v[0], v[1], v[2]);
           if (d <= 0) { pen = false; return; }
           const sx = cx + px * R * lift, sy = cy - py * R * lift;
-          if (pen) ctx.lineTo(sx, sy); else ctx.moveTo(sx, sy);
-          pen = true;
+          if (pen) { ctx.lineTo(sx, sy); segs.push(lx, ly, (lx + sx) / 2, (ly + sy) / 2, sx, sy); } else ctx.moveTo(sx, sy);
+          pen = true; lx = sx; ly = sy;
         });
         ctx.setLineDash(arc.dashed ? [5, 5] : []);
         ctx.lineWidth = 2;
@@ -246,15 +248,44 @@
           ctx.strokeStyle = COLORS.surface;
           ctx.stroke();
         }
-        const left = px > 0.45;
-        ctx.textAlign = left ? 'right' : 'left';
-        const lx = sx + (left ? -(r + 7) : r + 7);
+        // Label on the first side no arc runs through: its usual side, then the
+        // other side, then above/below (the hello's side last). If every side is
+        // crossed, it stays where it was.
+        const w = ctx.measureText(p.country).width;
+        const usual = px > 0.45 ? 'left' : 'right';
+        const vert = p.hello && p.hello.side === 'below' ? ['above', 'below'] : ['below', 'above'];
+        const order = [usual, usual === 'left' ? 'right' : 'left', ...vert];
+        const spot = (side) => {
+          if (side === 'right') return { x: sx + r + 7, y: sy, align: 'left', box: [sx + r + 5, sy - 8, sx + r + 9 + w, sy + 8] };
+          if (side === 'left') return { x: sx - r - 7, y: sy, align: 'right', box: [sx - r - 9 - w, sy - 8, sx - r - 5, sy + 8] };
+          const y = side === 'below' ? sy + r + 11 : sy - r - 11;
+          return { x: sx, y, align: 'center', box: [sx - w / 2 - 2, y - 8, sx + w / 2 + 2, y + 8] };
+        };
+        const cost = (side) => {
+          const [x0, y0, x1, y1] = spot(side).box;
+          let n = (x0 < 0 || y0 < 0 || x1 > size || y1 > size) ? 100 : 0;
+          for (let k = 0; k < segs.length; k += 2) {
+            if (segs[k] >= x0 && segs[k] <= x1 && segs[k + 1] >= y0 && segs[k + 1] <= y1) n++;
+          }
+          return n;
+        };
+        let side = order.find((o) => cost(o) === 0);
+        if (!side) {
+          if (p.side) side = p.side;
+          else {
+            let best = Infinity;
+            order.forEach((o) => { const c = cost(o); if (c < best) { best = c; side = o; } });
+          }
+        }
+        p.side = side;
+        const at = spot(side);
+        ctx.textAlign = at.align;
         ctx.lineWidth = 4;
         ctx.lineJoin = 'round';
         ctx.strokeStyle = COLORS.sphere;
-        ctx.strokeText(p.country, lx, sy);
+        ctx.strokeText(p.country, at.x, at.y);
         ctx.fillStyle = COLORS.ink;
-        ctx.fillText(p.country, lx, sy);
+        ctx.fillText(p.country, at.x, at.y);
       });
       ctx.globalAlpha = 1;
       placeHello();
