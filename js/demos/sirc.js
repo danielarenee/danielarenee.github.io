@@ -140,7 +140,7 @@
 
   // Cite toggle + BibTeX box (the "cite" link in research.json, action "bibtex").
   Demos.cite = {
-    mount(container, bibtex) {
+    mount(container, bibtex, boxHost) {
       const id = `cite-${++uid}`;
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -188,7 +188,8 @@
       };
       btn.addEventListener('click', toggle);
       copy.addEventListener('click', doCopy);
-      container.append(btn, box);
+      container.append(btn);
+      (boxHost || container).append(box);
 
       return {
         button: btn,

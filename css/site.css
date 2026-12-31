@@ -235,11 +235,47 @@ sup { line-height: 0; }
 .site-nav .sec { color: var(--muted-2); }
 .site-nav .nav-hola { color: var(--accent); font-weight: 500; }
 .site-nav .nav-hola:hover { color: var(--accent); background: rgba(194, 65, 12, .07); }
-@media (max-width: 760px) {
+/* Daniela's doodle, on its own at the right end of the header. With a mouse it says
+   the next line (profile.json → says) on each hover; on touch, on each tap. */
+.site-nav { margin-left: auto; }
+.face {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin: 0 -6px 0 -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.face img { width: 34px; height: 34px; transition: rotate .3s var(--ease); }
+.face:hover img { rotate: -6deg; }
+.reduce-motion .face:hover img { rotate: none; }
+.face-says {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 4px;
+  color: var(--accent);
+  font: 500 12.5px/1.2 var(--mono);
+  letter-spacing: .02em;
+  white-space: nowrap;
+  text-shadow: 0 0 3px var(--paper), 0 0 6px var(--paper), 0 0 10px var(--paper);
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 -4px;
+  transition: opacity .12s ease, translate .12s ease;
+}
+.face.is-saying .face-says { opacity: 1; translate: 0 0; transition: opacity .18s ease, translate .2s var(--ease); }
+.reduce-motion .face-says { translate: none; }
+@media (max-width: 900px) {
   .brand-version { display: none; }
 }
 /* Narrow screens keep one row: the nav shows the § numbers, words stay for screen readers. */
-@media (max-width: 560px) {
+@media (max-width: 740px) {
   .site-nav a { padding: 0 9px; }
   .site-nav .nav-word {
     position: absolute;
@@ -253,8 +289,17 @@ sup { line-height: 0; }
   .site-nav .sec { color: var(--ink-2); }
 }
 /* Phones: the brand already goes back to the top, so §0 steps aside to keep one row. */
-@media (max-width: 420px) {
+@media (max-width: 440px) {
   .site-nav a[href="#abstract"] { display: none; }
+  .site-nav a { padding: 0 7px; }
+  .nav-arrow { display: none; }
+}
+/* The smallest phones (320–370px): a little less air, a slightly smaller handle. */
+@media (max-width: 370px) {
+  .header-inner { gap: 8px; }
+  .brand { font-size: 13px; }
+  .site-nav a { padding: 0 4px; }
+  .face img { width: 30px; height: 30px; }
 }
 
 /* --- 5 · Hero (§4.2) + globe (§6.3) --------------------------------------- */
@@ -490,7 +535,7 @@ sup { line-height: 0; }
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 920px;
+  max-width: 1120px;
   max-height: 100%;
   overflow: hidden;
   border-radius: var(--r-sheet);
@@ -540,17 +585,24 @@ sup { line-height: 0; }
 .sheet-question-text { margin-top: 6px; color: var(--ink); font-size: 20px; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; }
 .sheet-grid { display: grid; gap: 28px; margin-top: 32px; }
 @media (min-width: 700px) {
-  .sheet-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; }
+  .sheet-grid { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 }
+@media (min-width: 1000px) {
+  .sheet-body { padding: 48px 60px 52px; }
+}
+/* Keywords and links share a small tinted card beside "What I did". */
+.sheet-side { padding: 20px 22px 22px; border-radius: 14px; background: var(--tint, var(--paper)); }
 .sheet-grid .label { margin-bottom: 10px; }
 .sheet-did p { color: var(--ink-2); font-size: 17px; line-height: 1.6; }
-.sheet-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.sheet-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 18px; border-top: 1.5px dashed var(--line-2); }
+.sheet-links .pill { background: var(--surface); }
 .sheet-links:empty { display: none; }
 .sheet-links .cite-box { flex-basis: 100%; }
+.sheet-cite .cite-box { margin-top: 24px; }
 /* "Play with the model": below the description, smaller than the page. */
 .sheet-visual { padding: 28px clamp(24px, 4vw, 44px) clamp(28px, 4vw, 44px); border-top: 1px solid var(--line); background: var(--tint, var(--paper)); color: var(--c); }
 .sheet-demo-title { margin: 0 0 14px; color: var(--ink); font-size: 20px; letter-spacing: -.015em; }
-.sheet-visual .netdemo { max-width: 600px; margin-inline: auto; }
+.sheet-visual .netdemo { max-width: 680px; margin-inline: auto; }
 .sheet-visual .model { border-color: transparent; background: var(--surface); }
 
 /* --- 9 · §2 Beyond research tabs (§4.6) ------------------------------------- */
@@ -750,17 +802,17 @@ sup { line-height: 0; }
 .mentor-proof { padding-top: 28px; border-top: 1px solid var(--line); }
 /* Admitted programs as small boarding passes, MEX to each country. They overlap like a
    fanned stack: each ticket's "admit one" stub tucks under the one before it, and the
-   ticket under the pointer comes to the top. Phones: one row that scrolls sideways. */
-.tickets { --tuck: 30px; display: flex; flex-wrap: nowrap; gap: 0; padding: 14px 0 18px var(--tuck); overflow-x: auto; scrollbar-width: none; }
-.tickets::-webkit-scrollbar { display: none; }
+   ticket under the pointer comes to the top. Phones: one column, every other ticket
+   nudged right, so all six show without scrolling sideways. */
+.tickets { display: flex; flex-direction: column; gap: 10px; padding: 8px 4px 12px; }
 .ticket {
   position: relative;
   z-index: var(--z, 1);
   flex: none;
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr);
-  width: 316px;
-  margin-left: calc(-1 * var(--tuck));
+  width: calc(100% - 16px);
+  max-width: 360px;
   border: 1px solid var(--line-2);
   border-radius: 12px;
   background: var(--paper);
@@ -768,15 +820,15 @@ sup { line-height: 0; }
   rotate: -1.4deg;
   transition: translate .3s var(--ease), rotate .3s var(--ease), box-shadow .3s ease;
 }
-.ticket:nth-child(even) { rotate: 1.2deg; translate: 0 6px; }
+.ticket:nth-child(even) { rotate: 1.2deg; margin-left: 16px; }
 /* Wider screens: a horizontal zigzag across the full width. Seven half-ticket columns;
    odd tickets on the top row, even ones on the bottom row shifted half a ticket, so the
    order reads up, down, up, down. Rows overlap only by the tickets' bottom padding. */
 @media (min-width: 700px) {
-  .tickets { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 6px 2px 4px; overflow: visible; }
-  .ticket { width: auto; margin: 0 5px; }
+  .tickets { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; padding: 6px 2px 4px; }
+  .ticket { width: auto; max-width: none; margin: 0 5px; }
   .ticket:nth-child(odd) { grid-row: 1; }
-  .ticket:nth-child(even) { grid-row: 2; margin-top: -12px; translate: none; }
+  .ticket:nth-child(even) { grid-row: 2; margin: -12px 5px 0; }
   .ticket:nth-child(1) { grid-column: 1 / 3; }
   .ticket:nth-child(2) { grid-column: 2 / 4; }
   .ticket:nth-child(3) { grid-column: 3 / 5; }
@@ -835,6 +887,19 @@ sup { line-height: 0; }
 .postcard-msg { display: flex; flex-direction: column; }
 .postcard h2 { font-size: clamp(40px, 6vw, 56px); line-height: 1; letter-spacing: -.04em; }
 .postcard-thanks { max-width: 32ch; margin-top: 20px; color: var(--ink-2); font-size: 18px; line-height: 1.6; }
+/* Daniela's doodle on the postcard, stuck on at a slight tilt, like a sticker. */
+.postcard-doodle {
+  width: 104px;
+  height: auto;
+  margin-top: 24px;
+  rotate: -4deg;
+  transition: rotate .35s cubic-bezier(.3, .7, .3, 1.4);
+}
+.postcard-doodle:hover { rotate: 3deg; }
+.reduce-motion .postcard-doodle { transition: none; }
+@media (min-width: 860px) {
+  .postcard-doodle { align-self: flex-end; width: 132px; margin-top: auto; translate: 0 10px; }
+}
 .postcard-divider { border-top: 2px dashed var(--line-2); }
 @media (min-width: 860px) {
   .postcard-divider { border-top: 0; border-left: 2px dashed var(--line-2); }

@@ -11,7 +11,7 @@
   const root = document.documentElement;
 
   const DEMOS = {
-    sirc: { src: 'js/demos/sirc.js', label: 'Play with the model' },
+    sirc: { src: 'js/demos/sirc.js?v=3', label: 'Play with the model' },
     dijkstra: { src: 'js/demos/dijkstra.js', label: 'Play with the network' }
   };
   const scripts = {};
@@ -53,9 +53,12 @@
             <div class="sheet-question"><p class="label">Research question</p><p class="sheet-question-text"></p></div>
             <div class="sheet-grid">
               <div class="sheet-did"><h3 class="label">What I did</h3><p></p></div>
-              <div class="sheet-methods"><h3 class="label">Keywords</h3><ul class="chips"></ul></div>
+              <div class="sheet-side">
+                <div class="sheet-methods"><h3 class="label">Keywords</h3><ul class="chips"></ul></div>
+                <div class="sheet-links"></div>
+              </div>
             </div>
-            <div class="sheet-links"></div>
+            <div class="sheet-cite"></div>
           </div>
           <section class="sheet-visual" hidden aria-labelledby="sheet-demo-title"><h3 class="sheet-demo-title" id="sheet-demo-title"></h3></section>
         </div>
@@ -67,7 +70,7 @@
     const ui = {
       file: q('.sheet-file'), visual: q('.sheet-visual'), demoTitle: q('.sheet-demo-title'), meta: q('.sheet-meta'), title: q('.sheet-title'),
       byline: q('.sheet-byline'), question: q('.sheet-question'), questionText: q('.sheet-question-text'),
-      did: q('.sheet-did p'), methods: q('.sheet-methods ul'), links: q('.sheet-links'), scroll: q('.sheet-scroll')
+      did: q('.sheet-did p'), methods: q('.sheet-methods ul'), links: q('.sheet-links'), cite: q('.sheet-cite'), scroll: q('.sheet-scroll')
     };
 
     let current = null;      // id of the open figure
@@ -130,7 +133,7 @@
         mounted.push(window.Demos[item.demo].mount(ui.visual, { reduced: !!Site.reduced }));
       }
       if (needsCite && window.Demos && window.Demos.cite) {
-        mounted.push(window.Demos.cite.mount(ui.links, item.bibtex));
+        mounted.push(window.Demos.cite.mount(ui.links, item.bibtex, ui.cite));
       }
     };
 
