@@ -92,7 +92,10 @@
       "es": "Construcción de redes de conectividad carretera entre ciudades"
     },
     "fullTitle": "An Algorithm for Constructing Inter-City Road Connectivity Networks",
-    "date": "2026",
+    "date": {
+      "en": "2024–present",
+      "es": "2024–presente"
+    },
     "venue": {
       "en": "XIV Conference of the Mexican Society for Operations Research (Universidad de Monterrey, 7–9 October 2026)",
       "es": "XIV Congreso de la Sociedad Mexicana de Investigación de Operaciones (Universidad de Monterrey, 7–9 de octubre de 2026)"
