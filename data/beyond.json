@@ -6,7 +6,7 @@
     },
     {
       "key": "writing",
-      "label": "Writing", "hint": "articles I’ve written"
+      "label": "Writing", "hint": "I love science communication, so I write for everyone"
     },
     {
       "key": "honors",
@@ -77,7 +77,7 @@
       "id": "bioremediation",
       "title": "Bacterial bioremediation",
       "tag": "Wet lab · since high school",
-      "short": "Finding soil bacteria that can eat pollutants: insecticides in high school, then p-nitrophenol at UDLAP.",
+      "short": "Finding soil bacteria that can eat pollutants: organophosphate insecticides in high school, then p-nitrophenol, what they leave behind, at UDLAP.",
       "body": [
         "It started as my own high school project: using bacteria to clean up agricultural soils. I kept going for three years at UDLAP’s Medical Microbiology and Biotechnology Research Laboratory, where we found four kinds of soil bacteria that break down p-nitrophenol, a toxic pollutant from pesticides and industry.",
         "We presented it at the Atoyac River Rehabilitation Forum (2025) and the 22nd National Conference of Biological Sciences (2026)."
@@ -94,7 +94,7 @@
             "sections": [
               {
                 "heading": "How it started",
-                "text": "My interest in biology began at sixteen, when I started my own research project in high school: using bacteria to clean up agricultural soils by breaking down organophosphate insecticides. That work received national awards and admission to international science fairs in Spain (Recerca) and Indonesia (ISIF). I brought it with me to university and continued this line of research at the Medical Microbiology and Biotechnology Research Laboratory at UDLAP during my first three years, spending many hours in the lab every week purely out of love for the work."
+                "text": "My interest in biology began at sixteen, when I started my own research project in high school: using bacteria to clean up agricultural soils by breaking down organophosphate insecticides. That work received awards at ExpoCiencias Nacional, Mexico’s national science fair, and admission to international science fairs in Spain (Recerca) and Indonesia (ISIF). I brought it with me to university and continued this line of research at the Medical Microbiology and Biotechnology Research Laboratory at UDLAP during my first three years, spending many hours in the lab every week purely out of love for the work."
               }
             ]
           },
@@ -111,28 +111,28 @@
           {
             "src": "assets/bioremediation/staining.webp",
             "width": 958,
-            "height": 1115,
+            "height": 1123,
             "alt": "Me in high school, in a lab coat and gloves, rinsing a slide over a beaker stained purple.",
             "caption": "Gram staining, also back in high school.",
             "span": 2
           },
           {
             "type": "text",
-            "span": 2,
+            "span": 3,
             "sections": [
               {
                 "heading": "The problem",
-                "text": "Para-nitrophenol (p-NP) is a toxic pollutant that sticks around for a long time. It ends up in soil and water through pesticides and industrial processes, and it has been linked to DNA damage in plants, which suggests similar risks for people. Some bacteria can break it down, so we went looking for them in soil."
+                "text": "In high school, I used bacteria to break down organophosphate insecticides. But when some of them, like parathion and methyl parathion, break down, they leave behind para-nitrophenol (p-NP), and some bacteria that can break down the insecticide can’t go any further. p-NP is toxic and sticks around: it also comes from industry, ends up in soil and water, and has been linked to DNA damage in plants, which suggests similar risks for people. So at UDLAP, we went looking for bacteria that could finish the job."
               }
             ]
           },
           {
             "type": "text",
-            "span": 4,
+            "span": 3,
             "sections": [
               {
                 "heading": "What we did",
-                "text": "With Carlos Aragón (MS student at Uppsala University), we collected soil samples and grew the bacteria in them on a minimal medium: a mix with only the bare essentials, where p-NP was their only food (their only source of carbon and energy). Only the bacteria that could break it down survived. We picked the ones that visibly cleared the yellow p-NP and identified them by growing them on media where only certain bacteria can grow, and with Gram staining, a dye that tells bacteria apart by their cell walls and shows their shape under the microscope. Finally, we compared the DNA of bacteria that kept the ability with bacteria that lost it, running it through a gel (electrophoresis)."
+                "text": "With Carlos Aragón (MS student at Uppsala University), we collected soil samples and grew the bacteria in them on a minimal medium: a mix with only the bare essentials, where p-NP was their only food (their only source of carbon and energy). Only the bacteria that could break it down survived. We picked the ones that visibly cleared the yellow p-NP and measured how much they broke down with spectrophotometry: since p-NP is yellow, how much light a sample absorbs tells you how much is left. Then we identified them by growing them on media where only certain bacteria can grow, and with Gram staining, a dye that tells bacteria apart by their cell walls and shows their shape under the microscope. Finally, we compared the DNA of bacteria that kept the ability with bacteria that lost it, running it through a gel (electrophoresis)."
               }
             ]
           },
@@ -336,8 +336,8 @@
             "width": 1100,
             "height": 1100,
             "span": 2,
-            "alt": "Three people in armchairs on a dark stage; one of them speaks into a microphone.",
-            "caption": "Another conversation on stage."
+            "alt": "The data ethics forum: three people in armchairs on a dark stage, one of them speaking into a microphone.",
+            "caption": "The data ethics forum."
           },
           {
             "src": "assets/conference/posters.webp",
