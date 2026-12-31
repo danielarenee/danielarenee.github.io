@@ -148,6 +148,11 @@
       return b;
     };
 
+    // A drawing that sits on a picture's bottom-right corner (the lab doodle on the video).
+    const withSticker = (it, media) => (it.sticker
+      ? el('div', { class: 'viewer-media' }, media,
+        el('img', { class: 'viewer-sticker', src: it.sticker.src, alt: '', width: it.sticker.width, height: it.sticker.height, decoding: 'async' }))
+      : media);
     const closeGallery = () => viewer && viewer.open && viewer.close();
     const openGallery = (g, from) => {
       if (!viewer) {
@@ -179,11 +184,11 @@
             s.strip && el('div', { class: 'viewer-strip' }, s.strip.map((f) => el('figure', {},
               el('img', { src: f.src, alt: f.alt || '', width: 320, height: 320, loading: 'lazy', decoding: 'async' }),
               el('figcaption', {}, rich(f.caption))))))))
-          : el('figure', { class: `${it.wide ? 'viewer-item viewer-item--wide' : it.span === 2 && g.grid !== 6 ? 'viewer-item viewer-item--span2' : 'viewer-item'}${g.grid === 6 ? ` span-${it.span || 2}` : ''}` },
+          : el('figure', { class: `${it.wide ? 'viewer-item viewer-item--wide' : it.span === 2 && g.grid !== 6 ? 'viewer-item viewer-item--span2' : 'viewer-item'}${g.grid === 6 ? ` span-${it.span || 2}` : ''}${it.sticker ? ' viewer-item--sticker' : ''}` },
           it.type === 'video'
             // Silent clip on a loop, no controls (like a moving photo); with reduced
             // motion it stays on its first frame.
-            ? el('video', { src: it.src, poster: it.poster, width: it.width, height: it.height, 'aria-label': it.alt, muted: true, loop: true, playsinline: true, preload: 'auto', autoplay: !Site.reduced, disablepictureinpicture: true, disableremoteplayback: true })
+            ? withSticker(it, el('video', { src: it.src, poster: it.poster, width: it.width, height: it.height, 'aria-label': it.alt, muted: true, loop: true, playsinline: true, preload: 'auto', autoplay: !Site.reduced, disablepictureinpicture: true, disableremoteplayback: true }))
             : zoomable(it, el('img', { src: it.src, alt: it.alt || '', width: it.width, height: it.height, decoding: 'async', loading: i ? 'lazy' : null })),
           (it.caption || it.full) && el('figcaption', {}, it.caption,
             it.full && zoomable(it, el('span', { class: 'viewer-full' }, Site.t('zoom in', 'ampliar', 'agrandir'), el('span', { 'aria-hidden': 'true' }, ' +')), 'viewer-full-btn'))))));

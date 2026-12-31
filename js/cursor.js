@@ -4,7 +4,11 @@
    research card or a side quest's picture a small "click me" wraps around the
    ring and slowly turns.
    Only for a real mouse (hover + fine pointer) and only without reduced
-   motion; touch screens and reduced motion keep the normal cursor. */
+   motion; touch screens and reduced motion keep the normal cursor.
+   An open <dialog> (the story viewer, the zoom) sits in the browser's top layer,
+   above everything else. So the cursor lives in a popover, which is in the top
+   layer too, and goes back on top each time a dialog opens. Browsers without
+   popovers keep the normal cursor inside dialogs. */
 (() => {
   const Site = (window.Site = window.Site || {});
   const root = document.documentElement;
@@ -17,8 +21,17 @@
     '<path id="cursor-label-path" d="M13 40a27 27 0 1 1 54 0a27 27 0 1 1-54 0" fill="none"/>' +
     `<text><textPath href="#cursor-label-path">${Site.t ? Site.t('click me', 'haz clic', 'clique ici') : 'click me'}</textPath></text></svg>`;
 
+  const TOP = typeof HTMLElement.prototype.showPopover === 'function';
   let on = false;
-  let dot, ring, raf = 0;
+  let layer, dot, ring, raf = 0, watch = null;
+  // Put the cursor back above whatever was opened last.
+  const raise = () => {
+    if (!layer || !layer.isConnected) return;
+    try {
+      if (layer.matches(':popover-open')) layer.hidePopover();
+      layer.showPopover();
+    } catch (e) { /* not in the top layer: the CSS keeps the normal cursor */ }
+  };
   let x = -100, y = -100, rx = -100, ry = -100;
 
   const loop = () => {
@@ -52,7 +65,7 @@
     ripple.setAttribute('aria-hidden', 'true');
     ripple.style.translate = `${x}px ${y}px`;
     ripple.addEventListener('animationend', () => ripple.remove());
-    document.body.appendChild(ripple);
+    (layer || document.body).appendChild(ripple);
   };
   const onUp = () => root.classList.remove('cursor-down');
 
@@ -64,7 +77,24 @@
     ring = document.createElement('span');
     ring.className = 'cursor-ring';
     ring.innerHTML = LABEL;
-    [dot, ring].forEach((n) => { n.setAttribute('aria-hidden', 'true'); document.body.appendChild(n); });
+    [dot, ring].forEach((n) => n.setAttribute('aria-hidden', 'true'));
+    if (TOP) {
+      layer = document.createElement('div');
+      layer.className = 'cursor-layer';
+      layer.setAttribute('popover', 'manual');
+      layer.setAttribute('aria-hidden', 'true');
+      layer.append(dot, ring);
+      document.body.appendChild(layer);
+      raise();
+      root.classList.add('cursor-top');
+      // A dialog opening (its open attribute appears) → raise the cursor above it.
+      watch = new MutationObserver((list) => {
+        if (list.some((m) => m.target.tagName === 'DIALOG' && m.target.hasAttribute('open'))) raise();
+      });
+      watch.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
+    } else {
+      document.body.append(dot, ring);
+    }
     root.classList.add('has-cursor');
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerover', onOver, { passive: true });
@@ -84,9 +114,11 @@
     window.removeEventListener('pointerdown', onDown);
     window.removeEventListener('pointerup', onUp);
     window.removeEventListener('blur', onLeave);
+    if (watch) { watch.disconnect(); watch = null; }
     dot.remove();
     ring.remove();
-    root.classList.remove('has-cursor', 'cursor-visible', 'cursor-hover', 'cursor-drag', 'cursor-down', 'cursor-card');
+    if (layer) { layer.remove(); layer = null; }
+    root.classList.remove('has-cursor', 'cursor-top', 'cursor-visible', 'cursor-hover', 'cursor-drag', 'cursor-down', 'cursor-card');
   };
   const update = () => (fine.matches && !Site.reduced ? start() : stop());
 

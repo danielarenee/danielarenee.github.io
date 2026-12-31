@@ -801,6 +801,19 @@ html.viewer-open { overflow: hidden; }
   .viewer-item--wide { grid-column: 1 / -1; }
 }
 .viewer-item img, .viewer-item video { display: block; width: 100%; height: auto; border-radius: 10px; background: #F5F5F7; }
+/* A doodle coming in from outside a picture, over its bottom-right corner (me in the lab,
+   on the lab video). It hangs below the picture, so the caption leaves it room; its
+   cut-off bottom fades out. */
+.viewer-item--sticker { --sticker-w: clamp(88px, 21%, 220px); }
+.viewer-media { position: relative; }
+.viewer-item .viewer-sticker {
+  position: absolute; z-index: 1; right: -14px; bottom: 0; width: var(--sticker-w); height: auto;
+  translate: 0 26%; border-radius: 0; background: none; pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(17, 19, 24, .2));
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+}
+.viewer-item--sticker figcaption { padding-right: calc(var(--sticker-w) - 8px); }
 @media (min-width: 700px) {
   .viewer-item--span2 { grid-column: 1 / -1; }
   /* Story + photos (grid: 6): text and wide clips take the whole row on tablets. */
@@ -1343,9 +1356,12 @@ html.viewer-open { overflow: hidden; }
 }
 
 /* --- 13 · Cursor (js/cursor.js; mouse only, never with reduced motion) ------ */
-html.has-cursor:not(.viewer-open), html.has-cursor:not(.viewer-open) * { cursor: none !important; }
-/* An open <dialog> sits above everything, the custom cursor too: keep the normal one there. */
-html.viewer-open .cursor-dot, html.viewer-open .cursor-ring, html.viewer-open .cursor-ripple { display: none; }
+html.has-cursor:not(.viewer-open), html.has-cursor:not(.viewer-open) *,
+html.has-cursor.cursor-top, html.has-cursor.cursor-top * { cursor: none !important; }
+/* The cursor's own layer (a popover, so it stays above open dialogs): invisible, full screen, never in the way. */
+.cursor-layer { position: fixed; inset: 0; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; pointer-events: none; }
+/* Without that layer an open <dialog> would cover the custom cursor: keep the normal one there. */
+html.viewer-open:not(.cursor-top) .cursor-dot, html.viewer-open:not(.cursor-top) .cursor-ring, html.viewer-open:not(.cursor-top) .cursor-ripple { display: none; }
 .cursor-dot, .cursor-ring, .cursor-ripple { position: fixed; top: 0; left: 0; z-index: 300; border-radius: 50%; pointer-events: none; }
 .cursor-dot {
   width: 8px;
