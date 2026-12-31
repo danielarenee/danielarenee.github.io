@@ -961,6 +961,7 @@ html.viewer-open { overflow: hidden; }
 .ticket-stub::before, .ticket-stub::after { content: ""; position: absolute; left: -9px; width: 16px; height: 16px; border: 1px solid var(--line-2); border-radius: 50%; background: var(--surface); }
 .ticket-stub::before { top: -9px; clip-path: inset(0 0 50% 0); }
 .ticket-stub::after { bottom: -9px; clip-path: inset(50% 0 0 0); }
+.ticket--award .ticket-stub { color: var(--accent); }
 .ticket-body { padding: 12px 14px 13px; }
 .ticket-route { display: flex; align-items: center; gap: 8px; color: var(--ink); font: 500 17px/1 var(--mono); letter-spacing: .02em; }
 .ticket-path { flex: 1; display: flex; align-items: center; gap: 4px; color: var(--blue); }
@@ -1050,6 +1051,30 @@ html.viewer-open { overflow: hidden; }
 }
 .postcard-doodle.is-hop img { animation: doodle-hop .5s var(--ease); }
 .reduce-motion .postcard-doodle.is-hop img { animation: none; }
+/* Happy (someone copied the email): the header face hops too, and hearts float up. */
+.face.is-happy.is-hop img { animation: doodle-hop .5s var(--ease); }
+.reduce-motion .face.is-happy.is-hop img { animation: none; }
+.hearts { position: absolute; top: 4px; left: 50%; pointer-events: none; }
+.hearts span {
+  position: absolute; top: 0; left: 0;
+  color: #E36A88; font-size: 11px; line-height: 1;
+  opacity: 0; translate: -50% 0;
+  animation: heart-up .9s var(--ease) forwards;
+}
+.hearts span:nth-child(1) { --x: -15px; --y: -14px; }
+.hearts span:nth-child(2) { --x: 0px; --y: -20px; animation-delay: .08s; }
+.hearts span:nth-child(3) { --x: 15px; --y: -14px; animation-delay: .16s; }
+.postcard-doodle .hearts { top: 6%; }
+.postcard-doodle .hearts span { font-size: 17px; }
+.postcard-doodle .hearts span:nth-child(1) { --x: -30px; --y: -22px; }
+.postcard-doodle .hearts span:nth-child(2) { --y: -34px; }
+.postcard-doodle .hearts span:nth-child(3) { --x: 30px; --y: -22px; }
+@keyframes heart-up {
+  0% { opacity: 0; transform: translate(0, 6px) scale(.5); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1); }
+}
+.reduce-motion .hearts { display: none; }
 @media (min-width: 860px) {
   .postcard-doodle { align-self: flex-end; width: 132px; margin-top: auto; translate: 0 10px; }
   .doodle-says { left: auto; right: calc(100% + 12px); max-width: 17ch; text-align: right; translate: 4px 0; }
@@ -1179,7 +1204,9 @@ html.viewer-open { overflow: hidden; }
 }
 
 /* --- 13 · Cursor (js/cursor.js; mouse only, never with reduced motion) ------ */
-html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor:not(.viewer-open), html.has-cursor:not(.viewer-open) * { cursor: none !important; }
+/* An open <dialog> sits above everything, the custom cursor too: keep the normal one there. */
+html.viewer-open .cursor-dot, html.viewer-open .cursor-ring, html.viewer-open .cursor-ripple { display: none; }
 .cursor-dot, .cursor-ring, .cursor-ripple { position: fixed; top: 0; left: 0; z-index: 300; border-radius: 50%; pointer-events: none; }
 .cursor-dot {
   width: 8px;

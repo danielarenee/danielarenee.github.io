@@ -101,7 +101,7 @@
     "es": "Si estás en prepa o en la universidad y quieres empezar a investigar, o aplicar a internships, estancias de investigación o universidades en el extranjero, ¡te puedo ayudar!",
     "help": [
       "Finding internships, summer research and grad programs that fit you",
-      "Reviewing your CV, statement of purpose or motivation letter",
+      "Feedback on your CV, statement of purpose or motivation letter",
       "Curating your portfolio and LinkedIn",
       "Networking and reaching out to professors",
       "For high school students: getting started in research and science fairs like ExpoCiencias"
@@ -111,6 +111,7 @@
         "from": "MEX",
         "to": "SAU",
         "place": "Thuwal, Saudi Arabia",
+        "kind": "program",
         "program": "KAUST Applied Mathematics School (AMS)",
         "href": "https://cemse.kaust.edu.sa/internship-opportunities/applied-mathematics-school-ams"
       },
@@ -118,6 +119,7 @@
         "from": "MEX",
         "to": "SAU",
         "place": "Thuwal, Saudi Arabia",
+        "kind": "program",
         "program": "KAUST Visiting Student Research Program (VSRP)",
         "href": "https://admissions.kaust.edu.sa/study/internships"
       },
@@ -125,6 +127,7 @@
         "from": "MEX",
         "to": "CAN",
         "place": "Québec, Canada",
+        "kind": "program",
         "program": "Mitacs Globalink Research Internship (GRI)",
         "href": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/"
       },
@@ -132,6 +135,7 @@
         "from": "MEX",
         "to": "JPN",
         "place": "Okinawa, Japan",
+        "kind": "program",
         "program": "OIST Research Internship",
         "href": "https://www.oist.jp/admissions/research-internship"
       },
@@ -139,6 +143,7 @@
         "from": "MEX",
         "to": "CAN",
         "place": "Vancouver, Canada",
+        "kind": "award",
         "program": "UBC Outstanding International Student Award",
         "href": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/"
       }
@@ -158,5 +163,7 @@
     { "text": "你好", "lang": "zh" },
     { "text": "olá", "lang": "pt" }
   ],
+  "copySays": ["yay!", "talk soon!"],
+  "copySaysAgain": ["copied it again?", "it’s the same email, I promise", "are you collecting them?", "ok, you definitely have it now", "my email is blushing", "now paste it and hit send :)"],
   "postcardSays": ["happy to talk!", "hi you", "bonjour!", "on peut parler en français", "también en español", "we can talk about science", "we can also talk about art", "or coffee", "I love coffee", "are you still here?", "wow...", "idk what to say anymore"]
 }

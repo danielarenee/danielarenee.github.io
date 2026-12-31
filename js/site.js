@@ -75,6 +75,7 @@
 
   /* --- The doodles (header, postcard) say the next line of their list -------
      data-says names the list in profile.json; data-says-out is where it shows. */
+  const speakers = [];
   document.querySelectorAll('[data-says]').forEach((talker) => {
     const out = talker.querySelector('[data-says-out]');
     if (!out) return;
@@ -86,22 +87,32 @@
       const list = d.profile[talker.dataset.says];
       lines = Array.isArray(list) ? list : [];
     }).catch(() => {});
-    const hide = () => { clearTimeout(timer); talker.classList.remove('is-saying'); };
-    const say = (autoHide) => {
-      if (!lines.length) return;
-      // A line is a string, or { text, lang } when it isn't English.
-      const line = lines[next % lines.length];
+    const hide = () => { clearTimeout(timer); talker.classList.remove('is-saying', 'is-happy'); };
+    // A line is a string, or { text, lang } when it isn't English. Happy: eyes
+    // closed, a hop and three little hearts (no hearts with reduced motion).
+    const show = (line, autoHide, happy = false) => {
       out.textContent = typeof line === 'string' ? line : line.text;
       if (line && line.lang) out.lang = line.lang; else out.removeAttribute('lang');
-      next += 1;
       talker.classList.add('is-saying');
+      talker.classList.toggle('is-happy', happy);
       // A little hop with each new line (restarted every time; CSS decides who hops).
       talker.classList.remove('is-hop');
       void talker.offsetWidth;
       talker.classList.add('is-hop');
+      if (happy && !Site.reduced) {
+        const hearts = el('span', { class: 'hearts', 'aria-hidden': 'true' }, el('span', {}, '♥'), el('span', {}, '♥'), el('span', {}, '♥'));
+        talker.append(hearts);
+        setTimeout(() => hearts.remove(), 1400);
+      }
       clearTimeout(timer);
-      if (autoHide) timer = setTimeout(hide, 2600);
+      if (autoHide) timer = setTimeout(hide, happy ? 3000 : 2600);
     };
+    const say = (autoHide) => {
+      if (!lines.length) return;
+      show(lines[next % lines.length], autoHide);
+      next += 1;
+    };
+    speakers.push({ talker, show });
     // Mouse: a new line each time the pointer arrives, gone when it leaves.
     talker.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') say(false); });
     talker.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
@@ -154,6 +165,33 @@
   /* --- Footer year ------------------------------------------------------------ */
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 
+  /* --- Copying the email makes a doodle happy ------------------------------ */
+  // The postcard doodle if it's on screen, otherwise the one in the header. The
+  // first copies get profile.json → copySays in order; after that copySaysAgain
+  // takes over and loops (someone copying it over and over).
+  const EMAIL = 'hola@danielarenee.me';
+  let copies = 0;
+  const onScreen = (node) => {
+    const r = node.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  };
+  const emailCopied = () => {
+    copies += 1;
+    const n = copies;
+    Site.data.then((d) => {
+      const first = d.profile.copySays || [];
+      const again = d.profile.copySaysAgain || [];
+      const line = n <= first.length ? first[n - 1] : again.length ? again[(n - first.length - 1) % again.length] : first[first.length - 1];
+      const who = speakers.find((s) => s.talker.classList.contains('postcard-doodle') && onScreen(s.talker))
+        || speakers.find((s) => s.talker.classList.contains('face'));
+      if (line && who) who.show(line, true, true);
+    }).catch(() => {});
+  };
+  // Copied by hand (select + copy) counts too.
+  document.addEventListener('copy', () => {
+    if (String(window.getSelection()).includes(EMAIL)) emailCopied();
+  });
+
   /* --- Email buttons: open the mail app, and copy the address too ----------- */
   // A mailto link does nothing at all when no mail app is set up, so the buttons
   // also copy the address and show it under the button for a moment.
@@ -178,7 +216,7 @@
       timer = setTimeout(() => a.classList.remove('is-tipping'), 3200);
     };
     a.addEventListener('click', () => {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(() => show(true), () => show(false));
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(() => { show(true); emailCopied(); }, () => show(false));
       else show(false);
     });
   });
@@ -193,6 +231,7 @@
       if (!source) return;
       try {
         await navigator.clipboard.writeText(source.textContent.trim());
+        emailCopied();
         btn.textContent = 'copied!';
         btn.classList.add('is-done');
         clearTimeout(timer);

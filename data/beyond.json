@@ -54,20 +54,6 @@
             "height": 1125,
             "alt": "The live demo on the big screen: a soccer match where one team’s players are marked with blue shapes and the other team’s with yellow ones.",
             "caption": "The live demo: each team gets its own shape and color."
-          },
-          {
-            "src": "assets/colorscore/team.webp",
-            "width": 1400,
-            "height": 1400,
-            "alt": "Our team of four on stage holding the plaque for first place in Accessibility.",
-            "caption": "Our team with the plaque: national 1st place, Accessibility."
-          },
-          {
-            "src": "assets/colorscore/plaque.webp",
-            "width": 1400,
-            "height": 1400,
-            "alt": "Me sitting on the stage, smiling, holding my badge and the first-place plaque.",
-            "caption": "And me, with the plaque."
           }
         ]
       },
