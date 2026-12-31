@@ -203,7 +203,7 @@
       "src": "lens/lens-1.jpg",
       "width": 800,
       "height": 1200,
-      "thumb": "lens/lens-1-t.jpg?v=2",
+      "thumb": "lens/lens-1-t.jpg?v=3",
       "thumbWidth": 440,
       "thumbHeight": 660
     },
@@ -214,7 +214,7 @@
       "src": "lens/lens-2.jpg",
       "width": 1200,
       "height": 800,
-      "thumb": "lens/lens-2-t.jpg?v=2",
+      "thumb": "lens/lens-2-t.jpg?v=3",
       "thumbWidth": 660,
       "thumbHeight": 440
     },
@@ -225,7 +225,7 @@
       "src": "lens/lens-3.jpg",
       "width": 800,
       "height": 1200,
-      "thumb": "lens/lens-3-t.jpg?v=2",
+      "thumb": "lens/lens-3-t.jpg?v=3",
       "thumbWidth": 440,
       "thumbHeight": 660
     },
@@ -236,7 +236,7 @@
       "src": "lens/lens-4.jpg",
       "width": 800,
       "height": 1200,
-      "thumb": "lens/lens-4-t.jpg?v=2",
+      "thumb": "lens/lens-4-t.jpg?v=3",
       "thumbWidth": 440,
       "thumbHeight": 660
     },
@@ -247,7 +247,7 @@
       "src": "lens/lens-5.jpg",
       "width": 800,
       "height": 1200,
-      "thumb": "lens/lens-5-t.jpg?v=2",
+      "thumb": "lens/lens-5-t.jpg?v=3",
       "thumbWidth": 440,
       "thumbHeight": 660
     },
@@ -258,7 +258,7 @@
       "src": "lens/lens-6.jpg",
       "width": 675,
       "height": 1200,
-      "thumb": "lens/lens-6-t.jpg",
+      "thumb": "lens/lens-6-t.jpg?v=3",
       "thumbWidth": 371,
       "thumbHeight": 660,
       "focus": "70% 62%"
@@ -270,7 +270,7 @@
       "src": "lens/lens-7.jpg",
       "width": 1047,
       "height": 1200,
-      "thumb": "lens/lens-7-t.jpg",
+      "thumb": "lens/lens-7-t.jpg?v=3",
       "thumbWidth": 576,
       "thumbHeight": 660,
       "focus": "20% 50%"

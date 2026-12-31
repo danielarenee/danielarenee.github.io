@@ -307,3 +307,8 @@ Mandan sobre lo de arriba donde choquen.
 - **GPA y rank (dic 2026):** ya sin KPIs, viven en Honors → “Honors Program, UDLAP”: “1st in my cohort, with a cumulative GPA of 9.9 / 10.”
 - **Notas (en preparación):** página aparte en `/notes/` (no es parte del scroll). Botón “mis notas →” junto a “escríbeme” en §3 Mentoring. Una columna angosta, botón EN | ES, lista simple y notas con caja para copiar. Por ahora `/notes/` es una página “en construcción” (noindex). El demo con una nota de ejemplo vive en `.review/notes-demo/` (no se publica).
 - **Abstract:** en negritas (600, `--ink`) “data science”, “biology”, “public health” y “environment”.
+- **Fotos de lens (dic 2026):** un solo tono para las 7, menos cálido que antes: las 1–5 perdieron un poco de calidez y las 6–7 ganaron un poco (+saturación leve). Miniaturas `?v=3`.
+- **Puntos del header:** 11 px (10 px en teléfonos).
+- **Botones de correo:** además de abrir el mailto, copian `hola@danielarenee.me` y lo muestran debajo del botón (“copied:” / “copiado:”), porque sin app de correo el mailto no hace nada.
+- **Pie:** “© {año} Daniela Renée”; el año se pone solo con JS (fallback 2026).
+- **Vista previa al compartir (og:title):** “Daniela Renée”.

@@ -25,4 +25,19 @@
     btn.textContent = btn.dataset.done;
     setTimeout(() => { btn.textContent = label; }, 1600);
   }));
+
+  // Email links: a mailto does nothing without a mail app, so also copy the address.
+  document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+    const addr = a.getAttribute('href').slice(7).split('?')[0];
+    const label = a.textContent;
+    let timer = 0;
+    a.addEventListener('click', () => {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText(addr).then(() => {
+        a.textContent = `${root.lang === 'es' ? 'copiado' : 'copied'}: ${addr}`;
+        clearTimeout(timer);
+        timer = setTimeout(() => { a.textContent = label; }, 3200);
+      }, () => {});
+    });
+  });
 })();

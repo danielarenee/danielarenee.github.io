@@ -138,6 +138,23 @@ sup { line-height: 0; }
 .pill:hover { border-color: var(--ink); }
 .pill--ink { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .pill--ink:hover { background: var(--ink-2); }
+/* Email buttons show the address they copied, just under the button (site.js) */
+.pill[href^="mailto:"] { position: relative; }
+.mail-tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 2px;
+  color: var(--accent);
+  font: 500 12px/1.2 var(--mono);
+  white-space: nowrap;
+  text-shadow: 0 0 3px var(--paper), 0 0 6px var(--paper);
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 -4px;
+  transition: opacity .15s ease, translate .15s ease;
+}
+.is-tipping .mail-tip { opacity: 1; translate: 0 0; transition: opacity .2s ease, translate .25s var(--ease); }
+.reduce-motion .mail-tip { translate: none; }
 .chip {
   display: inline-flex;
   align-items: center;
@@ -220,8 +237,8 @@ sup { line-height: 0; }
 /* The nav is a line with a dot per section. The line fills up to the section you're
    reading and that dot fills in (site.js sets aria-current on its link). */
 .site-nav {
-  --dot: 15px;
-  --dot-top: 15px;
+  --dot: 11px;
+  --dot-top: 17px;
   position: relative;
   flex: 1;
   align-self: stretch;
@@ -267,10 +284,10 @@ sup { line-height: 0; }
 }
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--ink); }
 .site-nav a:hover .nav-dot, .site-nav a.is-past .nav-dot { border-color: var(--ink); }
-.site-nav a[aria-current] .nav-dot { border-color: var(--ink); background: var(--ink); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px rgba(17, 19, 24, .16); }
+.site-nav a[aria-current] .nav-dot { border-color: var(--ink); background: var(--ink); box-shadow: 0 0 0 2.5px var(--paper), 0 0 0 4px rgba(17, 19, 24, .16); }
 .site-nav a.nav-hola { color: var(--accent); }
 .site-nav .nav-hola:hover .nav-dot { border-color: var(--accent); }
-.site-nav .nav-hola[aria-current] .nav-dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px rgba(194, 65, 12, .2); }
+.site-nav .nav-hola[aria-current] .nav-dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 2.5px var(--paper), 0 0 0 4px rgba(194, 65, 12, .2); }
 /* Daniela's doodle, on its own at the right end of the header. With a mouse it says
    the next line (profile.json → says) on each hover; on touch, on each tap. */
 .face {
@@ -326,7 +343,7 @@ sup { line-height: 0; }
   .site-nav a:last-of-type .nav-word { justify-self: end; }
 }
 @media (max-width: 440px) {
-  .site-nav { --dot: 13px; --dot-top: 16px; }
+  .site-nav { --dot: 10px; --dot-top: 18px; }
 }
 /* The smallest phones (320–370px): a little less air, a slightly smaller handle. */
 @media (max-width: 370px) {

@@ -4,6 +4,7 @@
      "site:motion" when it changes.
    - Header line: marks the section you're reading (aria-current) and fills
      the line up to its dot.
+   - Email buttons also copy the address (mailto does nothing without a mail app).
    - Copy email (§6.1).
    - Scroll reveal fallback (§5): CSS scroll-driven animations where supported,
      IntersectionObserver otherwise. Nothing is hidden without JS.
@@ -138,6 +139,38 @@
     else window.addEventListener('resize', place);
     update();
   }
+
+  /* --- Footer year ------------------------------------------------------------ */
+  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+
+  /* --- Email buttons: open the mail app, and copy the address too ----------- */
+  // A mailto link does nothing at all when no mail app is set up, so the buttons
+  // also copy the address and show it under the button for a moment.
+  const mailNote = document.createElement('span');
+  mailNote.className = 'sr-only';
+  mailNote.setAttribute('role', 'status');
+  document.body.append(mailNote);
+  document.querySelectorAll('a.pill[href^="mailto:"]').forEach((a) => {
+    const addr = a.getAttribute('href').slice(7).split('?')[0];
+    const tip = document.createElement('span');
+    tip.className = 'mail-tip';
+    tip.setAttribute('aria-hidden', 'true');
+    a.append(tip);
+    let timer = 0;
+    const show = (copied) => {
+      const es = (a.closest('[lang]') || root).lang === 'es';
+      const text = copied ? `${es ? 'copiado' : 'copied'}: ${addr}` : addr;
+      tip.textContent = text;
+      mailNote.textContent = text;
+      a.classList.add('is-tipping');
+      clearTimeout(timer);
+      timer = setTimeout(() => a.classList.remove('is-tipping'), 3200);
+    };
+    a.addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(() => show(true), () => show(false));
+      else show(false);
+    });
+  });
 
   /* --- Copy email (§6.1) ------------------------------------------------------ */
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {
