@@ -98,7 +98,7 @@
       "Starting out in research, or",
       "applying abroad from Latin America?"
     ],
-    "es": "Si estás en prepa o en la universidad y quieres empezar a investigar, o aplicar a internships, estancias de investigación o universidades en el extranjero, ¡te puedo ayudar!",
+    "more": "If you’re in high school or university and want to get started in research, or apply to internships, research stays or universities abroad, let’s talk!",
     "help": [
       "Finding internships, summer research and grad programs that fit you",
       "Feedback on your CV, statement of purpose or motivation letter",
@@ -149,7 +149,7 @@
       }
     ],
     "cta": {
-      "label": "escríbeme",
+      "label": "email me",
       "href": "mailto:hola@danielarenee.me?subject=Mentoring"
     },
     "sub": "I’ve been there, and I’d love to help."

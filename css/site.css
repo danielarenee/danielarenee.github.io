@@ -1330,7 +1330,7 @@ html.cursor-drag .cursor-ring::before { scale: 1.9; border-style: dashed; border
 html.cursor-down .cursor-ring::before { scale: .75; }
 html.cursor-hover.cursor-down .cursor-ring::before { scale: 1.35; }
 .cursor-ripple { width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 1.5px solid var(--blue); animation: cursor-ripple .55s var(--ease) forwards; }
-/* Research cards: "click me" hugging the ring, slowly turning */
+/* Research cards and side quest pictures: "click me" hugging the ring, slowly turning */
 .cursor-label {
   position: absolute;
   top: 50%;
