@@ -33,8 +33,11 @@
 
   /* --- Content --------------------------------------------------------------- */
   const FILES = ['profile', 'research', 'beyond', 'places'];
+  // no-cache: the browser asks the server whether the file changed (a cheap
+  // 304 when it didn't), so text edits show right away instead of after the
+  // 10-minute cache GitHub Pages sets.
   Site.data = Promise.all(FILES.map((name) =>
-    fetch(`data/${name}.json`).then((res) => {
+    fetch(`data/${name}.json`, { cache: 'no-cache' }).then((res) => {
       if (!res.ok) throw new Error(`data/${name}.json → HTTP ${res.status}`);
       return res.json();
     })
