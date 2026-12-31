@@ -106,8 +106,8 @@
       "es": "¿Cómo conviertes el mapa de carreteras de un país en una red de ciudades?"
     },
     "did": {
-      "en": "Designed an algorithm to build inter-city connectivity networks from detailed road graphs. The approach combines network contraction with multi-source Dijkstra and is applied to Mexico’s national road network. We presented it at the XIV Conference of the Mexican Society for Operations Research (Universidad de Monterrey, 7–9 October 2026), and we’re now working on the manuscript.",
-      "es": "Diseñé un algoritmo para construir redes de conectividad entre ciudades a partir de grafos detallados de carreteras. El método combina contracción de redes con Dijkstra de múltiples fuentes y se aplica a la red carretera nacional de México. Lo presentamos en el XIV Congreso de la Sociedad Mexicana de Investigación de Operaciones (Universidad de Monterrey, 7–9 de octubre de 2026), y ahora estamos trabajando en el manuscrito."
+      "en": "We designed an algorithm to build inter-city connectivity networks from detailed road graphs. The approach combines network contraction with multi-source Dijkstra and is applied to Mexico’s national road network. We presented it at the XIV Conference of the Mexican Society for Operations Research (Universidad de Monterrey, 7–9 October 2026), and we’re now working on the manuscript.",
+      "es": "Diseñamos un algoritmo para construir redes de conectividad entre ciudades a partir de grafos detallados de carreteras. El método combina contracción de redes con Dijkstra de múltiples fuentes y se aplica a la red carretera nacional de México. Lo presentamos en el XIV Congreso de la Sociedad Mexicana de Investigación de Operaciones (Universidad de Monterrey, 7–9 de octubre de 2026), y ahora estamos trabajando en el manuscrito."
     },
     "methods": [
       {
