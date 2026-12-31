@@ -887,16 +887,8 @@ sup { line-height: 0; }
 .postcard-msg { display: flex; flex-direction: column; }
 .postcard h2 { font-size: clamp(40px, 6vw, 56px); line-height: 1; letter-spacing: -.04em; }
 .postcard-thanks { max-width: 32ch; margin-top: 20px; color: var(--ink-2); font-size: 18px; line-height: 1.6; }
-/* Daniela's doodle on the postcard, stuck on at a slight tilt, like a sticker. */
-.postcard-doodle {
-  width: 104px;
-  height: auto;
-  margin-top: 24px;
-  rotate: -4deg;
-  transition: rotate .35s cubic-bezier(.3, .7, .3, 1.4);
-}
-.postcard-doodle:hover { rotate: 3deg; }
-.reduce-motion .postcard-doodle { transition: none; }
+/* Daniela's doodle on the postcard, under the thank-you note. */
+.postcard-doodle { width: 104px; height: auto; margin-top: 24px; }
 @media (min-width: 860px) {
   .postcard-doodle { align-self: flex-end; width: 132px; margin-top: auto; translate: 0 10px; }
 }
