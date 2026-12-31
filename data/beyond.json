@@ -57,7 +57,7 @@
           }
         ]
       },
-      "short": "A soccer-viewing app for people with color blindness, so both teams stay easy to tell apart.",
+      "short": "A soccer-viewing app for people with color blindness.",
       "body": [
         "With my team, I built Colorscore, an app meant to transform the experience of watching soccer matches for people with color blindness. It uses two machine learning models to detect and classify players in real time, then overlays shapes and customizable colors so viewers can tell the teams apart. I trained the models and made sure they were fast enough, yet light enough, to run on an iPhone.",
         "We built it for the Changemakers Social Challenge (CSC2025), a hackathon by Enactus and Apple, and won national 1st place in the Accessibility category."
@@ -79,7 +79,7 @@
       "tag": "Wet lab · since high school",
       "short": "Soil bacteria that degrade environmental pollutants.",
       "body": [
-        "I’ve always loved biology, and today it inspires a lot of my math. But for three years I was also in the lab: at UDLAP, we isolated four soil strains that degrade p-nitrophenol, a compound harmful to the environment and to people."
+        "I’ve always loved biology, and today it inspires a lot of my math. But for over three years I was also in the lab: at UDLAP, we isolated four soil strains that degrade p-nitrophenol, a compound harmful to the environment and to people."
       ],
       "viz": "bioremediation",
       "gallery": {
@@ -93,7 +93,7 @@
             "sections": [
               {
                 "heading": "How it started",
-                "text": "My interest in biology began at sixteen, when I started my own research project in high school: using **bacteria to clean up agricultural soils** by breaking down **organophosphate insecticides**. That work received awards at **ExpoCiencias Nacional**, Mexico’s national science fair, and admission to international science fairs in Spain (Recerca) and Indonesia (ISIF). I brought it with me to university and continued this line of research at the **Medical Microbiology and Biotechnology Research Laboratory** at UDLAP during my first three years, spending many hours in the lab every week purely out of love for the work."
+                "text": "My interest in biology began at sixteen, when I started my own research project in high school: using **bacteria to clean up agricultural soils** by breaking down **organophosphate insecticides**. That work received awards at **ExpoCiencias Nacional**, Mexico’s national science fair, and admission to international science fairs in Spain (Recerca) and Indonesia (ISIF). I brought it with me to university and continued this line of research at the **Medical Microbiology and Biotechnology Research Laboratory** at UDLAP during my first three years of university, spending many hours in the lab every week purely out of love for the work."
               }
             ]
           },

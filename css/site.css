@@ -706,6 +706,9 @@ sup { line-height: 0; }
 
 /* Side quests */
 .quest { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+@keyframes target-ring { 0%, 55% { box-shadow: 0 0 0 3px var(--c, var(--blue)); } 100% { box-shadow: 0 0 0 3px transparent; } }
+.quest.is-target { animation: target-ring 2.2s ease-out; }
+.quest { scroll-margin-top: calc(var(--header-h) + 16px); }
 .quest-art { display: grid; place-items: center; aspect-ratio: 16 / 10; padding: 24px; background: var(--tint); color: var(--c); }
 .quest-art .art { width: min(100%, 420px); height: auto; }
 /* Colorscore reads like an Apple app: neutral light grey, the device floats. */

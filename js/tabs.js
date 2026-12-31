@@ -213,7 +213,7 @@
             btn.addEventListener('click', () => openGallery(g, btn));
             links.prepend(btn);
           }
-          return el('article', { class: 'quest', 'data-project': q.id },
+          return el('article', { class: 'quest', id: q.id, 'data-project': q.id },
             art,
             el('div', { class: 'quest-text' },
               q.tag && el('p', { class: 'quest-label' }, q.tag),
@@ -482,19 +482,33 @@
       host.querySelectorAll('.lens-step').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.step))));
     }
 
-    // Links to a panel (#lens from the hero footnote, shared URLs).
+    // Links to a panel (#lens, shared URLs) or to something inside one
+    // (#bioremediation from the hero footnote): open its tab, then scroll to it.
+    const target = (hash) => {
+      if (!/^#[\w-]+$/.test(hash || '')) return null;
+      const i = panes.findIndex((p) => `#${p.id}` === hash || p.querySelector(hash));
+      return i < 0 ? null : { i, item: `#${panes[i].id}` === hash ? null : panes[i].querySelector(hash) };
+    };
     const openFromHash = (hash, scroll) => {
-      const i = panes.findIndex((p) => `#${p.id}` === hash);
-      if (i < 0) return false;
-      select(i, false);
-      if (scroll) document.getElementById('beyond').scrollIntoView({ behavior: Site.reduced ? 'auto' : 'smooth', block: 'start' });
+      const t = target(hash);
+      if (!t) return false;
+      select(t.i, false);
+      if (!scroll) return true;
+      const behavior = Site.reduced ? 'auto' : 'smooth';
+      if (!t.item) { document.getElementById('beyond').scrollIntoView({ behavior, block: 'start' }); return true; }
+      t.item.scrollIntoView({ behavior, block: 'center' });
+      // A soft ring for a moment, so it's clear which card the link meant.
+      t.item.classList.remove('is-target');
+      void t.item.offsetWidth;
+      t.item.classList.add('is-target');
       return true;
     };
+    host.addEventListener('animationend', (e) => { if (e.animationName === 'target-ring') e.target.classList.remove('is-target'); });
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('a[href^="#"]');
       if (!a || e.defaultPrevented) return;
       const hash = a.getAttribute('href');
-      if (!panes.some((p) => `#${p.id}` === hash)) return;
+      if (!target(hash)) return;
       e.preventDefault();
       openFromHash(hash, true);
       history.replaceState(history.state, '', hash);
