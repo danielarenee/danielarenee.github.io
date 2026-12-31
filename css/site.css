@@ -373,7 +373,7 @@ sup { line-height: 0; }
 .hero h1 { font-size: var(--h1); line-height: 1.02; letter-spacing: -.045em; }
 .hero-text .label { margin-bottom: 12px; }
 /* Location and degree, just under the name */
-.hero-meta { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: -14px 0 26px; color: var(--muted-2); font-size: clamp(16px, 1.2vw, 17.5px); line-height: 1.3; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: -14px 0 24px; color: var(--muted-2); font-size: clamp(16px, 1.2vw, 17.5px); line-height: 1.3; }
 .hero-meta > span { display: inline-flex; align-items: center; gap: 9px; }
 .hero-meta svg { flex: none; width: 19px; opacity: .85; }
 .abstract { max-width: 40em; color: var(--ink-2); font-size: clamp(16.5px, 1.25vw, 18px); line-height: 1.6; text-wrap: pretty; }

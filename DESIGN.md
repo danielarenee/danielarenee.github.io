@@ -93,7 +93,7 @@ Header sticky → **§0 Hero/Abstract** (+ globo) → **§1 Research** → **§2
 
 ### 4.2 Hero (§0)
 Dos columnas que se apilan en móvil:
-- **Izquierda:** H1 **“Hola, I’m Daniela Renée!”** (a todo el ancho del hero, en una línea en escritorio), todo en `--ink`, “Hola,” incluido (cambio de Daniela, 30 dic 2026; antes “Hola!” aparte + “I’m Daniela Renée”) → línea gris con pin “Puebla, Mexico” y birrete “B.Sc. Data Science, UDLAP” (`.hero-meta`) → etiqueta `ABSTRACT` → abstract corto en su voz (texto de Daniela, 31 dic 2026):
+- **Izquierda:** H1 **“Hola, I’m Daniela Renée!”** (a todo el ancho del hero, en una línea en escritorio), todo en `--ink`, “Hola,” incluido (cambio de Daniela, 30 dic 2026; antes “Hola!” aparte + “I’m Daniela Renée”) → línea gris con pin “Puebla, Mexico” y birrete “B.Sc. Data Science, UDLAP” (`.hero-meta`) → abstract corto (sin etiqueta `ABSTRACT` desde el 31 dic 2026; la línea con puntos ya dice “abstract”) en su voz (texto de Daniela, 31 dic 2026):
   > I love math and statistics, and their applications across disciplines, especially where they meet biology¹. I’m most drawn to problems in public health and the environment.
   > Right now I’m a Data Science Intern at Pfizer U.S. Next summer, I’m flying to Québec² to do research (and to improve my French along the way).
   
