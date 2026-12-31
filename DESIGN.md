@@ -86,10 +86,10 @@ lens/                 ← fotos existentes (no borrar)
 
 ## 4. Arquitectura de la página
 
-Header sticky → **§0 Hero/Abstract** (+ globo) → **franja de KPIs** → **§1 Research** → **§2 Beyond research** (pestañas) → **Postal “Say hola”**.
+Header sticky → **§0 Hero/Abstract** (+ globo) → **§1 Research** → **§2 Beyond research** (pestañas) → **Postal “Say hola”**.
 
 ### 4.1 Header
-`daniela_renée/ preprint v3` a la izquierda (mono). Nav: `§0 abstract · §1 research · §2 beyond · say hola ↗` (este último en `--accent`). Fondo translúcido con blur, borde inferior `--line`.
+`daniela_renée/ preprint v3` a la izquierda (mono). Nav: una línea con un punto por sección (abstract · research · beyond · mentoring · say hola, este último en `--accent`). La línea se llena hasta la sección donde vas y ese punto se rellena (`aria-current`, en `site.js`). En celular (≤740px) solo puntos, más el nombre de la sección actual. Fondo translúcido con blur, borde inferior `--line`.
 
 ### 4.2 Hero (§0)
 Dos columnas que se apilan en móvil:
@@ -128,7 +128,7 @@ Overlay modal al abrir una figura:
 2. **Writing & talks**: charla de redes (slides, oct 2026), póster de biorremediación de para-nitrofenol (dos congresos), artículos: algoritmos de ruta más corta, Worldcoin y privacidad biométrica (periódico estudiantil UDLAP), feminización de la IA y asistentes virtuales (revista *Contexto*). Chip de idioma o formato (ES / EN / SLIDES).
 3. **Honors**: lista con año grande en `--blue`: CSC2025 1er lugar nacional, KAUST Applied Mathematics School (2025), beca Fundación Telmex–Telcel (2024–presente), Honors Program UDLAP (top 15%).
 4. **Leadership**: School of Sciences Student Representative (2026–27), presidenta de la Mesa de Data Science (organizó el II Congreso Nacional de Ciencia de Datos, oct 2025), Micron Global Women’s Mentorship (abr 2026), moderadora del panel por el Día Internacional de la Mujer y la Niña en la Ciencia (feb 2026), jueza de ExpoScience (feb 2026).
-5. **Through my lens**: las 5 fotos de `lens/` como polaroids (inclinación leve en hover) con sus captions originales.
+5. **Through my lens**: las fotos de `lens/` como polaroids (inclinación leve en hover) con sus captions originales, en una tira que se mueve sola y que también puedes mover tú: arrastrarla o hacer swipe de lado (con impulso que se funde de vuelta en el movimiento lento), botones ← → (una foto por clic) y flechas del teclado. Hover o foco la detienen; clic levanta una foto. Con *reduced motion* no se mueve sola, solo cuando tú la mueves.
 
 *(Updates se eliminó a propósito.)*
 
@@ -303,3 +303,7 @@ Mandan sobre lo de arriba donde choquen.
 - Cursor: sobre las tarjetas de §1 aparece un solo “click me” en mono azul abrazando el círculo y girando despacio.
 - Saludo y “click me”: Geist Mono solo se carga en 400/500, así que van en 500 (con 600 Chrome inventaba una negrita letra por letra y bailaban). Curva del saludo r = 60. CSS y JS llevan `?v=2` para saltar la caché de 10 min de GitHub Pages; súbelo cuando cambien.
 - **Ventanita de figura (sheet), dic 2026:** 1120 px. Arriba solo "Fig. N" y el título. Izquierda: pregunta, What I did y los botones al final. Derecha: ficha técnica (Where, When, Status con punto de color, People, Venue, Keywords) con filas entre líneas finas, solo con los campos que tiene cada proyecto en `research.json`. BibTeX abre a lo ancho abajo.
+- **KPIs (dic 2026):** se quitó la franja de KPIs de la página (Degree, GPA, Rank, Honors Program, Currently) a pedido de Daniela. Los datos siguen en `data/profile.json` → `kpis` por si se quieren usar después.
+- **GPA y rank (dic 2026):** ya sin KPIs, viven en Honors → “Honors Program, UDLAP”: “1st in my cohort, with a cumulative GPA of 9.9 / 10.”
+- **Notas (en preparación):** página aparte en `/notes/` (no es parte del scroll). Botón “mis notas →” junto a “escríbeme” en §3 Mentoring. Una columna angosta, botón EN | ES, lista simple y notas con caja para copiar. Por ahora `/notes/` es una página “en construcción” (noindex). El demo con una nota de ejemplo vive en `.review/notes-demo/` (no se publica).
+- **Abstract:** en negritas (600, `--ink`) “data science”, “biology”, “public health” y “environment”.

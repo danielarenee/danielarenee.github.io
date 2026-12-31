@@ -1,6 +1,6 @@
 /* Cursor: a small dot that follows the mouse and a ring that trails it.
-   Over anything clickable the ring grows and fills softly; over the globe it
-   turns dashed (drag me); a click squeezes it and leaves a ripple. Over a
+   Over anything clickable the ring grows and fills softly; over the globe and
+   the photo strip it turns dashed (drag me); a click squeezes it and leaves a ripple. Over a
    research card a small "click me" wraps around the ring and slowly turns.
    Only for a real mouse (hover + fine pointer) and only without reduced
    motion; touch screens and reduced motion keep the normal cursor. */
@@ -9,7 +9,7 @@
   const root = document.documentElement;
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const HOVER = 'a[href], button:not([disabled]), [role="tab"], label, select, summary, input[type="range"], .row:not(.row--soon), .mx-nodes circle';
-  const DRAG = '.globe-canvas';
+  const DRAG = '.globe-canvas, .lens-viewport';
   const CARD = '.row:not(.row--soon)';
   // one "click me" on a circle of r = 27 around the ring
   const LABEL = '<svg class="cursor-label" viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +

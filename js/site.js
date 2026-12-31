@@ -2,11 +2,13 @@
    - Loads data/*.json once and shares it as Site.data (a Promise).
    - Tracks prefers-reduced-motion live (§5) as Site.reduced, and fires
      "site:motion" when it changes.
+   - Header line: marks the section you're reading (aria-current) and fills
+     the line up to its dot.
    - Copy email (§6.1).
    - Scroll reveal fallback (§5): CSS scroll-driven animations where supported,
      IntersectionObserver otherwise. Nothing is hidden without JS.
    - Small DOM helpers (Site.dom) used by tabs.js.
-   The essential content (name, abstract, KPIs, project titles, postcard)
+   The essential content (name, abstract, project titles, postcard)
    is in index.html itself, for SEO and no-JS. */
 (() => {
   const root = document.documentElement;
@@ -99,6 +101,43 @@
     });
     talker.addEventListener('blur', hide);
   });
+
+  /* --- Header line: the dot of the section you're reading fills in ---------- */
+  const nav = document.querySelector('.site-nav');
+  if (nav) {
+    const stops = [...nav.querySelectorAll('a[href^="#"]')];
+    const sections = stops.map((a) => document.getElementById(a.hash.slice(1)));
+    const fill = nav.querySelector('.nav-fill');
+    let here = -1;
+    let frame = 0;
+    const place = () => {
+      const a = stops[here];
+      if (a && fill) fill.style.width = `${a.offsetLeft + a.offsetWidth / 2}px`;
+    };
+    const update = () => {
+      frame = 0;
+      // The section whose top has passed a line a third of the way down the screen;
+      // at the very bottom, the last one (the postcard can't scroll that far up).
+      const line = window.scrollY + window.innerHeight * 0.35;
+      let i = 0;
+      sections.forEach((s, k) => { if (s && s.getBoundingClientRect().top + window.scrollY <= line) i = k; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) i = stops.length - 1;
+      if (i === here) return;
+      here = i;
+      stops.forEach((a, k) => {
+        a.classList.toggle('is-past', k < i);
+        if (k === i) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      place();
+    };
+    window.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', update);
+    // The nav's width moves when the fonts land or the window resizes.
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(nav);
+    else window.addEventListener('resize', place);
+    update();
+  }
 
   /* --- Copy email (§6.1) ------------------------------------------------------ */
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {

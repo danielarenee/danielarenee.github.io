@@ -3,10 +3,12 @@
    ←/→/Home/End, aria-selected and aria-controls; the panel fades up on change.
    Panel ids (side-quests, writing, honors, leadership, lens) work as links:
    #lens selects "Through my lens" and scrolls to it.
-   Through my lens is a slow, endless strip of polaroids: hovering or focusing
-   pauses it; clicking a polaroid stops the strip and lifts that photo (click
-   it again, click elsewhere or press Esc to let it go). Reduced motion: a
-   still strip you can scroll sideways. */
+   Through my lens is a slow, endless strip of polaroids. It drifts on its own,
+   and you can also move it: drag it (or swipe sideways), or use the ← → buttons
+   and arrow keys. A fling keeps going and eases back into the drift. Hovering
+   or focusing stops the drift; clicking a polaroid lifts that photo (click it
+   again, click elsewhere or press Esc to let it go). Reduced motion: no drift,
+   it only moves when you move it. */
 (() => {
   const Site = (window.Site = window.Site || {});
   const host = document.querySelector('[data-beyond]');
@@ -118,9 +120,13 @@
                 loading: 'lazy', decoding: 'async', style: p.focus ? { 'object-position': p.focus } : null
               })),
             el('span', { class: 'polaroid-caption' }, p.caption)));
-        return el('div', { class: 'lens-viewport' },
-          el('ul', { class: 'lens-track', style: { '--lens-n': String(items.length) } },
-            items.map((p) => card(p, false)), items.map((p) => card(p, true))));
+        return el('div', { class: 'lens' },
+          el('div', { class: 'lens-viewport' },
+            el('ul', { class: 'lens-track' },
+              items.map((p) => card(p, false)), items.map((p) => card(p, true)))),
+          el('div', { class: 'lens-controls' },
+            el('button', { class: 'lens-step', type: 'button', 'data-step': '-1', 'aria-label': 'Previous photos' }, '←'),
+            el('button', { class: 'lens-step', type: 'button', 'data-step': '1', 'aria-label': 'Next photos' }, '→')));
       }
     };
 
@@ -176,18 +182,111 @@
     });
     panes.forEach((p) => p.addEventListener('animationend', (e) => { if (e.target === p) p.classList.remove('is-entering'); }));
 
-    /* --- Through my lens: click to stop the strip and lift a polaroid --------- */
+    /* --- Through my lens: a strip that drifts, and moves when you move it ----- */
     const viewport = host.querySelector('.lens-viewport');
     if (viewport) {
+      const track = viewport.querySelector('.lens-track');
+      const DRIFT = 25; // px per second, the old pace
+      let x = 0;        // how far the strip has moved left, wrapped into [0, half)
+      let half = 0;     // width of one set of photos (the track holds two)
+      let vel = 0;      // px per second; eases toward DRIFT (or 0 when stopped)
+      let nudge = 0;    // px still to travel from a ← → press
+      let still = false; // hovered or focused
       let lifted = null;
+      let drag = null;
+      let dragged = false;
+      let raf = 0;
+      let last = 0;
+      let visible = false;
+
+      const measure = () => { half = track.scrollWidth / 2; };
+      const render = () => {
+        if (half > 0) x = ((x % half) + half) % half;
+        track.style.transform = `translate3d(${-x}px, 0, 0)`;
+      };
+      const frame = (t) => {
+        const dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
+        last = t;
+        if (!drag) {
+          const target = Site.reduced || still || lifted ? 0 : DRIFT;
+          vel += (target - vel) * Math.min(1, dt * 2.5);
+          x += vel * dt;
+          if (nudge) {
+            const take = Site.reduced ? nudge : nudge * Math.min(1, dt * 7);
+            x += take;
+            nudge = Math.abs(nudge - take) < 0.5 ? 0 : nudge - take;
+          }
+        }
+        render();
+        const moving = drag || nudge || Math.abs(vel) > 0.5 || !(Site.reduced || still || lifted);
+        raf = visible && moving ? requestAnimationFrame(frame) : 0;
+        if (!raf) last = 0;
+      };
+      const wake = () => { if (visible && !raf) raf = requestAnimationFrame(frame); };
+      measure();
+      render();
+      if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); render(); }).observe(track);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          if (visible) { measure(); wake(); }
+        }).observe(viewport);
+      } else { visible = true; wake(); }
+      window.addEventListener('site:motion', wake);
+
       const drop = () => {
         if (!lifted) return;
         lifted.classList.remove('is-lifted');
         lifted.setAttribute('aria-pressed', 'false');
         lifted = null;
         viewport.classList.remove('is-paused');
+        wake();
       };
+      const step = (dir) => {
+        const item = track.firstElementChild;
+        nudge += dir * (item ? item.offsetWidth : 240);
+        wake();
+      };
+
+      // Drag or swipe sideways; up and down still scrolls the page (touch-action: pan-y).
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.button > 0) return;
+        dragged = false;
+        drag = { id: e.pointerId, x0: e.clientX, start: x, moving: false, lx: e.clientX, lt: e.timeStamp, v: 0 };
+      });
+      viewport.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.x0;
+        if (!drag.moving) {
+          if (Math.abs(dx) < 5) return;
+          drag.moving = true;
+          viewport.setPointerCapture(e.pointerId);
+          viewport.classList.add('is-dragging');
+          drop();
+          nudge = 0;
+          wake();
+        }
+        const dt = Math.max(1, e.timeStamp - drag.lt);
+        drag.v = (-(e.clientX - drag.lx) / dt) * 1000;
+        drag.lx = e.clientX;
+        drag.lt = e.timeStamp;
+        x = drag.start - dx;
+      });
+      const end = (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (drag.moving) {
+          dragged = true;
+          vel = Math.max(-2400, Math.min(2400, drag.v));
+          viewport.classList.remove('is-dragging');
+        }
+        drag = null;
+        wake();
+      };
+      viewport.addEventListener('pointerup', end);
+      viewport.addEventListener('pointercancel', end);
+
       viewport.addEventListener('click', (e) => {
+        if (dragged) { dragged = false; e.preventDefault(); return; }
         const btn = e.target.closest('.polaroid');
         if (!btn) return;
         const real = btn.closest('.lens-item[aria-hidden]') ? null : btn;
@@ -200,6 +299,32 @@
       });
       document.addEventListener('click', (e) => { if (lifted && !viewport.contains(e.target)) drop(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lifted) drop(); });
+
+      // Hover or focus stops the drift; a focused photo is brought into view.
+      viewport.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { still = true; wake(); } });
+      viewport.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !viewport.contains(document.activeElement)) { still = false; wake(); } });
+      viewport.addEventListener('focusin', (e) => {
+        still = true;
+        viewport.scrollLeft = 0;
+        const item = e.target.closest('.lens-item');
+        if (item) {
+          const left = item.offsetLeft - x;
+          if (left < 0 || left + item.offsetWidth > viewport.clientWidth) {
+            nudge = 0;
+            x = item.offsetLeft - (viewport.clientWidth - item.offsetWidth) / 2;
+            render();
+          }
+        }
+        wake();
+      });
+      viewport.addEventListener('focusout', () => { if (!viewport.matches(':hover')) { still = false; wake(); } });
+      viewport.addEventListener('keydown', (e) => {
+        const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        if (!dir) return;
+        e.preventDefault();
+        step(dir);
+      });
+      host.querySelectorAll('.lens-step').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.step))));
     }
 
     // Links to a panel (#lens from the hero footnote, shared URLs).

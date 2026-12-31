@@ -1,6 +1,6 @@
 /* ==========================================================================
    danielarenee.github.io · "Paper" redesign (see DESIGN.md)
-   1 Tokens · 2 Base · 3 Shared bits · 4 Header · 5 Hero + globe · 6 KPIs
+   1 Tokens · 2 Base · 3 Shared bits · 4 Header · 5 Hero + globe
    7 Research rows · 8 Figure sheet · 9 Beyond tabs · 10 Postcard
    11 Demos · 12 Motion · 13 Cursor
    ========================================================================== */
@@ -217,27 +217,62 @@ sup { line-height: 0; }
   white-space: nowrap;
 }
 .brand-version { color: var(--muted-2); font-weight: 400; }
-.site-nav { display: flex; align-items: center; gap: 2px; }
+/* The nav is a line with a dot per section. The line fills up to the section you're
+   reading and that dot fills in (site.js sets aria-current on its link). */
+.site-nav {
+  --dot: 15px;
+  --dot-top: 15px;
+  position: relative;
+  flex: 1;
+  align-self: stretch;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0 14px 0 28px;
+}
+.nav-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--dot-top) + var(--dot) / 2 - .75px);
+  height: 1.5px;
+  background: var(--line-2);
+  pointer-events: none;
+}
+.nav-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); transition: width .45s var(--ease); }
+.reduce-motion .nav-fill { transition: none; }
 .site-nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: .6ch;
-  min-height: var(--tap);
-  padding: 0 11px;
-  border-radius: var(--r-pill);
-  color: var(--ink-2);
-  font: 400 13px/1 var(--mono);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding-top: var(--dot-top);
+  color: var(--muted);
+  font: 400 12.5px/1 var(--mono);
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color .2s ease, color .2s ease;
+  transition: color .2s ease;
 }
-.site-nav a:hover { background: rgba(17, 19, 24, .05); color: var(--ink); }
-.site-nav .sec { color: var(--muted-2); }
-.site-nav .nav-hola { color: var(--accent); font-weight: 500; }
-.site-nav .nav-hola:hover { color: var(--accent); background: rgba(194, 65, 12, .07); }
+.nav-dot {
+  box-sizing: border-box;
+  width: var(--dot);
+  height: var(--dot);
+  border: 1.5px solid var(--muted-2);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.site-nav a:hover, .site-nav a[aria-current] { color: var(--ink); }
+.site-nav a:hover .nav-dot, .site-nav a.is-past .nav-dot { border-color: var(--ink); }
+.site-nav a[aria-current] .nav-dot { border-color: var(--ink); background: var(--ink); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px rgba(17, 19, 24, .16); }
+.site-nav a.nav-hola { color: var(--accent); }
+.site-nav .nav-hola:hover .nav-dot { border-color: var(--accent); }
+.site-nav .nav-hola[aria-current] .nav-dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px rgba(194, 65, 12, .2); }
 /* Daniela's doodle, on its own at the right end of the header. With a mouse it says
    the next line (profile.json → says) on each hover; on touch, on each tap. */
-.site-nav { margin-left: auto; }
 .face {
   position: relative;
   flex: none;
@@ -274,10 +309,11 @@ sup { line-height: 0; }
 @media (max-width: 900px) {
   .brand-version { display: none; }
 }
-/* Narrow screens keep one row: the nav shows the § numbers, words stay for screen readers. */
+/* Narrow screens: only the dots, plus the name of the section you're in. The other
+   names stay for screen readers. */
 @media (max-width: 740px) {
-  .site-nav a { padding: 0 9px; }
-  .site-nav .nav-word {
+  .site-nav { margin: 0 6px 0 16px; }
+  .site-nav a:not([aria-current]) .nav-word {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -286,19 +322,16 @@ sup { line-height: 0; }
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .site-nav .sec { color: var(--ink-2); }
+  .site-nav a:first-of-type .nav-word { justify-self: start; }
+  .site-nav a:last-of-type .nav-word { justify-self: end; }
 }
-/* Phones: the brand already goes back to the top, so §0 steps aside to keep one row. */
 @media (max-width: 440px) {
-  .site-nav a[href="#abstract"] { display: none; }
-  .site-nav a { padding: 0 7px; }
-  .nav-arrow { display: none; }
+  .site-nav { --dot: 13px; --dot-top: 16px; }
 }
 /* The smallest phones (320–370px): a little less air, a slightly smaller handle. */
 @media (max-width: 370px) {
   .header-inner { gap: 8px; }
   .brand { font-size: 13px; }
-  .site-nav a { padding: 0 4px; }
   .face img { width: 30px; height: 30px; }
 }
 
@@ -322,6 +355,7 @@ sup { line-height: 0; }
 .hero h1 { font-size: var(--h1); line-height: 1.02; letter-spacing: -.045em; }
 .hero-text .label { margin-bottom: 12px; }
 .abstract { max-width: 40em; color: var(--ink-2); font-size: clamp(16.5px, 1.25vw, 18px); line-height: 1.6; text-wrap: pretty; }
+.abstract strong { color: var(--ink); font-weight: 600; }
 .abstract + .abstract { margin-top: 10px; }
 .abstract + .label { margin-top: 36px; }
 .fn a { padding: 0 .1em; color: var(--blue); font: 500 .66em/1 var(--sans); text-decoration: none; }
@@ -410,25 +444,6 @@ sup { line-height: 0; }
 }
 .hero-globe figcaption { max-width: 380px; color: var(--muted); font: 400 12px/1.55 var(--mono); text-align: center; }
 .fig-no { color: var(--ink); font-weight: 500; }
-
-/* --- 6 · KPI strip (§4.3) ---------------------------------------------------- */
-.kpis { padding-bottom: clamp(72px, 9vw, 120px); }
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--line);
-}
-.kpi-grid > div { padding: 18px 16px 22px 0; }
-@media (max-width: 899px) {
-  .kpi-grid > div:last-child { grid-column: 1 / -1; }
-}
-@media (min-width: 900px) {
-  .kpi-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-}
-.kpi-grid dt { color: var(--muted-2); font: 500 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.kpi-value { margin-top: 10px; color: var(--ink); font: 600 26px/1.15 var(--sans); letter-spacing: -.025em; }
-.kpi-note { margin-top: 4px; color: var(--muted); font-size: 13px; }
 
 /* --- 7 · §1 Research rows (§4.4) -------------------------------------------- */
 .research { padding-bottom: clamp(80px, 10vw, 128px); }
@@ -727,19 +742,23 @@ sup { line-height: 0; }
 .lead-org { color: var(--muted); font-weight: 400; }
 .lead-timeline p:not([class]) { margin-top: 6px; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
 
-/* Through my lens: an endless, slow strip of polaroids */
+/* Through my lens: an endless, slow strip of polaroids. It drifts on its own (tabs.js
+   moves the track) and you can drag it, swipe it or step it with the ← → buttons. */
 .lens-viewport {
   margin-inline: calc(var(--gutter) * -1);
   padding: 30px 0 34px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
 }
-.lens-track { display: flex; width: max-content; animation: lens-scroll calc(var(--lens-n, 6) * 10s) linear infinite; }
-@keyframes lens-scroll { to { transform: translateX(-50%); } }
-.lens-viewport:hover .lens-track,
-.lens-viewport:focus-within .lens-track,
-.lens-viewport.is-paused .lens-track { animation-play-state: paused; }
+.lens-viewport.is-dragging { cursor: grabbing; }
+.lens-viewport.is-dragging .polaroid { cursor: grabbing; }
+.lens-track { display: flex; width: max-content; will-change: transform; }
+.lens-viewport img { pointer-events: none; -webkit-user-drag: none; }
 .lens-item { flex: none; width: clamp(170px, 18vw, 220px); padding-right: clamp(16px, 2vw, 26px); }
 .lens-item:nth-child(odd) .polaroid { rotate: -1.2deg; }
 .lens-item:nth-child(even) .polaroid { rotate: 1deg; }
@@ -762,11 +781,26 @@ sup { line-height: 0; }
 }
 .lens-viewport.is-paused .polaroid:not(.is-lifted) { opacity: .5; }
 .polaroid.is-lifted { position: relative; z-index: 2; rotate: -2.5deg; transform: translateY(-14px) scale(1.12); box-shadow: var(--shadow); }
-@media (prefers-reduced-motion: reduce) {
-  .lens-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .lens-track { animation: none; padding-inline: var(--gutter); }
-  .lens-item[aria-hidden="true"] { display: none; }
+@media (hover: hover) {
+  .lens-viewport.is-dragging .polaroid:hover { transform: none; box-shadow: none; }
 }
+.lens-controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: -8px; }
+.lens-step {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 16px/1 var(--mono);
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.lens-step:hover { border-color: var(--ink); }
+.lens-step:active { background: var(--paper); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
@@ -925,6 +959,13 @@ sup { line-height: 0; }
 }
 .postcard-doodle.is-saying .doodle-says { opacity: 1; translate: 0 0; transition: opacity .18s ease, translate .2s var(--ease); }
 .reduce-motion .doodle-says { translate: none; }
+/* Phones: a simpler postcard. No Talavera tile or dashed divider; the doodle sits on
+   the right and talks to its left, like on the wide postcard. */
+@media (max-width: 859px) {
+  .postcard .postcard-marks, .postcard .postcard-divider { display: none; }
+  .postcard-doodle { align-self: flex-end; }
+  .doodle-says { left: auto; right: calc(100% + 10px); text-align: right; translate: 4px 0; }
+}
 /* The postcard doodle hops a little each time it says something. */
 @keyframes doodle-hop {
   0% { translate: 0 0; }
