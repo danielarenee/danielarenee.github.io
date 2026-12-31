@@ -6,7 +6,7 @@
     },
     {
       "key": "writing",
-      "label": "Writing & talks"
+      "label": "Writing"
     },
     {
       "key": "honors",
@@ -72,17 +72,122 @@
         "short"
       ],
       "tag": "Hackathon · national 1st place"
+    },
+    {
+      "id": "bioremediation",
+      "title": "Bacterial bioremediation",
+      "tag": "Wet lab · since high school",
+      "short": "Using soil bacteria to break down pollutants: organophosphate insecticides in high school, then p-nitrophenol at UDLAP.",
+      "body": [
+        "What started as my own high school project, using bacteria to clean up agricultural soils, I continued for three years at UDLAP’s Medical Microbiology and Biotechnology Research Laboratory, where we isolated four soil strains that break down p-nitrophenol.",
+        "We presented it at the Atoyac River Rehabilitation Forum (2025) and the 22nd National Conference of Biological Sciences (2026)."
+      ],
+      "viz": "bioremediation",
+      "gallery": {
+        "label": "story & photos",
+        "title": "Bacterial bioremediation",
+        "grid": 6,
+        "items": [
+          {
+            "type": "text",
+            "span": 6,
+            "sections": [
+              {
+                "heading": "How it started",
+                "text": "My interest in biology began at sixteen, when I started my own research project in high school: using bacteria to clean up agricultural soils by breaking down organophosphate insecticides. That work received national awards and admission to international science fairs in Spain (Recerca) and Indonesia (ISIF). I brought it with me to university and continued this line of research at the Medical Microbiology and Biotechnology Research Laboratory at UDLAP during my first three years, spending many hours in the lab every week purely out of love for the work."
+              }
+            ]
+          },
+          {
+            "type": "video",
+            "src": "assets/bioremediation/lab.mp4",
+            "poster": "assets/bioremediation/lab-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Me in high school, in a lab coat, pipetting into a row of capped tubes with soil samples in an orange rack.",
+            "caption": "Me in high school, working on my first bioremediation project.",
+            "span": 4
+          },
+          {
+            "src": "assets/bioremediation/staining.webp",
+            "width": 958,
+            "height": 1115,
+            "alt": "Me in high school, in a lab coat and gloves, rinsing a slide over a beaker stained purple.",
+            "caption": "Gram staining, also back in high school.",
+            "span": 2
+          },
+          {
+            "type": "text",
+            "span": 3,
+            "sections": [
+              {
+                "heading": "The problem",
+                "text": "Para-nitrophenol (p-NP) is a persistent pollutant, harmful to people and to the environment, that ends up in soil and water through pesticides and industrial processes. Some bacteria can break it down, so we went looking for them."
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "span": 3,
+            "sections": [
+              {
+                "heading": "What we did",
+                "text": "With Carlos Aragón and Dr. José Luis Sánchez-Salas (Department of Chemical and Biological Sciences, UDLAP), we collected soil samples and grew them in minimal medium (M9) where p-NP was the only source of carbon and energy, so only the bacteria that could use it survived. We isolated the ones that visibly degraded it, identified them with selective media and Gram staining, and compared the DNA of strains that kept or lost the ability using electrophoresis."
+              }
+            ]
+          },
+          {
+            "src": "assets/bioremediation/soil.webp",
+            "width": 1200,
+            "height": 1200,
+            "alt": "A lab bench with two bowls of soil slurry, a triple beam balance, a pipette and a rack of labeled microtubes.",
+            "caption": "At UDLAP: testing degradation in treated soils.",
+            "span": 2
+          },
+          {
+            "src": "assets/bioremediation/plate.webp",
+            "width": 1200,
+            "height": 1200,
+            "alt": "A Petri dish labeled M9-1 held up to the light, with streaks of small white colonies.",
+            "caption": "At UDLAP: isolating strains on M9 minimal medium.",
+            "span": 2
+          },
+          {
+            "src": "assets/bioremediation/tubes.webp",
+            "width": 1200,
+            "height": 1200,
+            "alt": "A hand holding four culture tubes: two bright yellow and two clear.",
+            "caption": "p-Nitrophenol is naturally yellow, so the clear tubes are the ones where the bacteria already broke it down.",
+            "span": 2
+          },
+          {
+            "type": "text",
+            "span": 4,
+            "sections": [
+              {
+                "heading": "What we found",
+                "text": "Four strains degraded p-NP within 48 to 72 hours (preliminary IDs: Rothia mucilaginosa, Micrococcus sp., Arthrobacter sp. and Actinomyces sp.). The gene behind it seems to live on a plasmid that the bacteria drop when other carbon sources are around, so it could be isolated and improved to clean up soil and water."
+              },
+              {
+                "heading": "Where we presented it",
+                "text": "At the Atoyac River Rehabilitation Forum (2025) and the 22nd National Conference of Biological Sciences (2026)."
+              }
+            ]
+          },
+          {
+            "src": "assets/bioremediation/poster.webp",
+            "width": 1333,
+            "height": 2000,
+            "full": true,
+            "alt": "Our poster, in Spanish: Aislamiento de bacterias capaces de degradar p-nitrofenol, with the abstract, methods, micrographs of the four strains and conclusions.",
+            "caption": "Our poster (in Spanish).",
+            "span": 2
+          }
+        ]
+      }
     }
   ],
   "writing": [
-    {
-      "kind": "poster",
-      "chip": "Poster",
-      "title": "Bacterial Bioremediation of Para-Nitrophenol",
-      "gist": "Using bacteria to break down para-nitrophenol, a toxic industrial pollutant.",
-      "meta": "Presented at the Atoyac River Rehabilitation Forum (2025) and the 22nd National Conference of Biological Sciences (2026).",
-      "date": "2025–2026"
-    },
     {
       "kind": "article",
       "chip": "Newspaper article",
@@ -301,6 +406,6 @@
     "lens.6.caption"
   ],
   "intros": {
-    "sideQuests": "Side quests are things I build for fun, for people, or for a hackathon."
+    "sideQuests": "Side quests are things I do for fun, for people, or for a hackathon."
   }
 }

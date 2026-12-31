@@ -56,6 +56,7 @@
 [data-project="fig-4"] { --c: var(--pomdp); --tint: var(--pomdp-tint); }
 [data-project="fig-5"] { --c: var(--atoyac); --tint: var(--atoyac-tint); }
 [data-project="colorscore"] { --c: var(--colorscore); --tint: var(--colorscore-tint); }
+[data-project="bioremediation"] { --c: #4D7C0F; --tint: #F2F6EA; }
 [data-project="fig-6"] { --c: var(--accent); --tint: #FBF3EE; }
 
 /* --- 2 · Base ------------------------------------------------------------ */
@@ -324,7 +325,7 @@ sup { line-height: 0; }
 }
 .face.is-saying .face-says { opacity: 1; translate: 0 0; transition: opacity .18s ease, translate .2s var(--ease); }
 .reduce-motion .face-says { translate: none; }
-/* When the email is copied, the header doodle talks to its right (if there's room). */
+/* The header doodle talks to its right when there's room (otherwise below). */
 .face.says-right .face-says { top: 50%; right: auto; left: calc(100% + 2px); translate: -4px -50%; }
 .face.says-right.is-saying .face-says, .reduce-motion .face.says-right .face-says { translate: 0 -50%; }
 @media (max-width: 900px) {
@@ -716,6 +717,7 @@ sup { line-height: 0; }
   .quest-art--open:hover .art { transform: scale(1.02); }
 }
 .reduce-motion .quest-art--open .art { transition: none; transform: none; }
+
 .link-btn { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; cursor: pointer; }
 .link-btn:hover { text-decoration-thickness: 2px; }
 
@@ -740,7 +742,65 @@ html.viewer-open { overflow: hidden; }
   .viewer-items { grid-template-columns: 1fr 1fr; }
   .viewer-item--wide { grid-column: 1 / -1; }
 }
-.viewer-item img { display: block; width: 100%; height: auto; border-radius: 10px; background: #F5F5F7; }
+.viewer-item img, .viewer-item video { display: block; width: 100%; height: auto; border-radius: 10px; background: #F5F5F7; }
+@media (min-width: 700px) {
+  .viewer-item--span2 { grid-column: 1 / -1; }
+  /* Story + photos (grid: 6): text and wide clips take the whole row on tablets. */
+  .viewer-items--6 .viewer-text, .viewer-items--6 .span-4, .viewer-items--6 .span-6 { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .viewer-items--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .viewer-items--6 > .span-2 { grid-column: span 2; }
+  .viewer-items--6 > .span-3 { grid-column: span 3; }
+  .viewer-items--6 > .span-4 { grid-column: span 4; }
+  .viewer-items--6 > .span-6 { grid-column: 1 / -1; }
+}
+.viewer-text { display: grid; align-content: start; gap: 26px; padding: 6px 0 0; }
+.viewer-text.span-6 { max-width: 68ch; }
+.viewer-text p { margin-top: 8px; color: var(--ink-2); font-size: clamp(17px, 1.3vw, 18.5px); line-height: 1.62; text-wrap: pretty; }
+.viewer-items--6 { row-gap: 32px; column-gap: 20px; padding: clamp(18px, 3.2vw, 36px); }
+/* A story with photos reads like an article: narrower than the slide viewer. */
+.viewer--story { width: min(1000px, calc(100vw - 24px)); }
+.viewer--story .viewer-h { font-size: 12.5px; }
+
+/* Pictures zoom in: a button around each one. */
+.viewer-zoom { display: block; width: 100%; padding: 0; border: 0; border-radius: 10px; background: none; cursor: zoom-in; }
+.viewer-zoom:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.viewer-full-btn { padding: 0; border: 0; background: none; color: var(--ink); cursor: zoom-in; }
+.viewer-full-btn .viewer-full { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+
+/* The zoom view: the whole screen, dark; real size on click. */
+.zoomer {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: rgba(17, 19, 24, .94); color: #fff; overflow: hidden;
+}
+.zoomer::backdrop { background: transparent; }
+.zoomer-stage { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; }
+.zoomer-stage img { display: block; width: auto; height: auto; max-width: calc(100vw - 32px); max-height: calc(100dvh - 96px); border-radius: 6px; cursor: zoom-in; }
+.zoomer.is-actual .zoomer-stage { display: block; }
+.zoomer.is-actual .zoomer-stage img { max-width: none; max-height: none; margin: 48px auto; border-radius: 0; cursor: zoom-out; }
+.zoomer-close {
+  position: fixed; top: 14px; right: 14px; display: grid; place-items: center; width: 42px; height: 42px;
+  padding: 0; border: 0; border-radius: 999px; background: #fff; color: var(--ink); font: 400 26px/1 var(--sans); cursor: pointer;
+}
+.zoomer-close:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.zoomer-hint {
+  position: fixed; bottom: 16px; left: 50%; translate: -50% 0; padding: 6px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .14); color: #fff; font: 500 12px/1.4 var(--mono); pointer-events: none;
+}
+@media (min-width: 1000px) {
+  .viewer-items--3 { grid-template-columns: repeat(3, 1fr); }
+  .viewer-items--3 .viewer-item--span2 { grid-column: span 2; }
+}
+.viewer-story { display: grid; gap: 22px 44px; max-width: 70ch; padding: clamp(18px, 3vw, 32px) clamp(12px, 2.4vw, 24px) 4px; }
+@media (min-width: 1000px) {
+  .viewer-story { grid-template-columns: 1fr 1fr; max-width: none; }
+  .viewer-story > :first-child:not(:last-child) { grid-column: 1 / -1; max-width: 80ch; }
+}
+.viewer-h { color: var(--muted-2); font: 500 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.viewer-story p { margin-top: 8px; color: var(--ink-2); font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+.title-btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.title-btn:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .viewer-item figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
 .viewer-full { color: var(--ink); font: 500 13px/1.6 var(--mono); }
 @media (prefers-reduced-motion: no-preference) {
@@ -1022,6 +1082,10 @@ html.viewer-open { overflow: hidden; }
 /* Happy (email copied): eyes closed for a moment, then open again while it talks. */
 .postcard-doodle.is-saying.is-awake .doodle-closed { visibility: hidden; }
 .postcard-doodle.is-saying.is-awake .doodle-open { visibility: visible; }
+.postcard-doodle .doodle-blush { position: absolute; top: 0; left: 0; visibility: hidden; }
+/* "my email is blushing": her blushing drawing the whole time. */
+.postcard-doodle.is-saying.is-blush .doodle-open, .postcard-doodle.is-saying.is-blush .doodle-closed { visibility: hidden; }
+.postcard-doodle.is-blush .doodle-blush { visibility: visible; }
 .doodle-says {
   position: absolute;
   top: 26%;

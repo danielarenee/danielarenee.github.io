@@ -21,6 +21,27 @@
   const tri = (x, y) => `M${x} ${y - 11}L${x + 10} ${y + 7}H${x - 10}Z`;
   const BLUE = [[132, 112], [150, 194], [196, 142], [212, 210], [176, 88]];
   const YELLOW = [[270, 122], [302, 180], [328, 102], [352, 206], [284, 226]];
+  // Bioremediation side quest, drawn like the §1 figures (thin lines in the
+  // project color, soft fills, one accent): a plate with streaked colonies, one
+  // of them the strain that works, and culture tubes going from yellow
+  // (p-nitrophenol) to clear (broken down). No labels.
+  const BIO_DOTS = [[128, 182, 4], [146, 196, 3], [168, 186, 4.5], [124, 204, 3], [150, 214, 4], [176, 208, 3], [202, 198, 3.5], [138, 228, 3], [188, 228, 3.5]];
+  const bioTube = (x, fill) => `
+        <path d="M${x - 11} 146V218a11 11 0 0 0 22 0V146Z" fill="${fill}"/>
+        <path d="M${x - 11} 72V218a11 11 0 0 0 22 0V72M${x - 14} 72H${x + 14}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
+  const BIO_ART = `
+    <svg class="art" viewBox="0 0 480 300" aria-hidden="true" focusable="false">
+      <circle cx="165" cy="152" r="94" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-width="2"/>
+      <circle cx="165" cy="152" r="84" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="1.2" stroke-opacity=".45"/>
+      <path d="M104 116q16-10 32 0t32 0t32 0t20-4M98 138q16-10 32 0t32 0t32 0t30 0M106 160q16-10 32 0t32 0t32 0t20-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+      <g fill="currentColor">${BIO_DOTS.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+      <circle cx="196" cy="174" r="11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <circle class="art-accent" cx="196" cy="174" r="5.5"/>
+      <g>${bioTube(300, 'rgba(227, 181, 5, .55)')}${bioTube(336, 'rgba(227, 181, 5, .55)')}
+        <path d="M359 182h26m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        ${bioTube(408, 'rgba(77, 124, 15, .08)')}${bioTube(444, 'rgba(77, 124, 15, .08)')}
+      </g>
+    </svg>`;
   const COLORSCORE_ART = `
     <svg class="art art--device" viewBox="0 0 480 300" aria-hidden="true" focusable="false">
       <defs>
@@ -70,28 +91,91 @@
        photos or a video) large in a modal <dialog>. Esc, the × or a click
        outside closes it, and focus goes back to what opened it. */
     let viewer = null;
+    // A button that opens a gallery: its label + " →", or the given text.
+    const galleryButton = (g, cls, text) => {
+      const b = el('button', { class: cls, type: 'button', 'aria-haspopup': 'dialog' }, text || g.label, text ? null : el('span', { 'aria-hidden': 'true' }, ' →'));
+      b.addEventListener('click', () => openGallery(g, b));
+      return b;
+    };
     let opener = null;
+
+    /* Zoom: a photo or the poster opens on its own, filling the screen; a click
+       toggles between the whole picture and its real size (scroll or drag to
+       move around, centered on where you clicked). Esc closes only the zoom. */
+    let zoomer = null;
+    let zoomOpener = null;
+    const openZoom = (it, from) => {
+      if (!zoomer) {
+        zoomer = el('dialog', { class: 'zoomer' });
+        zoomer.addEventListener('click', (e) => { if (e.target === zoomer || e.target.classList.contains('zoomer-stage')) zoomer.close(); });
+        zoomer.addEventListener('close', () => { if (zoomOpener && zoomOpener.isConnected) zoomOpener.focus(); });
+        document.body.append(zoomer);
+      }
+      zoomOpener = from;
+      const img = el('img', { src: it.src, alt: it.alt || '', width: it.width, height: it.height });
+      const stage = el('div', { class: 'zoomer-stage' }, img);
+      const hint = el('p', { class: 'zoomer-hint', 'aria-live': 'polite' }, 'click to zoom in');
+      const close = el('button', { class: 'zoomer-close', type: 'button', 'aria-label': 'Close' }, el('span', { 'aria-hidden': 'true' }, '×'));
+      close.addEventListener('click', () => zoomer.close());
+      img.addEventListener('click', (e) => {
+        const r = img.getBoundingClientRect();
+        const fx = (e.clientX - r.left) / r.width;
+        const fy = (e.clientY - r.top) / r.height;
+        const big = zoomer.classList.toggle('is-actual');
+        hint.textContent = big ? 'click to zoom out' : 'click to zoom in';
+        if (big) {
+          stage.scrollLeft = img.offsetLeft + fx * img.offsetWidth - e.clientX;
+          stage.scrollTop = img.offsetTop + fy * img.offsetHeight - e.clientY;
+        }
+      });
+      zoomer.classList.remove('is-actual');
+      zoomer.setAttribute('aria-label', it.caption || it.alt || 'Zoomed image');
+      zoomer.replaceChildren(stage, close, hint);
+      zoomer.showModal();
+      close.focus();
+    };
+    // Wraps a picture (or a label) in a button that zooms into the item.
+    const zoomable = (it, child, cls = 'viewer-zoom') => {
+      const b = el('button', { class: cls, type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `Zoom in: ${it.caption || it.alt || 'image'}` }, child);
+      b.addEventListener('click', () => openZoom(it, b));
+      return b;
+    };
+
     const closeGallery = () => viewer && viewer.open && viewer.close();
     const openGallery = (g, from) => {
       if (!viewer) {
         viewer = el('dialog', { class: 'viewer' });
         viewer.addEventListener('click', (e) => { if (e.target === viewer) closeGallery(); });
         viewer.addEventListener('close', () => {
+          viewer.querySelectorAll('video').forEach((v) => v.pause());
           document.documentElement.classList.remove('viewer-open');
           if (opener && opener.isConnected) opener.focus();
         });
         document.body.append(viewer);
       }
       opener = from;
+      viewer.querySelectorAll('video').forEach((v) => v.pause());
       const close = el('button', { class: 'sheet-close viewer-close', type: 'button', 'aria-label': 'Close' }, el('span', { 'aria-hidden': 'true' }, '×'));
       close.addEventListener('click', closeGallery);
       viewer.setAttribute('aria-label', g.title || g.label);
+      viewer.classList.toggle('viewer--story', g.grid === 6);
       viewer.replaceChildren(
         el('div', { class: 'viewer-bar' }, el('p', { class: 'viewer-title' }, g.title || g.label), close),
-        el('div', { class: 'viewer-items' }, g.items.map((it, i) => el('figure', { class: it.wide ? 'viewer-item viewer-item--wide' : 'viewer-item' },
-          el('img', { src: it.src, alt: it.alt || '', width: it.width, height: it.height, decoding: 'async', loading: i ? 'lazy' : null }),
+        // (replaceChildren is native: it would print a null, so no story → nothing at all)
+        ...(g.story ? [el('div', { class: 'viewer-story' }, g.story.map((s) => el('section', {},
+          el('h3', { class: 'viewer-h' }, s.heading), paras(s.text))))] : []),
+        el('div', { class: g.grid === 6 ? 'viewer-items viewer-items--6' : g.columns === 3 ? 'viewer-items viewer-items--3' : 'viewer-items' }, g.items.map((it, i) => it.type === 'text'
+          // A piece of the story between the photos (grid: 6 → spans of a 6-column row).
+          ? el('div', { class: `viewer-text span-${it.span || 6}` }, it.sections.map((s) => el('section', {},
+            el('h3', { class: 'viewer-h' }, s.heading), paras(s.text))))
+          : el('figure', { class: `${it.wide ? 'viewer-item viewer-item--wide' : it.span === 2 && g.grid !== 6 ? 'viewer-item viewer-item--span2' : 'viewer-item'}${g.grid === 6 ? ` span-${it.span || 2}` : ''}` },
+          it.type === 'video'
+            // Silent clip: plays on a loop, but only by itself without reduced motion.
+            ? el('video', { src: it.src, poster: it.poster, width: it.width, height: it.height, 'aria-label': it.alt, controls: true, muted: true, loop: true, playsinline: true, preload: 'metadata', autoplay: !Site.reduced })
+            : zoomable(it, el('img', { src: it.src, alt: it.alt || '', width: it.width, height: it.height, decoding: 'async', loading: i ? 'lazy' : null })),
           (it.caption || it.full) && el('figcaption', {}, it.caption,
-            it.full && el('a', { href: it.src, target: '_blank', rel: 'noreferrer', class: 'viewer-full' }, 'full size', el('span', { 'aria-hidden': 'true' }, ' ↗')))))));
+            it.full && zoomable(it, el('span', { class: 'viewer-full' }, 'zoom in', el('span', { 'aria-hidden': 'true' }, ' +')), 'viewer-full-btn'))))));
+      viewer.querySelectorAll('video').forEach((v) => { v.muted = true; });
       document.documentElement.classList.add('viewer-open');
       viewer.showModal();
       close.focus();
@@ -106,6 +190,7 @@
             ? el('button', { class: 'quest-art quest-art--open', type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `See the ${g.label}` })
             : el('div', { class: 'quest-art', 'aria-hidden': 'true' });
           if (q.viz === 'colorscore') art.innerHTML = COLORSCORE_ART;
+          if (q.viz === 'bioremediation') art.innerHTML = BIO_ART;
           if (g) {
             art.append(el('span', { class: 'quest-art-hint', 'aria-hidden': 'true' }, `see the ${g.label} →`));
             art.addEventListener('click', () => openGallery(g, art));
@@ -126,14 +211,17 @@
               links));
         })),
 
-      writing: (items) => el('ul', { class: 'writing-list' }, items.map((w) => el('li', {},
+      writing: (items) => el('ul', { class: 'writing-list' }, items.map((w) => (typeof w.gallery === 'string'
+        ? { ...w, gallery: ((beyond.sideQuests || []).find((q) => q.id === w.gallery) || {}).gallery }
+        : w)).map((w) => el('li', {},
         el('div', { class: 'writing-side' },
           el('span', { class: 'format' }, w.chip),
           el('span', { class: 'item-when' }, w.date)),
         el('div', { class: 'writing-main' },
-          el('h3', { class: 'item-title', lang: w.lang }, w.href ? link({ label: w.title, href: w.href }) : w.title),
+          el('h3', { class: 'item-title', lang: w.lang }, w.gallery ? galleryButton(w.gallery, 'title-btn', w.title) : w.href ? link({ label: w.title, href: w.href }) : w.title),
           w.gist && el('p', {}, w.gist),
-          w.meta && el('p', { class: 'item-where' }, w.meta))))),
+          w.meta && el('p', { class: 'item-where' }, w.meta),
+          w.gallery && el('p', { class: 'item-links' }, galleryButton(w.gallery, 'link-btn')))))),
 
       honors: (items) => el('ol', { class: 'honors-list' }, items.map((h) => el('li', {},
         el('p', { class: 'honor-year' }, isTodo(h.year) ? '' : h.year),
