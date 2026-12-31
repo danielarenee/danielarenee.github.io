@@ -56,7 +56,7 @@
     "date": "2026",
     "venue": "XIV Conference of the Mexican Society for Operations Research (Universidad de Monterrey, 7–9 October 2026)",
     "short": "Turning a detailed road graph of Mexico into a clean network of which cities connect to which.",
-    "question": "How can large transport networks be represented efficiently?",
+    "question": "How do you turn a country’s road map into a network of cities?",
     "did": "Designed an algorithm to build inter-city connectivity networks from detailed road graphs. The approach combines network contraction with multi-source Dijkstra and is applied to Mexico’s national road network. We presented it at the XIV Conference of the Mexican Society for Operations Research (Universidad de Monterrey, 7–9 October 2026), and we’re now working on the manuscript.",
     "methods": [
       "Graph algorithms",
