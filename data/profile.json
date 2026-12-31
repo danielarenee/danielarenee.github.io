@@ -163,7 +163,7 @@
     { "text": "你好", "lang": "zh" },
     { "text": "olá", "lang": "pt" }
   ],
-  "copySays": ["yay!", "talk soon!"],
+  "copySays": ["talk soon!"],
   "copySaysAgain": ["copied it again?", "it’s the same email, I promise", "are you collecting them?", "ok, you definitely have it now", "my email is blushing", "now paste it and hit send :)"],
   "postcardSays": ["happy to talk!", "hi you", "bonjour!", "on peut parler en français", "también en español", "we can talk about science", "we can also talk about art", "or coffee", "I love coffee", "are you still here?", "wow...", "idk what to say anymore"]
 }
