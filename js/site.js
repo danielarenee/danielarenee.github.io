@@ -75,7 +75,10 @@
     const hide = () => { clearTimeout(timer); talker.classList.remove('is-saying'); };
     const say = (autoHide) => {
       if (!lines.length) return;
-      out.textContent = lines[next % lines.length];
+      // A line is a string, or { text, lang } when it isn't English.
+      const line = lines[next % lines.length];
+      out.textContent = typeof line === 'string' ? line : line.text;
+      if (line && line.lang) out.lang = line.lang; else out.removeAttribute('lang');
       next += 1;
       talker.classList.add('is-saying');
       // A little hop with each new line (restarted every time; CSS decides who hops).
