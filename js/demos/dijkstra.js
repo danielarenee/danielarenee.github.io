@@ -11,6 +11,7 @@
 */
 (() => {
   const Demos = (window.Demos = window.Demos || {});
+  const tr = (en, es) => (window.Site && window.Site.t ? window.Site.t(en, es) : en);
   const ns = 'http://www.w3.org/2000/svg';
   const pop = 'cubic-bezier(.3,1.6,.5,1)';
 
@@ -27,7 +28,9 @@
     ['Durango', 237.3, 183.6], ['Zacatecas', 275.5, 208.6], ['Campeche', 496.5, 267], ['Chetumal', 537.4, 294]
   ];
   const START = [338.8, 275.4]; // Mexico City
-  const NOTE = 'Click a city on the map to see the shortest paths from it. Illustrative network, not the model from the talk.';
+  const NOTE = tr('Click a city on the map to see the shortest paths from it. Illustrative network, not the model from the talk.', 'Haz clic en una ciudad del mapa para ver los caminos más cortos desde ahí. Red ilustrativa, no es el modelo de la ponencia.');
+  // City names on screen (the data keeps the English one for Mexico City).
+  const shownName = (n) => (n === 'Mexico City' ? tr('Mexico City', 'Ciudad de México') : n);
 
   const key = (x, y) => `${+x},${+y}`;
   const make = (tag, attrs) => {
@@ -79,7 +82,7 @@
       const wrap = document.createElement('div');
       wrap.className = 'netdemo';
       const map = interactive
-        ? make('svg', { class: 'netdemo-map', viewBox: '0 0 576 382', role: 'group', 'aria-label': 'Illustrative road network between 28 Mexican cities. Choose a city to draw the shortest paths from it.' })
+        ? make('svg', { class: 'netdemo-map', viewBox: '0 0 576 382', role: 'group', 'aria-label': tr('Illustrative road network between 28 Mexican cities. Choose a city to draw the shortest paths from it.', 'Red carretera ilustrativa entre 28 ciudades de México. Elige una ciudad para dibujar los caminos más cortos desde ahí.') })
         : make('svg', { class: 'netdemo-map art', viewBox: '0 0 576 382', 'aria-hidden': 'true', focusable: 'false' });
       map.appendChild(make('path', { d: OUTLINE, fill: 'currentColor', 'fill-opacity': '.07', stroke: 'currentColor', 'stroke-width': '3.4', 'stroke-linejoin': 'round' }));
       const edges = make('path', { class: 'mx-edges', d: EDGES, fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', opacity: '.7' });
@@ -89,7 +92,7 @@
       const nodeGroup = make('g', { class: 'mx-nodes', fill: 'currentColor' });
       // Each city is a keyboard stop: Tab moves between cities, Enter or Space draws its paths.
       const nodes = CITIES.map(([name, x, y]) => make('circle', interactive
-        ? { cx: x, cy: y, r: key(x, y) === key(...START) ? '7' : '5', tabindex: '0', role: 'button', 'aria-label': `Shortest paths from ${name}` }
+        ? { cx: x, cy: y, r: key(x, y) === key(...START) ? '7' : '5', tabindex: '0', role: 'button', 'aria-label': `${tr('Shortest paths from', 'Caminos más cortos desde')} ${shownName(name)}` }
         : { cx: x, cy: y, r: key(x, y) === key(...START) ? '7' : '5' }));
       nodeGroup.append(...nodes);
       map.appendChild(nodeGroup);
@@ -118,7 +121,7 @@
         const shown = k || current;
         if (!shown) { label.textContent = ''; return; }
         const [x, y] = pos.get(shown);
-        label.textContent = names.get(shown) || '';
+        label.textContent = shownName(names.get(shown) || '');
         label.setAttribute('x', Math.min(Math.max(x, 70), 506));
         label.setAttribute('y', y < 44 ? y + 36 : y - 18);
       };

@@ -4,22 +4,49 @@
     "fig": 2,
     "file": "fig-2_kaust.pdf",
     "where": "KAUST",
-    "status": "Preprint · under review",
+    "status": {
+      "en": "Preprint · under review",
+      "es": "Preprint · en revisión"
+    },
     "color": "#0F766E",
     "tint": "#EAF4F2",
     "viz": "sirc",
     "demo": "sirc",
-    "title": "Compartmental models with infection-driven immune escape",
+    "title": {
+      "en": "Compartmental models with infection-driven immune escape",
+      "es": "Modelos compartimentales con escape inmune impulsado por la infección"
+    },
     "fullTitle": "Compartmental Epidemiological Models with Infection-Driven Immune Escape",
     "date": "2026",
-    "venue": "Submitted to the Journal of Mathematical Biology",
-    "short": "What happens to an epidemic when infection itself drives the mutations that let a pathogen escape immunity?",
-    "question": "How do infection and immunity shape epidemic dynamics?",
-    "did": "During my summer research internship at KAUST (May–August 2026), supervised by Prof. David Ketcheson in the Numerical Mathematics group, I developed SIRCm, a compartmental epidemiological model extending the SIRC framework in which the rate of immune escape is driven by current infection levels rather than fixed exogenously. The coauthored study compares prevalence-driven and transmission-driven feedback variants and analyzes when endemic equilibria lose stability, even without seasonal forcing.",
+    "venue": {
+      "en": "Submitted to the Journal of Mathematical Biology",
+      "es": "Enviado al Journal of Mathematical Biology"
+    },
+    "short": {
+      "en": "What happens to an epidemic when infection itself drives the mutations that let a pathogen escape immunity?",
+      "es": "¿Qué le pasa a una epidemia cuando la propia infección provoca las mutaciones que le permiten a un patógeno escapar de la inmunidad?"
+    },
+    "question": {
+      "en": "How do infection and immunity shape epidemic dynamics?",
+      "es": "¿Cómo moldean la infección y la inmunidad la dinámica de una epidemia?"
+    },
+    "did": {
+      "en": "During my summer research internship at KAUST (May–August 2026), supervised by Prof. David Ketcheson in the Numerical Mathematics group, I developed SIRCm, a compartmental epidemiological model extending the SIRC framework in which the rate of immune escape is driven by current infection levels rather than fixed exogenously. The coauthored study compares prevalence-driven and transmission-driven feedback variants and analyzes when endemic equilibria lose stability, even without seasonal forcing.",
+      "es": "Durante mi estancia de investigación de verano en KAUST (mayo–agosto 2026), supervisada por el Prof. David Ketcheson en el grupo de Matemáticas Numéricas, desarrollé SIRCm, un modelo epidemiológico compartimental que extiende el marco SIRC y en el que la tasa de escape inmune depende del nivel actual de infección en lugar de estar fijada de forma exógena. El estudio, en coautoría, compara variantes de retroalimentación impulsadas por la prevalencia y por la transmisión, y analiza cuándo los equilibrios endémicos pierden estabilidad, incluso sin forzamiento estacional."
+    },
     "methods": [
-      "Compartmental models",
-      "Dynamical systems",
-      "Immune escape"
+      {
+        "en": "Compartmental models",
+        "es": "Modelos compartimentales"
+      },
+      {
+        "en": "Dynamical systems",
+        "es": "Sistemas dinámicos"
+      },
+      {
+        "en": "Immune escape",
+        "es": "Escape inmune"
+      }
     ],
     "links": [
       {
@@ -27,11 +54,17 @@
         "href": "https://arxiv.org/abs/2610.01111"
       },
       {
-        "label": "model code",
+        "label": {
+          "en": "model code",
+          "es": "código del modelo"
+        },
         "href": "https://github.com/danielarenee/infection-modeling-with-mutation"
       },
       {
-        "label": "cite",
+        "label": {
+          "en": "cite",
+          "es": "citar"
+        },
         "action": "bibtex"
       }
     ],
@@ -47,30 +80,66 @@
     "fig": 3,
     "file": "fig-3_udlap-uacm.pdf",
     "where": "UDLAP & UACM",
-    "status": "Presented Oct 2026 · manuscript in preparation",
+    "status": {
+      "en": "Presented Oct 2026 · manuscript in preparation",
+      "es": "Presentado en oct 2026 · manuscrito en preparación"
+    },
     "color": "#1E3A8A",
     "tint": "#EEF1F8",
     "viz": "roads",
-    "title": "Constructing inter-city road connectivity networks",
+    "title": {
+      "en": "Constructing inter-city road connectivity networks",
+      "es": "Construcción de redes de conectividad carretera entre ciudades"
+    },
     "fullTitle": "An Algorithm for Constructing Inter-City Road Connectivity Networks",
     "date": "2026",
-    "venue": "XIV Conference of the Mexican Society for Operations Research (Universidad de Monterrey, 7–9 October 2026)",
-    "short": "Turning a detailed road graph of Mexico into a clean network of which cities connect to which.",
-    "question": "How do you turn a country’s road map into a network of cities?",
-    "did": "Designed an algorithm to build inter-city connectivity networks from detailed road graphs. The approach combines network contraction with multi-source Dijkstra and is applied to Mexico’s national road network. We presented it at the XIV Conference of the Mexican Society for Operations Research (Universidad de Monterrey, 7–9 October 2026), and we’re now working on the manuscript.",
+    "venue": {
+      "en": "XIV Conference of the Mexican Society for Operations Research (Universidad de Monterrey, 7–9 October 2026)",
+      "es": "XIV Congreso de la Sociedad Mexicana de Investigación de Operaciones (Universidad de Monterrey, 7–9 de octubre de 2026)"
+    },
+    "short": {
+      "en": "Turning a detailed road graph of Mexico into a clean network of which cities connect to which.",
+      "es": "Convertir un grafo detallado de las carreteras de México en una red clara de qué ciudades se conectan con cuáles."
+    },
+    "question": {
+      "en": "How do you turn a country’s road map into a network of cities?",
+      "es": "¿Cómo conviertes el mapa de carreteras de un país en una red de ciudades?"
+    },
+    "did": {
+      "en": "Designed an algorithm to build inter-city connectivity networks from detailed road graphs. The approach combines network contraction with multi-source Dijkstra and is applied to Mexico’s national road network. We presented it at the XIV Conference of the Mexican Society for Operations Research (Universidad de Monterrey, 7–9 October 2026), and we’re now working on the manuscript.",
+      "es": "Diseñé un algoritmo para construir redes de conectividad entre ciudades a partir de grafos detallados de carreteras. El método combina contracción de redes con Dijkstra de múltiples fuentes y se aplica a la red carretera nacional de México. Lo presentamos en el XIV Congreso de la Sociedad Mexicana de Investigación de Operaciones (Universidad de Monterrey, 7–9 de octubre de 2026), y ahora estamos trabajando en el manuscrito."
+    },
     "methods": [
-      "Graph algorithms",
-      "Network contraction",
-      "Multi-source Dijkstra"
+      {
+        "en": "Graph algorithms",
+        "es": "Algoritmos de grafos"
+      },
+      {
+        "en": "Network contraction",
+        "es": "Contracción de redes"
+      },
+      {
+        "en": "Multi-source Dijkstra",
+        "es": "Dijkstra de múltiples fuentes"
+      }
     ],
-    "demoNote": "Click a city on the map to see the shortest paths from it. Illustrative network, not the model from the talk.",
+    "demoNote": {
+      "en": "Click a city on the map to see the shortest paths from it. Illustrative network, not the model from the talk.",
+      "es": "Haz clic en una ciudad del mapa para ver los caminos más cortos desde ahí. Red ilustrativa, no es el modelo de la ponencia."
+    },
     "links": [
       {
-        "label": "code",
+        "label": {
+          "en": "code",
+          "es": "código"
+        },
         "href": "https://github.com/danielarenee/Network-Analysis-of-Mexican-Road-System"
       },
       {
-        "label": "slides",
+        "label": {
+          "en": "slides",
+          "es": "diapositivas"
+        },
         "href": "https://drive.google.com/file/d/1IFfpKJDc5H90REQ1ubj3TmydcHsMudCI/view?usp=sharing"
       }
     ],
@@ -85,71 +154,143 @@
     "fig": 4,
     "file": "fig-4_udlap.pdf",
     "where": "UDLAP",
-    "status": "Honors thesis · ongoing",
+    "status": {
+      "en": "Honors thesis · ongoing",
+      "es": "Tesis de honores · en curso"
+    },
     "color": "#6D28D9",
     "tint": "#F3EFFC",
     "viz": "pomdp",
-    "title": "Optimal pollution control with POMDPs",
+    "title": {
+      "en": "Optimal pollution control with POMDPs",
+      "es": "Control óptimo de la contaminación con POMDPs"
+    },
     "fullTitle": "Optimal control of environmental pollution via partially observable Markov decision processes",
-    "date": "Feb 2026–present",
-    "short": "Deciding how to control pollution when you never fully observe the system you are controlling.",
-    "question": "How should we act on pollution under uncertainty?",
-    "did": "Developing a partially observable Markov decision process (POMDP) to control pollution in environmental systems where the true pollution level can’t be measured directly. Dynamic programming is used to simulate policies that decide how to act based on noisy measurements.",
+    "date": {
+      "en": "Feb 2026–present",
+      "es": "feb 2026–presente"
+    },
+    "short": {
+      "en": "Deciding how to control pollution when you never fully observe the system you are controlling.",
+      "es": "Decidir cómo controlar la contaminación cuando nunca observas por completo el sistema que estás controlando."
+    },
+    "question": {
+      "en": "How should we act on pollution under uncertainty?",
+      "es": "¿Cómo debemos actuar contra la contaminación bajo incertidumbre?"
+    },
+    "did": {
+      "en": "Developing a partially observable Markov decision process (POMDP) to control pollution in environmental systems where the true pollution level can’t be measured directly. Dynamic programming is used to simulate policies that decide how to act based on noisy measurements.",
+      "es": "Estoy desarrollando un proceso de decisión de Markov parcialmente observable (POMDP) para controlar la contaminación en sistemas ambientales donde el nivel real de contaminación no se puede medir directamente. Uso programación dinámica para simular políticas que deciden cómo actuar a partir de mediciones con ruido."
+    },
     "methods": [
       "POMDP",
-      "Dynamic programming",
-      "Optimal control"
+      {
+        "en": "Dynamic programming",
+        "es": "Programación dinámica"
+      },
+      {
+        "en": "Optimal control",
+        "es": "Control óptimo"
+      }
     ],
     "links": [],
     "todo": [
       "short",
       "did"
     ],
-    "people": "Supervised by Prof. Rubén Blancas Rivera"
+    "people": {
+      "en": "Supervised by Prof. Rubén Blancas Rivera",
+      "es": "Supervisada por el Prof. Rubén Blancas Rivera"
+    }
   },
   {
     "id": "fig-5",
     "fig": 5,
     "file": "fig-5_udlap.pdf",
     "where": "UDLAP",
-    "status": "In progress",
+    "status": {
+      "en": "In progress",
+      "es": "En progreso"
+    },
     "color": "#B45309",
     "tint": "#FBF1E6",
     "viz": "atoyac",
-    "title": "Wastewater treatment for the Río Atoyac basin",
+    "title": {
+      "en": "Wastewater treatment for the Río Atoyac basin",
+      "es": "Tratamiento de aguas residuales para la cuenca del río Atoyac"
+    },
     "fullTitle": "Wastewater treatment design for the Río Atoyac basin",
-    "date": "Aug 2026–present",
-    "short": "A treatment design for the river that crosses Puebla, grounded in what the lab measured.",
-    "question": "How can data help clean up one of Mexico’s most polluted rivers?",
-    "did": "The Río Atoyac, which runs through Tlaxcala and Puebla, is considered one of the most polluted rivers in Mexico, receiving wastewater from factories and towns along its course. I’m analyzing laboratory water-quality measurements to estimate textile-industry contamination, and clustering the contaminants to design a treatment plan for a river-remediation initiative.",
+    "date": {
+      "en": "Aug 2026–present",
+      "es": "ago 2026–presente"
+    },
+    "short": {
+      "en": "A treatment design for the river that crosses Puebla, grounded in what the lab measured.",
+      "es": "Un diseño de tratamiento para el río que cruza Puebla, basado en lo que midió el laboratorio."
+    },
+    "question": {
+      "en": "How can data help clean up one of Mexico’s most polluted rivers?",
+      "es": "¿Cómo pueden los datos ayudar a limpiar uno de los ríos más contaminados de México?"
+    },
+    "did": {
+      "en": "The Río Atoyac, which runs through Tlaxcala and Puebla, is considered one of the most polluted rivers in Mexico, receiving wastewater from factories and towns along its course. I’m analyzing laboratory water-quality measurements to estimate textile-industry contamination, and clustering the contaminants to design a treatment plan for a river-remediation initiative.",
+      "es": "El río Atoyac, que atraviesa Tlaxcala y Puebla, es considerado uno de los ríos más contaminados de México, porque recibe aguas residuales de fábricas y poblaciones a lo largo de su cauce. Estoy analizando mediciones de calidad del agua hechas en laboratorio para estimar la contaminación de la industria textil, y agrupando los contaminantes para diseñar un plan de tratamiento para una iniciativa de saneamiento del río."
+    },
     "methods": [
-      "Water quality",
+      {
+        "en": "Water quality",
+        "es": "Calidad del agua"
+      },
       "Clustering",
-      "Environmental data",
-      "Treatment design"
+      {
+        "en": "Environmental data",
+        "es": "Datos ambientales"
+      },
+      {
+        "en": "Treatment design",
+        "es": "Diseño de tratamiento"
+      }
     ],
     "links": [
       {
-        "label": "analysis repo",
+        "label": {
+          "en": "analysis repo",
+          "es": "repo del análisis"
+        },
         "href": "https://github.com/danielarenee/serviciosocial"
       }
     ],
     "todo": [
       "short"
     ],
-    "people": "Research group led by Dr. Daniela Cortés Toto"
+    "people": {
+      "en": "Research group led by Dr. Daniela Cortés Toto",
+      "es": "Grupo de investigación dirigido por la Dra. Daniela Cortés Toto"
+    }
   },
   {
     "id": "fig-6",
     "fig": 6,
     "where": "INRS",
-    "status": "Under construction · summer 2027",
+    "status": {
+      "en": "Under construction · summer 2027",
+      "es": "En construcción · verano 2027"
+    },
     "soon": true,
     "color": "#C2410C",
     "tint": "#FBF3EE",
-    "title": "Climate effects on public health",
-    "short": "Next summer, through Mitacs Globalink, I’ll join the Data Science and Environmental Science lab with Prof. Fateh Chebana at INRS in Québec, using data science methods to study how climate affects public health.",
-    "people": "With Prof. Fateh Chebana",
+    "title": {
+      "en": "Climate effects on public health",
+      "es": "Efectos del clima en la salud pública"
+    },
+    "short": {
+      "en": "Next summer, through Mitacs Globalink, I’ll join the Data Science and Environmental Science lab with Prof. Fateh Chebana at INRS in Québec, using data science methods to study how climate affects public health.",
+      "es": "El próximo verano, con Mitacs Globalink, me voy a unir al laboratorio de ciencia de datos y ciencias ambientales del Prof. Fateh Chebana en el INRS, en Québec, para estudiar con métodos de ciencia de datos cómo afecta el clima a la salud pública."
+    },
+    "people": {
+      "en": "With Prof. Fateh Chebana",
+      "es": "Con el Prof. Fateh Chebana"
+    },
     "todo": [
       "title"
     ]

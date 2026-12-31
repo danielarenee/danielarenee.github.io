@@ -8,7 +8,10 @@
   "notes": [
     {
       "n": 1,
-      "text": "I used to do microbiology research for fun!",
+      "text": {
+        "en": "I used to do microbiology research for fun!",
+        "es": "¡Antes hacía investigación en microbiología por diversión!"
+      },
       "href": "#bioremediation"
     },
     {
@@ -19,7 +22,10 @@
   ],
   "questions": [
     {
-      "text": "How do infection and immunity shape epidemic dynamics?",
+      "text": {
+        "en": "How do infection and immunity shape epidemic dynamics?",
+        "es": "¿Cómo moldean la infección y la inmunidad la dinámica de una epidemia?"
+      },
       "project": "fig-2"
     },
     {
@@ -27,7 +33,10 @@
       "project": "fig-5"
     },
     {
-      "text": "How do you turn a country’s road map into a network of cities?",
+      "text": {
+        "en": "How do you turn a country’s road map into a network of cities?",
+        "es": "¿Cómo conviertes el mapa de carreteras de un país en una red de ciudades?"
+      },
       "project": "fig-3"
     }
   ],
@@ -68,7 +77,10 @@
     "org": "INRS",
     "place": "Québec, Canada",
     "program": "Mitacs Globalink",
-    "when": "summer 2027"
+    "when": {
+      "en": "summer 2027",
+      "es": "verano 2027"
+    }
   },
   "interests": [
     "Mathematical modeling",
@@ -155,15 +167,109 @@
     "sub": "I’ve been there, and I’d love to help."
   },
   "says": [
-    { "text": "hola", "lang": "es" },
-    { "text": "hello", "lang": "en" },
-    { "text": "bonjour", "lang": "fr" },
-    { "text": "مرحبا", "lang": "ar" },
-    { "text": "hallo", "lang": "de" },
-    { "text": "你好", "lang": "zh" },
-    { "text": "olá", "lang": "pt" }
+    {
+      "text": "hola",
+      "lang": "es"
+    },
+    {
+      "text": "hello",
+      "lang": "en"
+    },
+    {
+      "text": "bonjour",
+      "lang": "fr"
+    },
+    {
+      "text": "مرحبا",
+      "lang": "ar"
+    },
+    {
+      "text": "hallo",
+      "lang": "de"
+    },
+    {
+      "text": "你好",
+      "lang": "zh"
+    },
+    {
+      "text": "olá",
+      "lang": "pt"
+    }
   ],
-  "copySays": ["talk soon!"],
-  "copySaysAgain": ["copied it again?", "it’s the same email, I promise", "are you collecting them?", "ok, you definitely have it now", { "text": "my email is blushing", "hearts": true }, "now paste it and hit send :)"],
-  "postcardSays": ["happy to talk!", "hi you", "bonjour!", "on peut parler en français", "también en español", "we can talk about science", "we can also talk about art", "or coffee", "I love coffee", "are you still here?", "wow...", "idk what to say anymore"]
+  "copySays": [
+    {
+      "en": "talk soon!",
+      "es": "¡hablamos pronto!"
+    }
+  ],
+  "copySaysAgain": [
+    {
+      "en": "copied it again?",
+      "es": "¿lo copiaste otra vez?"
+    },
+    {
+      "en": "it’s the same email, I promise",
+      "es": "es el mismo correo, lo prometo"
+    },
+    {
+      "en": "are you collecting them?",
+      "es": "¿los estás coleccionando?"
+    },
+    {
+      "en": "ok, you definitely have it now",
+      "es": "ok, ahora sí ya lo tienes"
+    },
+    {
+      "text": {
+        "en": "my email is blushing",
+        "es": "mi correo se está sonrojando"
+      },
+      "hearts": true
+    },
+    {
+      "en": "now paste it and hit send :)",
+      "es": "ahora pégalo y dale enviar :)"
+    }
+  ],
+  "postcardSays": [
+    {
+      "en": "happy to talk!",
+      "es": "¡me encantaría platicar!"
+    },
+    {
+      "en": "hi you",
+      "es": "hola tú"
+    },
+    "bonjour!",
+    "on peut parler en français",
+    {
+      "en": "también en español",
+      "es": "and in English too"
+    },
+    {
+      "en": "we can talk about science",
+      "es": "podemos hablar de ciencia"
+    },
+    {
+      "en": "we can also talk about art",
+      "es": "también de arte"
+    },
+    {
+      "en": "or coffee",
+      "es": "o de café"
+    },
+    {
+      "en": "I love coffee",
+      "es": "amo el café"
+    },
+    {
+      "en": "are you still here?",
+      "es": "¿sigues aquí?"
+    },
+    "wow...",
+    {
+      "en": "idk what to say anymore",
+      "es": "ya no sé qué decir"
+    }
+  ]
 }

@@ -11,6 +11,7 @@
 */
 (() => {
   const Demos = (window.Demos = window.Demos || {});
+  const tr = (en, es) => (window.Site && window.Site.t ? window.Site.t(en, es) : en);
   let uid = 0;
 
   // Model parameters from the paper (transmission-driven, ε̃₁ = ε̃₂ = ε̃).
@@ -55,10 +56,10 @@
     return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((m) => m * p).find((m) => m >= v);
   };
   const statusFor = (t) => t < HOPF_LO
-    ? 'Stable: after a few damped waves, prevalence settles a little above the SIRC level.'
+    ? tr('Stable: after a few damped waves, prevalence settles a little above the SIRC level.', 'Estable: tras unas cuantas olas amortiguadas, la prevalencia se asienta un poco por encima del nivel del SIRC.')
     : t <= HOPF_HI
-      ? 'Inside the Hopf window: the endemic equilibrium is unstable, so the infection keeps returning in large waves, with no seasons needed.'
-      : 'Stable again: strong feedback pushes prevalence up toward the SIS-type ceiling, and the waves die out.';
+      ? tr('Inside the Hopf window: the endemic equilibrium is unstable, so the infection keeps returning in large waves, with no seasons needed.', 'Dentro de la ventana de Hopf: el equilibrio endémico es inestable, así que la infección sigue regresando en olas grandes, sin necesidad de estaciones.')
+      : tr('Stable again: strong feedback pushes prevalence up toward the SIS-type ceiling, and the waves die out.', 'Estable otra vez: una retroalimentación fuerte empuja la prevalencia hacia el techo tipo SIS, y las olas se apagan.');
 
   /* The chart is as wide as the space it gets (600–860 units), always 250 tall, so on a
      wide sheet it stretches sideways instead of growing taller. */
@@ -70,7 +71,7 @@
 
   const template = (id, w) => `
     <svg class="model-chart" viewBox="0 0 ${w} 250" role="img" aria-labelledby="${id}-title">
-      <title id="${id}-title">Infected fraction I(t) over 10 years for the chosen mutation feedback</title>
+      <title id="${id}-title">${tr('Infected fraction I(t) over 10 years for the chosen mutation feedback', 'Fracción infectada I(t) a lo largo de 10 años para la retroalimentación de mutación elegida')}</title>
       <path d="M${X0} 14V214H${right(w)}" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
       <path class="m-sirc" fill="none" stroke-width="1.6" stroke-dasharray="5 5"/>
       <path class="m-curve" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
@@ -78,16 +79,16 @@
       <text x="42" y="218" text-anchor="end">0</text>
       <text x="52" y="11">I(t)</text>
       ${xTicks(w)}
-      <text x="${((X0 + right(w)) / 2).toFixed(0)}" y="247" text-anchor="middle">time (years)</text>
+      <text x="${((X0 + right(w)) / 2).toFixed(0)}" y="247" text-anchor="middle">${tr('time (years)', 'tiempo (años)')}</text>
     </svg>
-    <div class="model-legend"><span>SIRCm, transmission-driven</span><span class="sirc">SIRC (ε = 0)</span></div>
+    <div class="model-legend"><span>${tr('SIRCm, transmission-driven', 'SIRCm, impulsado por la transmisión')}</span><span class="sirc">SIRC (ε = 0)</span></div>
     <div class="eps">
-      <label for="${id}-eps">Mutation feedback ε̃ <output id="${id}-out" for="${id}-eps">1.00</output></label>
+      <label for="${id}-eps">${tr('Mutation feedback', 'Retroalimentación de mutación')} ε̃ <output id="${id}-out" for="${id}-eps">1.00</output></label>
       <input id="${id}-eps" type="range" min="0" max="1.99" step="0.01" value="1" aria-describedby="${id}-status">
       <div class="eps-scale" aria-hidden="true"><span style="left:0">0</span><span style="left:31.7%">0.63</span><span style="left:79.4%">1.58</span><span style="left:100%">1.99</span></div>
     </div>
     <p class="model-status" id="${id}-status" aria-live="polite"></p>
-    <p class="model-note">Transmission-driven SIRCm from the paper with ε̃₁ = ε̃₂ = ε̃, β₀ = 600, μ = 0.02, α = 365/3, δ = 1/1.6, σ = 0.07874, γ = 0.35. Each run starts at the SIRC endemic equilibrium; the shaded band is the Hopf window where that equilibrium is unstable.</p>`;
+    <p class="model-note">${tr('Transmission-driven SIRCm from the paper with', 'SIRCm impulsado por la transmisión, del paper, con')} ε̃₁ = ε̃₂ = ε̃, β₀ = 600, μ = 0.02, α = 365/3, δ = 1/1.6, σ = 0.07874, γ = 0.35. ${tr('Each run starts at the SIRC endemic equilibrium; the shaded band is the Hopf window where that equilibrium is unstable.', 'Cada simulación empieza en el equilibrio endémico del SIRC; la franja sombreada es la ventana de Hopf, donde ese equilibrio es inestable.')}</p>`;
 
   Demos.sirc = {
     mount(container) {
@@ -147,7 +148,7 @@
       btn.className = 'pill cite-toggle';
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-controls', id);
-      btn.textContent = 'cite ↓';
+      btn.textContent = `${tr('cite', 'citar')} ↓`;
 
       const box = document.createElement('div');
       box.className = 'cite-box';
@@ -158,21 +159,21 @@
       const copy = document.createElement('button');
       copy.type = 'button';
       copy.className = 'copy-btn';
-      copy.textContent = 'copy BibTeX';
+      copy.textContent = tr('copy BibTeX', 'copiar BibTeX');
       box.append(pre, copy);
 
       const toggle = () => {
         const opening = box.hidden;
         box.hidden = !opening;
         btn.setAttribute('aria-expanded', String(opening));
-        btn.textContent = opening ? 'cite ↑' : 'cite ↓';
+        btn.textContent = `${tr('cite', 'citar')} ${opening ? '↑' : '↓'}`;
       };
       let timer = 0;
       const doCopy = async () => {
-        const label = 'copy BibTeX';
+        const label = tr('copy BibTeX', 'copiar BibTeX');
         try {
           await navigator.clipboard.writeText(bibtex);
-          copy.textContent = 'copied!';
+          copy.textContent = tr('copied!', '¡copiado!');
         } catch (e) {
           const range = document.createRange();
           range.selectNodeContents(pre);
@@ -181,7 +182,7 @@
           selection.addRange(range);
           let copied = false;
           try { copied = document.execCommand('copy'); } catch (err) {}
-          copy.textContent = copied ? 'copied!' : 'selected: press ⌘C or Ctrl+C';
+          copy.textContent = copied ? tr('copied!', '¡copiado!') : tr('selected: press ⌘C or Ctrl+C', 'seleccionado: presiona ⌘C o Ctrl+C');
         }
         clearTimeout(timer);
         timer = setTimeout(() => { copy.textContent = label; }, 1800);

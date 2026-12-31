@@ -1,12 +1,18 @@
 [
   {
-    "country": "Mexico",
+    "country": {
+      "en": "Mexico",
+      "es": "México"
+    },
     "institution": "UDLAP",
     "city": "Puebla",
     "lat": 19.05,
     "lon": -98.28,
     "status": "done",
-    "when": "home",
+    "when": {
+      "en": "home",
+      "es": "casa"
+    },
     "color": "#1E3A8A",
     "hello": {
       "text": "¡Hola!",
@@ -15,7 +21,10 @@
     }
   },
   {
-    "country": "Saudi Arabia",
+    "country": {
+      "en": "Saudi Arabia",
+      "es": "Arabia Saudita"
+    },
     "institution": "KAUST",
     "lat": 22.31,
     "lon": 39.1,
@@ -29,13 +38,19 @@
     }
   },
   {
-    "country": "Canada",
+    "country": {
+      "en": "Canada",
+      "es": "Canadá"
+    },
     "institution": "INRS",
     "city": "Québec",
     "lat": 46.81,
     "lon": -71.21,
     "status": "incoming",
-    "when": "summer 2027",
+    "when": {
+      "en": "summer 2027",
+      "es": "verano 2027"
+    },
     "program": "Mitacs Globalink",
     "color": "#C2410C",
     "hello": {

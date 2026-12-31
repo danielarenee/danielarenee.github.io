@@ -83,8 +83,8 @@
     const canvas = document.createElement('canvas');
     canvas.className = 'globe-canvas';
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'A dotted globe showing where my research happens: ' +
-      places.map((p) => `${p.country} (${p.institution}, ${p.when}${p.status === 'incoming' ? ', incoming' : ''})`).join(', ') + '.');
+    canvas.setAttribute('aria-label', Site.t('A dotted globe showing where my research happens: ', 'Un globo de puntos que muestra dónde pasa mi investigación: ') +
+      places.map((p) => `${p.country} (${p.institution}, ${p.when}${p.status === 'incoming' ? Site.t(', incoming', ', próximamente') : ''})`).join(', ') + '.');
     host.replaceChildren(canvas);
     host.removeAttribute('aria-hidden');
     const ctx = canvas.getContext('2d');
@@ -350,7 +350,7 @@
     const group = document.createElement('div');
     group.className = 'globe-places';
     group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', 'Turn the globe to a place');
+    group.setAttribute('aria-label', Site.t('Turn the globe to a place', 'Gira el globo hacia un lugar'));
     const buttons = pins.map((p, i) => {
       const b = document.createElement('button');
       b.type = 'button';
