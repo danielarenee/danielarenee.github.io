@@ -93,7 +93,7 @@
     "fullTitle": "Optimal control of environmental pollution via partially observable Markov decision processes",
     "date": "Feb 2026–present",
     "short": "Deciding how to control pollution when you never fully observe the system you are controlling.",
-    "question": "How can data and models guide environmental decisions?",
+    "question": "How should we act on pollution under uncertainty?",
     "did": "Developing a partially observable Markov decision process (POMDP) to control pollution in environmental systems where the true pollution level can’t be measured directly. Dynamic programming is used to simulate policies that decide how to act based on noisy measurements.",
     "methods": [
       "POMDP",
@@ -120,7 +120,7 @@
     "fullTitle": "Wastewater treatment design for the Río Atoyac basin",
     "date": "Aug 2026–present",
     "short": "A treatment design for the river that crosses Puebla, grounded in what the lab measured.",
-    "question": "How can data and models guide environmental decisions?",
+    "question": "How can data help clean up one of Mexico’s most polluted rivers?",
     "did": "The Río Atoyac, which runs through Tlaxcala and Puebla, is considered one of the most polluted rivers in Mexico, receiving industrial and municipal wastewater along its course. I’m analyzing laboratory water-quality measurements to estimate textile-industry contamination, and clustering the contaminants to design a treatment plan for a river-remediation initiative.",
     "methods": [
       "Water quality",
