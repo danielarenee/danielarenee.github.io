@@ -50,8 +50,6 @@ main { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px 64px
 .doodle.is-hop img { animation: hop .5s var(--ease); }
 .doodle:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 12px; }
 
-.eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; color: var(--muted-2); font: 500 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.eyebrow::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
 h1 { font: 600 clamp(38px, 6vw, 56px)/1 var(--sans); letter-spacing: -.04em; text-wrap: balance; }
 p.lead { max-width: 36ch; margin-top: 18px; color: var(--ink-2); font-size: 18px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 28px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 14px/1 var(--mono); text-decoration: none; transition: background-color .18s ease, border-color .18s ease; }
@@ -88,7 +86,6 @@ p.lead { max-width: 36ch; margin-top: 18px; color: var(--ink-2); font-size: 18px
     <figcaption>Fig. 404 · page not found</figcaption>
   </figure>
   <div>
-    <p class="eyebrow">Error 404</p>
     <h1>Nothing plotted here.</h1>
     <p class="lead">The link may be old, or the page may have moved. Everything else is still on the main page.</p>
     <a class="btn" href="/">back to the main page <span aria-hidden="true">→</span></a>
