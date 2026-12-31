@@ -77,10 +77,9 @@
       "id": "bioremediation",
       "title": "Bacterial bioremediation",
       "tag": "Wet lab · since high school",
-      "short": "Finding soil bacteria that can eat pollutants: organophosphate insecticides in high school, then p-nitrophenol, what they leave behind, at UDLAP.",
+      "short": "Soil bacteria that degrade pollutants: organophosphate insecticides first, then p-nitrophenol.",
       "body": [
-        "It started as my own high school project: using bacteria to clean up agricultural soils. I kept going for three years at UDLAP’s Medical Microbiology and Biotechnology Research Laboratory, where we found four kinds of soil bacteria that break down p-nitrophenol, a toxic pollutant from pesticides and industry.",
-        "We presented it at the Atoyac River Rehabilitation Forum (2025) and the 22nd National Conference of Biological Sciences (2026)."
+        "At UDLAP’s Medical Microbiology and Biotechnology Research Laboratory, we isolated four soil strains that degrade p-nitrophenol, a compound harmful to the environment and to people. We presented it at the Atoyac River Rehabilitation Forum (2025) and the 22nd National Conference of Biological Sciences (2026)."
       ],
       "viz": "bioremediation",
       "gallery": {
@@ -94,7 +93,7 @@
             "sections": [
               {
                 "heading": "How it started",
-                "text": "My interest in biology began at sixteen, when I started my own research project in high school: using bacteria to clean up agricultural soils by breaking down organophosphate insecticides. That work received awards at ExpoCiencias Nacional, Mexico’s national science fair, and admission to international science fairs in Spain (Recerca) and Indonesia (ISIF). I brought it with me to university and continued this line of research at the Medical Microbiology and Biotechnology Research Laboratory at UDLAP during my first three years, spending many hours in the lab every week purely out of love for the work."
+                "text": "My interest in biology began at sixteen, when I started my own research project in high school: using **bacteria to clean up agricultural soils** by breaking down **organophosphate insecticides**. That work received awards at **ExpoCiencias Nacional**, Mexico’s national science fair, and admission to international science fairs in Spain (Recerca) and Indonesia (ISIF). I brought it with me to university and continued this line of research at the **Medical Microbiology and Biotechnology Research Laboratory** at UDLAP during my first three years, spending many hours in the lab every week purely out of love for the work."
               }
             ]
           },
@@ -122,7 +121,7 @@
             "sections": [
               {
                 "heading": "The problem",
-                "text": "In high school, I used bacteria to break down organophosphate insecticides. But when some of them, like parathion and methyl parathion, break down, they leave behind para-nitrophenol (p-NP), and some bacteria that can break down the insecticide can’t go any further. p-NP is toxic and sticks around: it also comes from industry, ends up in soil and water, and has been linked to DNA damage in plants, which suggests similar risks for people. So at UDLAP, we went looking for bacteria that could finish the job."
+                "text": "Organophosphate insecticides like parathion break down into **para-nitrophenol (p-NP)**, a compound harmful to the environment and to people. Some bacteria can degrade the insecticide but stop there, so p-NP builds up in soil and water. At UDLAP, we went looking for soil bacteria that could **degrade p-NP** as well."
               }
             ]
           },
@@ -132,7 +131,7 @@
             "sections": [
               {
                 "heading": "What we did",
-                "text": "With Carlos Aragón (MS student at Uppsala University), we collected soil samples and grew the bacteria in them on a minimal medium: a mix with only the bare essentials, where p-NP was their only food (their only source of carbon and energy). Only the bacteria that could break it down survived. We picked the ones that visibly cleared the yellow p-NP and measured how much they broke down with spectrophotometry: since p-NP is yellow, how much light a sample absorbs tells you how much is left. Then we identified them by growing them on media where only certain bacteria can grow, and with Gram staining, a dye that tells bacteria apart by their cell walls and shows their shape under the microscope. Finally, we compared the DNA of bacteria that kept the ability with bacteria that lost it, running it through a gel (electrophoresis)."
+                "text": "With Carlos Aragón (MS student at Uppsala University), we collected soil samples and grew their bacteria in **minimal medium** with p-NP as the only source of carbon and energy, so only strains able to degrade it could grow. We kept the ones that cleared the yellow p-NP and measured how much they degraded with **spectrophotometry**. Then we identified them with selective media and **Gram staining**, and compared the DNA of strains that kept or lost the ability using **electrophoresis**."
               }
             ]
           },
@@ -157,7 +156,7 @@
             "width": 1200,
             "height": 1200,
             "alt": "A hand holding four culture tubes: two bright yellow and two clear.",
-            "caption": "p-Nitrophenol is naturally yellow, so the clear tubes are the ones where the bacteria already broke it down.",
+            "caption": "p-NP is yellow, so the clear tubes are the ones where the bacteria already degraded it.",
             "span": 2
           },
           {
@@ -166,7 +165,7 @@
             "sections": [
               {
                 "heading": "What we found",
-                "text": "Four kinds of bacteria broke down p-NP within 48 to 72 hours. Based on their shape and metabolism, they look like *Rothia mucilaginosa*, *Micrococcus* sp., *Arthrobacter* sp. and *Actinomyces* sp. (preliminary IDs). The ability seems to come from a gene on a plasmid, a small extra loop of DNA that bacteria can gain or lose: when they had other food around, they dropped it and stopped breaking down p-NP. That plasmid could be isolated and improved to help clean up soil and water.",
+                "text": "**Four strains** degraded p-NP within **48 to 72 hours**. Based on their morphology and metabolism, our preliminary IDs are *Rothia mucilaginosa*, *Micrococcus* sp., *Arthrobacter* sp. and *Actinomyces* sp. The gene behind the degradation seems to be on a **plasmid**, a small DNA molecule separate from the chromosome, which the bacteria lose when other carbon sources are available. Isolating and improving that gene could help clean up contaminated soil and water.",
                 "strip": [
                   {
                     "src": "assets/bioremediation/micro-rothia.webp",

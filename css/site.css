@@ -768,12 +768,12 @@ html.viewer-open { overflow: hidden; }
   .viewer-items--6 > .span-6 { grid-column: 1 / -1; }
 }
 .viewer-text { display: grid; align-content: start; gap: 34px; padding: 4px 0 0; }
-.viewer-text.span-6 { max-width: 68ch; }
-.viewer-text p { margin-top: 12px; color: var(--ink-2); font-size: clamp(17px, 1.3vw, 18.5px); line-height: 1.62; text-wrap: pretty; }
+.viewer-text p { margin-top: 12px; text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 5 4; color: var(--ink-2); font-size: clamp(17px, 1.3vw, 18.5px); line-height: 1.62; text-wrap: pretty; }
 .viewer-items--6 { row-gap: clamp(36px, 4vw, 56px); column-gap: 28px; padding: clamp(20px, 4.4vw, 56px); }
 /* A story with photos reads like an article: narrower than the slide viewer. */
 .viewer--story { width: min(1180px, calc(100vw - 24px)); }
 .viewer--story .viewer-h { font-size: 12.5px; }
+.viewer-text strong { color: var(--ink); font-weight: 600; }
 /* A thin line between two story columns. */
 @media (min-width: 1000px) {
   .viewer-text + .viewer-text:not(.span-6) { position: relative; }

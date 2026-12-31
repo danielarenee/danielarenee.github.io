@@ -87,7 +87,11 @@
       : null);
     const paras = (body) => (Array.isArray(body) ? body : body ? [body] : []).map((t) => el('p', {}, t));
     // *text* → italics (species names in the viewer's story).
-    const rich = (t) => String(t).split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? el('em', {}, part) : part));
+    // **text** → bold keywords, *text* → italics (species names).
+    const rich = (t) => String(t).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((part) => (
+      part.startsWith('**') ? el('strong', {}, part.slice(2, -2))
+        : part.startsWith('*') && part.length > 2 ? el('em', {}, part.slice(1, -1))
+          : part));
     const richParas = (body) => (Array.isArray(body) ? body : body ? [body] : []).map((t) => el('p', {}, rich(t)));
 
     /* Gallery viewer: a side quest with "gallery" opens its images (later also
