@@ -93,7 +93,7 @@
     "fullTitle": "Optimal control of environmental pollution via partially observable Markov decision processes",
     "date": "Feb 2026–present",
     "short": "Deciding how to control pollution when you never fully observe the system you are controlling.",
-    "question": "TODO",
+    "question": "How can data and models guide environmental decisions?",
     "did": "Developing a partially observable Markov decision process (POMDP) to control pollution in environmental systems where the true pollution level can’t be measured directly. Dynamic programming is used to simulate policies that decide how to act based on noisy measurements.",
     "methods": [
       "POMDP",
@@ -103,7 +103,6 @@
     "links": [],
     "todo": [
       "short",
-      "question",
       "did"
     ],
     "people": "Supervised by Prof. Rubén Blancas Rivera"
