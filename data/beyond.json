@@ -5,7 +5,7 @@
       "label": {
         "en": "Side quests",
         "es": "Proyectos extra",
-        "fr": "Quêtes annexes"
+        "fr": "Projets perso"
       },
       "hint": {
         "en": "things I do for fun, for people, or for a hackathon",
@@ -57,7 +57,7 @@
       "label": {
         "en": "Through my lens",
         "es": "Desde mi lente",
-        "fr": "À travers mon objectif"
+        "fr": "En photos"
       },
       "hint": {
         "en": "photos from along the way",
@@ -895,12 +895,12 @@
       "caption": {
         "en": "The Honors Program ceremony, ft. my best friend",
         "es": "La ceremonia del Programa de Honores, ft. mi best friend",
-        "fr": "La cérémonie du programme Honors, ft. my best friend"
+        "fr": "La cérémonie du programme Honors, ft. ma meilleure amie"
       },
       "alt": {
         "en": "Me holding my Honors Program certificate next to my best friend on the UDLAP lawn",
         "es": "Yo con mi certificado del Programa de Honores junto a mi best friend en el pasto de la UDLAP",
-        "fr": "Moi avec mon certificat du programme Honors et my best friend, sur la pelouse de l’UDLAP"
+        "fr": "Moi avec mon certificat du programme Honors, à côté de ma meilleure amie, sur la pelouse de l’UDLAP"
       },
       "src": "lens/lens-4.jpg",
       "width": 800,
