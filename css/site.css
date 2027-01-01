@@ -334,6 +334,8 @@ html[data-show="en"] .langs [data-set="en"], html[data-show="es"] .langs [data-s
   background: none;
   cursor: pointer;
 }
+/* Narrow phones: the same box, nudged right so it doesn't touch the language buttons */
+@media (max-width: 380px) { .face { margin: 0 -12px 0 -4px; } }
 .face img { width: 34px; height: 34px; transition: rotate .3s var(--ease); }
 .face:hover img { rotate: -6deg; }
 .face.tilt-right:hover img { rotate: 6deg; }
@@ -512,11 +514,12 @@ html[data-show="en"] .langs [data-set="en"], html[data-show="es"] .langs [data-s
   .globe-places { gap: 6px; }
   .place-btn { gap: 6px; padding: 0 11px; font-size: 12px; }
 }
+@media (max-width: 350px) { .globe-places { flex-wrap: wrap; } } /* 320px phones: wrap instead of widening the page */
 .hero-globe figcaption { max-width: 380px; color: var(--muted); font: 400 12px/1.55 var(--mono); text-align: center; }
 .fig-no { color: var(--ink); font-weight: 500; }
 
 /* --- 7 · §1 Research rows (§4.4) -------------------------------------------- */
-.research { padding-bottom: clamp(80px, 10vw, 128px); }
+.research { padding-bottom: clamp(80px, 10vw, 128px); overflow-x: clip; } /* cards slide in from the sides; never widen the page */
 .rows { display: grid; gap: 24px; }
 .row {
   position: relative;
