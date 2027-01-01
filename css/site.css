@@ -1049,6 +1049,24 @@ html.viewer-open { overflow: hidden; }
 .mentor-sub { margin-top: 10px; color: var(--ink-2); font-size: clamp(19px, 1.65vw, 22px); font-weight: 600; letter-spacing: -.01em; }
 .mentor-es { margin-top: 16px; color: var(--ink-2); font-size: 16.5px; line-height: 1.6; text-wrap: pretty; }
 .mentor-cta { margin-top: 24px; }
+/* Mentoring buttons: all start white and fill with blue from the left on hover */
+.mentor-cta .pill {
+  border-color: var(--line-2);
+  background: linear-gradient(to right, var(--blue) 50%, var(--surface) 50%) right / 201% 100% no-repeat;
+  color: var(--ink);
+  transition: border-color .3s ease, color .3s ease, background-position .3s var(--ease), scale .12s ease;
+}
+.mentor-cta .pill > [aria-hidden="true"]:not(.mail-tip) { display: inline-block; transition: translate .25s var(--ease); }
+.mentor-cta .pill:focus-visible { background-position: left; color: #fff; border-color: var(--blue); }
+@media (hover: hover) {
+  .mentor-cta .pill:hover { background-position: left; color: #fff; border-color: var(--blue); }
+  .mentor-cta .pill:hover > [aria-hidden="true"]:not(.mail-tip) { translate: 3px 0; }
+  .mentor-cta .pill[href^="mailto:"]:hover > [aria-hidden="true"]:not(.mail-tip) { translate: 2px -2px; }
+}
+.mentor-cta .pill:active { scale: .97; }
+.reduce-motion .mentor-cta .pill { transition: border-color .2s ease, color .2s ease; }
+.reduce-motion .mentor-cta .pill > [aria-hidden="true"]:not(.mail-tip) { translate: none !important; }
+.reduce-motion .mentor-cta .pill:active { scale: none; }
 .mentor-help-title { margin-bottom: 14px; color: var(--ink); font-size: 18px; letter-spacing: -.01em; }
 .mentor-help ul { display: grid; gap: 12px; }
 .mentor-help li { position: relative; padding-left: 22px; color: var(--ink-2); font-size: 16.5px; line-height: 1.5; }
