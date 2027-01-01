@@ -1,5 +1,5 @@
 /* Notes and agenda: English / Español switch, shared with the main page
-   (same saved choice). First visit: English; ?lang=es or ?lang=en wins. */
+   (same saved choice). The agenda's Google booking page follows it too. First visit: English; ?lang=es or ?lang=en wins. */
 (() => {
   const root = document.documentElement;
   const KEY = 'lang';
@@ -11,6 +11,13 @@
     root.lang = lang;
     document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
     try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode */ }
+    // Embedded booking page (agenda): load it in the same language.
+    document.querySelectorAll('iframe[data-src]').forEach((f) => {
+      const url = new URL(f.dataset.src);
+      url.searchParams.set('hl', lang);
+      if (f.src !== url.href) f.src = url.href;
+      f.title = lang === 'es' ? f.dataset.titleEs : f.dataset.titleEn;
+    });
   };
   set(param === 'es' || param === 'en' ? param : saved === 'es' ? 'es' : 'en');
   document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => set(b.dataset.set)));
