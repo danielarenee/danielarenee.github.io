@@ -12,11 +12,11 @@
   const param = new URLSearchParams(location.search).get('lang');
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { /* private mode */ }
-  const set = (lang) => {
+  const set = (lang, save) => {
     root.dataset.show = lang;
     root.lang = lang;
     document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
-    try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode */ }
+    if (save) try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode */ }
     document.dispatchEvent(new Event('site:lang'));
     // Embedded booking page (agenda): load it in the same language.
     document.querySelectorAll('iframe[data-src]').forEach((f) => {
@@ -26,8 +26,10 @@
       f.title = lang === 'es' ? f.dataset.titleEs : f.dataset.titleEn;
     });
   };
-  set(param === 'es' || param === 'en' ? param : saved === 'es' ? 'es' : 'en');
-  document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => set(b.dataset.set)));
+  // Saved only when chosen (a button, or ?lang=): a French visitor sees English
+  // here but keeps French on the main page.
+  set(param === 'es' || param === 'en' ? param : saved === 'es' ? 'es' : 'en', param === 'es' || param === 'en');
+  document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => set(b.dataset.set, true)));
 
   // Copy buttons: copy the template in the language on screen.
   document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {

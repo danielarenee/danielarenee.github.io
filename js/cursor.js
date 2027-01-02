@@ -16,7 +16,7 @@
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const HOVER = 'a[href], button:not([disabled]), [role="tab"], label, select, summary, input[type="range"], .row:not(.row--soon), .quest--open, .mx-nodes circle';
   const DRAG = '.globe-canvas, .lens-viewport';
-  const CARD = '.row:not(.row--soon), .quest--open, .note-card';
+  const CARD = '.row:not(.row--soon), .quest--open, .note-card, .note-peek';
   // links inside a side quest card get the plain hover ring, not "click me"
   const INNER = '.quest--open a[href], .quest--open .link-btn';
   // one "click me" on a circle of r = 27 around the ring
