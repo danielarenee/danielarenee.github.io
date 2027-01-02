@@ -359,7 +359,7 @@
       b.setAttribute('aria-pressed', 'false');
       b.innerHTML = '<span class="place-dot" aria-hidden="true"></span>';
       b.append(p.country);
-      b.addEventListener('click', () => select(i));
+      b.addEventListener('click', () => { if (Site.sound) Site.sound.play('place', i); select(i); });
       return b;
     });
     group.append(...buttons);

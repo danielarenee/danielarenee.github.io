@@ -32,6 +32,74 @@
   if (motion.addEventListener) motion.addEventListener('change', onMotionChange);
   else if (motion.addListener) motion.addListener(onMotionChange);
 
+  /* --- Little sounds, only in answer to a click (or a key) ------------------- */
+  // Made here with Web Audio, no files. Used for: changing the language or the
+  // tab (tic), a doodle's next line (pop), a place on the globe (its own note),
+  // copying the email (three notes). Nothing plays on hover, scroll or load.
+  // Site.sound.play(name, i) returns true if it played; wake() starts the audio
+  // inside the click when the sound comes a moment later (after a copy).
+  Site.sound = (() => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    let ctx = null, out = null, grain = null;
+    const wake = () => {
+      if (!AC) return false;
+      try {
+        if (!ctx) {
+          ctx = new AC();
+          out = ctx.createGain();
+          out.gain.value = 0.36;
+          out.connect(ctx.destination);
+          grain = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.25), ctx.sampleRate);
+          const d = grain.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+        return true;
+      } catch (e) { return false; }
+    };
+    const vary = (f, amt) => f * (1 + (Math.random() * 2 - 1) * amt);
+    const env = (g, t, peak, attack, dur) => {
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(peak, t + attack);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + attack + dur);
+    };
+    const tone = (f, { to, glide, peak, attack = 0.002, dur, at = 0 }) => {
+      const t = ctx.currentTime + at;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(f, t);
+      if (to) o.frequency.exponentialRampToValueAtTime(to, t + (glide || attack + dur));
+      env(g, t, peak, attack, dur);
+      o.connect(g).connect(out);
+      o.start(t); o.stop(t + attack + dur + 0.05);
+    };
+    const hiss = (f, { q, peak, dur, at = 0 }) => {
+      const t = ctx.currentTime + at;
+      const s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = grain;
+      bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q;
+      env(g, t, peak, 0.002, dur);
+      s.connect(bp).connect(g).connect(out);
+      s.start(t, Math.random() * 0.15); s.stop(t + dur + 0.05);
+    };
+    const mallet = (f, peak, at = 0) => {
+      tone(f, { peak, dur: 0.28, at });
+      tone(f * 4, { peak: peak * 0.22, attack: 0.001, dur: 0.05, at });
+      hiss(f * 3, { q: 2, peak: peak * 0.5, dur: 0.012, at });
+    };
+    const NOTES = [523, 659, 784, 880, 1047]; // C E G A C, so any two places sound nice together
+    const SOUNDS = {
+      tic() { tone(vary(1500, 0.02), { peak: 0.17, dur: 0.03 }); hiss(2000, { q: 3, peak: 0.1, dur: 0.01 }); },
+      pop() { tone(vary(420, 0.04), { to: 1100, glide: 0.056, peak: 0.3, attack: 0.003, dur: 0.08 }); },
+      place(i) { mallet(NOTES[i % NOTES.length], 0.3); },
+      copy() { mallet(1047, 0.24); mallet(1319, 0.22, 0.07); mallet(1568, 0.24, 0.14); }
+    };
+    const play = (name, i = 0) => {
+      if (!SOUNDS[name] || !wake()) return false;
+      try { SOUNDS[name](i); return true; } catch (e) { return false; }
+    };
+    return { play, wake };
+  })();
+
   /* --- Language (EN / ES / FR) ------------------------------------------------ */
   // The small script in <head> already chose it (?lang=es or fr, then the saved
   // choice, otherwise English) and set <html lang> and data-show, so the right text
@@ -91,7 +159,10 @@
       url.hash = '';
       if (next === 'en') url.searchParams.delete('lang');
       else url.searchParams.set('lang', next);
-      window.location.replace(url.href);
+      // the tic needs a moment to be heard before the page reloads
+      const go = () => window.location.replace(url.href);
+      if (Site.sound.play('tic')) setTimeout(go, 100);
+      else go();
     });
   });
   let back = null;
@@ -200,6 +271,7 @@
     talker.addEventListener('pointerdown', (e) => { pointer = e.pointerType; });
     // Click: next line too; on touch or keyboard it fades on its own.
     talker.addEventListener('click', (e) => {
+      if (lines.length) Site.sound.play('pop');
       say(e.detail === 0 || pointer !== 'mouse');
       pointer = '';
     });
@@ -297,7 +369,8 @@
       timer = setTimeout(() => a.classList.remove('is-tipping'), 3200);
     };
     a.addEventListener('click', () => {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(() => { show(true); emailCopied(); }, () => show(false));
+      Site.sound.wake();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(() => { show(true); Site.sound.play('copy'); emailCopied(); }, () => show(false));
       else show(false);
     });
   });
@@ -311,8 +384,10 @@
     btn.addEventListener('click', async () => {
       const source = document.querySelector(btn.dataset.copyEmail);
       if (!source) return;
+      Site.sound.wake();
       try {
         await navigator.clipboard.writeText(source.textContent.trim());
+        Site.sound.play('copy');
         emailCopied();
         btn.textContent = Site.t('copied!', '¡copiado!', 'copié !');
         btn.classList.add('is-done');

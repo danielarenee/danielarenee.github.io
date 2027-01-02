@@ -330,7 +330,9 @@
       if (focus) tabs[i].focus();
     };
 
-    tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i, false)));
+    // a soft tic when a click or a key really changes the tab
+    const tic = (i) => { if (i !== active && Site.sound) Site.sound.play('tic'); };
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => { tic(i); select(i, false); }));
     tablist.addEventListener('keydown', (e) => {
       const i = tabs.indexOf(document.activeElement);
       if (i < 0) return;
@@ -338,6 +340,7 @@
       const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
       if (next == null) return;
       e.preventDefault();
+      tic(next);
       select(next, true);
     });
     panes.forEach((p) => p.addEventListener('animationend', (e) => { if (e.target === p) p.classList.remove('is-entering'); }));
