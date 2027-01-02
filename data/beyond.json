@@ -75,15 +75,60 @@
       "viz": "colorscore",
       "gallery": {
         "label": {
-          "en": "slide & photos",
-          "es": "diapositiva y fotos",
-          "fr": "diapo et photos"
+          "en": "hackathon & photos",
+          "es": "hackathon y fotos",
+          "fr": "hackathon et photos"
         },
         "title": {
           "en": "Colorscore at CSC2025",
           "es": "Colorscore en el CSC2025",
           "fr": "Colorscore au CSC2025"
         },
+        "story": [
+          {
+            "heading": {
+              "en": "The hackathon",
+              "es": "El hackathon",
+              "fr": "Le hackathon"
+            },
+            "text": {
+              "en": "Our team, Xcookers, won 1st place at the Changemakers Social Challenge National Hackathon 2025, organized by Apple and Enactus, representing Universidad de las Américas Puebla. The theme was the 2026 World Cup, and we competed in the Accessibility category.",
+              "es": "Nuestro equipo, Xcookers, ganó el 1er lugar en el Changemakers Social Challenge National Hackathon 2025, organizado por Apple y Enactus, representando a la Universidad de las Américas Puebla. El tema fue el Mundial 2026, y competimos en la categoría de Accesibilidad.",
+              "fr": "Notre équipe, Xcookers, a remporté la 1re place du Changemakers Social Challenge National Hackathon 2025, organisé par Apple et Enactus, en représentant l’Universidad de las Américas Puebla. Le thème était la Coupe du monde 2026, et nous avons concouru dans la catégorie Accessibilité."
+            }
+          },
+          {
+            "heading": {
+              "en": "The idea",
+              "es": "La idea",
+              "fr": "L’idée"
+            },
+            "text": {
+              "en": "There are no FIFA or UEFA regulations ensuring enough color contrast between team uniforms. Colorscore is a Swift-based app that helps viewers distinguish teams through geometric shapes instead of relying on jersey colors. It uses object detection and clustering algorithms to overlay these shapes on players in real time, powered by Apple’s frameworks.",
+              "es": "No hay reglas de la FIFA ni de la UEFA que aseguren suficiente contraste de color entre los uniformes de los equipos. Colorscore es una app hecha en Swift que ayuda a distinguir a los equipos con figuras geométricas, en lugar de depender del color de las camisetas. Usa algoritmos de detección de objetos y de clustering para poner estas figuras sobre los jugadores en tiempo real, con los frameworks de Apple.",
+              "fr": "Aucune règle de la FIFA ni de l’UEFA ne garantit un contraste de couleurs suffisant entre les tenues des équipes. Colorscore est une app développée en Swift qui aide à distinguer les équipes grâce à des formes géométriques, sans dépendre de la couleur des maillots. Elle utilise des algorithmes de détection d’objets et de clustering pour superposer ces formes aux joueurs en temps réel, grâce aux frameworks d’Apple."
+            }
+          },
+          {
+            "heading": {
+              "en": "My part & the team",
+              "es": "Mi parte y el equipo",
+              "fr": "Mon rôle et l’équipe"
+            },
+            "text": [
+              {
+                "en": "My main contribution focused on fine-tuning and optimizing the models, ensuring they were both accurate and lightweight enough to run smoothly on an iPhone.",
+                "es": "Mi principal aporte fue afinar y optimizar los modelos, asegurándome de que fueran precisos y, a la vez, lo bastante ligeros para correr con fluidez en un iPhone.",
+                "fr": "Ma contribution principale a été d’affiner et d’optimiser les modèles, pour qu’ils soient à la fois précis et assez légers pour tourner de façon fluide sur un iPhone."
+              },
+              {
+                "en": "It was such an honor (and a lot of fun) to collaborate and learn alongside Nina, Azuany and Goben. I’m also deeply thankful to Dr. Zobeida Guzmán for her guidance and expertise, and to Humberto for his support.",
+                "es": "Fue un honor (y muy divertido) colaborar y aprender junto a Nina, Azuany y Goben. También le agradezco muchísimo a la Dra. Zobeida Guzmán por su guía y su experiencia, y a Humberto por su apoyo.",
+                "fr": "C’était un honneur (et un vrai plaisir) de collaborer et d’apprendre aux côtés de Nina, Azuany et Goben. Merci aussi du fond du cœur à la Dre Zobeida Guzmán pour ses conseils et son expertise, et à Humberto pour son soutien."
+              }
+            ]
+          }
+        ],
         "items": [
           {
             "src": "assets/colorscore/csc2025-slide.webp",

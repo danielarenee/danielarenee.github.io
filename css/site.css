@@ -769,7 +769,9 @@ html[data-show="en"] .langs [data-set="en"], html[data-show="es"] .langs [data-s
 .item-links a { color: var(--ink); }
 
 /* Side quests */
-.quest { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.quest { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+/* A quest that opens (the whole card is clickable): it lifts like the §1 cards. */
+.quest--open { cursor: pointer; }
 @keyframes target-ring { 0%, 55% { box-shadow: 0 0 0 3px var(--c, var(--blue)); } 100% { box-shadow: 0 0 0 3px transparent; } }
 .quest.is-target { animation: target-ring 2.2s ease-out; }
 .quest { scroll-margin-top: calc(var(--header-h) + 16px); }
@@ -781,7 +783,7 @@ html[data-show="en"] .langs [data-set="en"], html[data-show="es"] .langs [data-s
 .quest-text { display: flex; flex-direction: column; justify-content: center; padding: 26px 24px 30px; }
 /* A quest with a gallery: its drawing opens the viewer. */
 .quest-art--open { position: relative; border: 0; font: inherit; cursor: zoom-in; }
-.quest-art--open .art { transition: transform .35s var(--ease); }
+.quest-art--open .art { transition: transform .45s var(--ease); }
 .quest-art-hint {
   position: absolute; bottom: 16px; left: 16px;
   padding: 6px 12px; border-radius: var(--r-pill);
@@ -792,8 +794,9 @@ html[data-show="en"] .langs [data-set="en"], html[data-show="es"] .langs [data-s
 .quest-art--open:focus-visible { outline: 2px solid var(--blue); outline-offset: -4px; }
 .quest-art--open:focus-visible .quest-art-hint { opacity: 1; }
 @media (hover: hover) {
-  .quest-art--open:hover .quest-art-hint { opacity: 1; }
-  .quest-art--open:hover .art { transform: scale(1.02); }
+  .quest--open:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .quest--open:hover .quest-art-hint { opacity: 1; }
+  .quest--open:hover .quest-art--open .art { transform: scale(1.05); }
 }
 .reduce-motion .quest-art--open .art { transition: none; transform: none; }
 

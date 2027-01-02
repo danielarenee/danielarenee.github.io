@@ -215,12 +215,13 @@
             art.addEventListener('click', () => openGallery(g, art));
           }
           const links = linkRow(q.links) || (g && el('p', { class: 'item-links' }));
+          let btn = null;
           if (g) {
-            const btn = el('button', { class: 'link-btn', type: 'button', 'aria-haspopup': 'dialog' }, g.label, el('span', { 'aria-hidden': 'true' }, ' →'));
+            btn = el('button', { class: 'link-btn', type: 'button', 'aria-haspopup': 'dialog' }, g.label, el('span', { 'aria-hidden': 'true' }, ' →'));
             btn.addEventListener('click', () => openGallery(g, btn));
             links.prepend(btn);
           }
-          return el('article', { class: 'quest', id: q.id, 'data-project': q.id },
+          const card = el('article', { class: g ? 'quest quest--open' : 'quest', id: q.id, 'data-project': q.id },
             art,
             el('div', { class: 'quest-text' },
               q.tag && el('p', { class: 'quest-label' }, q.tag),
@@ -228,6 +229,17 @@
               !isTodo(q.short) && el('p', { class: 'quest-short' }, q.short),
               el('div', { class: 'quest-body' }, paras(q.body)),
               links));
+          // Like the §1 cards, a click anywhere on the card opens it. Its links and
+          // buttons still do their own thing, and selecting text doesn't open it.
+          // (Keyboard: the picture and the button are the way in.)
+          if (g) {
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('a, button')) return;
+              if (String(window.getSelection ? window.getSelection() : '')) return;
+              openGallery(g, btn);
+            });
+          }
+          return card;
         })),
 
       writing: (items) => el('ul', { class: 'writing-list' }, items.map((w) => (typeof w.gallery === 'string'
