@@ -177,7 +177,7 @@
         el('div', { class: 'viewer-bar' }, el('p', { class: 'viewer-title' }, g.title || g.label), close),
         // (replaceChildren is native: it would print a null, so no story → nothing at all)
         ...(g.story ? [el('div', { class: 'viewer-story' }, g.story.map((s) => el('section', {},
-          el('h3', { class: 'viewer-h' }, s.heading), paras(s.text))))] : []),
+          el('h3', { class: 'viewer-h' }, s.heading), richParas(s.text))))] : []),
         el('div', { class: g.grid === 6 ? 'viewer-items viewer-items--6' : g.columns === 3 ? 'viewer-items viewer-items--3' : 'viewer-items' }, g.items.map((it, i) => it.type === 'text'
           // A piece of the story between the photos (grid: 6 → spans of a 6-column row).
           ? el('div', { class: `viewer-text span-${it.span || 6}` }, it.sections.map((s) => el('section', {},
@@ -214,13 +214,8 @@
             art.append(el('span', { class: 'quest-art-hint', 'aria-hidden': 'true' }, `${Site.t(`see the ${g.label}`, `ver ${g.label}`, g.label)} →`));
             art.addEventListener('click', () => openGallery(g, art));
           }
-          const links = linkRow(q.links) || (g && el('p', { class: 'item-links' }));
-          let btn = null;
-          if (g) {
-            btn = el('button', { class: 'link-btn', type: 'button', 'aria-haspopup': 'dialog' }, g.label, el('span', { 'aria-hidden': 'true' }, ' →'));
-            btn.addEventListener('click', () => openGallery(g, btn));
-            links.prepend(btn);
-          }
+          // The card itself opens the gallery, so only real links sit under the text.
+          const links = linkRow(q.links);
           const card = el('article', { class: g ? 'quest quest--open' : 'quest', id: q.id, 'data-project': q.id },
             art,
             el('div', { class: 'quest-text' },
@@ -231,12 +226,12 @@
               links));
           // Like the §1 cards, a click anywhere on the card opens it. Its links and
           // buttons still do their own thing, and selecting text doesn't open it.
-          // (Keyboard: the picture and the button are the way in.)
+          // (Keyboard: the picture is a button, the way in.)
           if (g) {
             card.addEventListener('click', (e) => {
               if (e.target.closest('a, button')) return;
               if (String(window.getSelection ? window.getSelection() : '')) return;
-              openGallery(g, btn);
+              openGallery(g, art);
             });
           }
           return card;

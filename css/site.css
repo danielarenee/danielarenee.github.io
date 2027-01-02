@@ -901,10 +901,11 @@ html.viewer-open { overflow: hidden; }
 .viewer-story { display: grid; gap: 22px 44px; max-width: 70ch; padding: clamp(18px, 3vw, 32px) clamp(12px, 2.4vw, 24px) 4px; }
 @media (min-width: 1000px) {
   .viewer-story { grid-template-columns: 1fr 1fr; max-width: none; }
-  .viewer-story > :first-child:not(:last-child) { grid-column: 1 / -1; max-width: 80ch; }
+  .viewer-story > :first-child:not(:last-child) { grid-column: 1 / -1; }
 }
 .viewer-h { color: var(--muted-2); font: 500 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .viewer-story p { margin-top: 8px; color: var(--ink-2); font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+.viewer-story strong { color: var(--ink); font-weight: 600; }
 .title-btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .title-btn:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .viewer-item figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
