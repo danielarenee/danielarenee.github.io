@@ -298,6 +298,12 @@
     // What each tab is, in one mono line beside the bar (under it on phones).
     const hints = beyond.tabs.map((t) => t.hint || '');
     const note = el('p', { class: 'tab-note', 'aria-live': 'polite' }, hints[0]);
+    // The pill that travels: a copy of the bar in the selected colors, clipped to
+    // the selected tab (see .tablist-lit in site.css). Only for the eyes.
+    const lit = el('div', { class: 'tablist-lit', 'aria-hidden': 'true' },
+      beyond.tabs.map(({ label }) => el('span', { class: 'tab' }, label)));
+    tablist.append(lit);
+    tablist.classList.add('has-lit');
     host.replaceChildren(el('div', { class: 'tabbar' }, el('div', { class: 'tablist-wrap' }, tablist), note), ...panes);
     const showNote = (i) => {
       note.textContent = hints[i];
@@ -307,6 +313,19 @@
     note.addEventListener('animationend', () => note.classList.remove('is-entering'));
 
     let active = 0;
+    // Clip the copy to the selected tab (positions are inside the bar, like the copy).
+    const moveLit = (instant) => {
+      const t = tabs[active];
+      const right = tablist.clientWidth - t.offsetLeft - t.offsetWidth;
+      const bottom = tablist.clientHeight - t.offsetTop - t.offsetHeight;
+      if (instant) lit.style.transition = 'none';
+      lit.style.clipPath = `inset(${t.offsetTop}px ${right}px ${bottom}px ${t.offsetLeft}px round 999px)`;
+      if (instant) { void lit.offsetWidth; lit.style.transition = ''; }
+    };
+    moveLit(true);
+    // The tabs change size when the fonts arrive or the screen changes: follow without sliding.
+    if ('ResizeObserver' in window) new ResizeObserver(() => moveLit(true)).observe(tablist);
+    else window.addEventListener('resize', () => moveLit(true));
     const select = (i, focus) => {
       if (i === active) { if (focus) tabs[i].focus(); return; }
       tabs.forEach((t, j) => {
@@ -322,12 +341,13 @@
         pane.classList.add('is-entering');
       }
       active = i;
+      moveLit(false);
       showNote(i);
       // On narrow screens the track scrolls sideways: bring the tab into view without moving the page.
       const wrap = tablist.parentElement;
       if (wrap && wrap.scrollWidth > wrap.clientWidth) {
         const t = tabs[i];
-        wrap.scrollTo({ left: Math.max(0, t.offsetLeft - (wrap.clientWidth - t.offsetWidth) / 2), behavior: Site.reduced ? 'auto' : 'smooth' });
+        wrap.scrollTo({ left: Math.max(0, tablist.offsetLeft + t.offsetLeft - (wrap.clientWidth - t.offsetWidth) / 2), behavior: Site.reduced ? 'auto' : 'smooth' });
       }
       if (focus) tabs[i].focus();
     };

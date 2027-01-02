@@ -700,6 +700,7 @@ html[data-show="en"] .langs [data-set="en"], html[data-show="es"] .langs [data-s
 .tablist-wrap { position: relative; margin: 0 calc(var(--gutter) * -1) 32px; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
 .tablist-wrap::-webkit-scrollbar { display: none; }
 .tablist {
+  position: relative;
   display: inline-flex;
   gap: 4px;
   padding: 6px;
@@ -726,6 +727,23 @@ html[data-show="en"] .langs [data-set="en"], html[data-show="es"] .langs [data-s
 @media (max-width: 560px) {
   .tab { padding: 0 16px; font-size: 14px; }
 }
+/* The dark pill travels from tab to tab: a copy of the bar in the selected colors
+   sits on top, clipped to the selected tab, and the clip slides (tabs.js), so the
+   pill and the light text move together. The real selected tab stays plain below. */
+.tablist-lit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: inherit;
+  background: var(--ink);
+  pointer-events: none;
+  transition: clip-path .3s cubic-bezier(.77, 0, .175, 1);
+}
+.tablist-lit .tab { display: inline-flex; align-items: center; background: none; color: var(--paper); }
+.has-lit .tab[aria-selected="true"], .has-lit .tab[aria-selected="true"]:hover { background: transparent; color: var(--ink-2); box-shadow: none; }
+.reduce-motion .tablist-lit { transition: none; }
 /* One mono line saying what the selected tab is: beside the bar, like a margin note. */
 .tabbar { margin-bottom: 32px; }
 .tabbar .tablist-wrap { margin-bottom: 0; }
