@@ -203,6 +203,7 @@
     // Close from inside: undo our own history entry, or just drop the hash.
     const requestClose = () => {
       if (!current) return;
+      if (Site.sound) Site.sound.play('close');
       if (pushed && history.state && history.state.sheet === current) {
         history.back(); // popstate → sync → hide
       } else {
@@ -227,6 +228,7 @@
       if (!byId.has(id)) return;
       e.preventDefault();
       if (current === id) return;
+      if (!current && Site.sound) Site.sound.play('open'); // not when moving from one sheet to another
       history.pushState({ sheet: id }, '', `#${id}`);
       pushed = true;
       show(id, { returnTo: a });

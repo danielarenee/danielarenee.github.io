@@ -159,6 +159,7 @@
         viewer = el('dialog', { class: 'viewer' });
         viewer.addEventListener('click', (e) => { if (e.target === viewer) closeGallery(); });
         viewer.addEventListener('close', () => {
+          if (Site.sound) Site.sound.play('close');
           viewer.querySelectorAll('video').forEach((v) => v.pause());
           document.documentElement.classList.remove('viewer-open');
           if (opener && opener.isConnected) opener.focus();
@@ -166,6 +167,7 @@
         document.body.append(viewer);
       }
       opener = from;
+      if (Site.sound) Site.sound.play('open');
       viewer.querySelectorAll('video').forEach((v) => v.pause());
       const close = el('button', { class: 'sheet-close viewer-close', type: 'button', 'aria-label': Site.t('Close', 'Cerrar', 'Fermer') }, el('span', { 'aria-hidden': 'true' }, '×'));
       close.addEventListener('click', closeGallery);
