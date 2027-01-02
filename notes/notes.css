@@ -92,3 +92,107 @@ html[data-show="en"] [data-lang="es"], html[data-show="es"] [data-lang="en"] { d
   .booking { margin-top: 28px; border-radius: 14px; }
   .booking iframe { height: 720px; }
 }
+
+/* --- Notes with real content (body.notes) ------------------------------------
+   A nod to notes.atom63.io: warm paper, serif titles, a narrow column, a
+   centered start (drawing, title, first lines, reading time) and a wide panel
+   for the example, with a note and an arrow beside each part. */
+.notes { --serif: "Newsreader", ui-serif, Georgia, serif; --warm: #F3EEE4; --tile: #F6E4DA; --mark: #FBEFE7; }
+.notes .page h1, .notes h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.015em; }
+
+/* Drawing in a soft square, with an envelope tucked in the corner */
+.note-tile { position: relative; width: 132px; height: 132px; margin: 0 auto; }
+.note-tile-bg { position: absolute; inset: 0; overflow: hidden; border-radius: 28px; background: var(--tile); }
+.note-tile-bg img { position: absolute; left: 50%; bottom: -4px; width: 98px; height: auto; translate: -50% 0; }
+.note-tile .env { position: absolute; right: -16px; bottom: 8px; width: 54px; height: auto; rotate: 9deg; filter: drop-shadow(0 6px 8px rgba(17, 19, 24, .12)); }
+
+/* Index */
+.notes-index { max-width: 760px; }
+.notes-index h1 { font-size: clamp(56px, 9vw, 96px); line-height: .98; letter-spacing: -.03em; }
+.notes-index .lede { max-width: 46ch; }
+.cards { margin: 48px 0 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.note-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 28px; padding: 28px 44px 28px 30px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); text-decoration: none; transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .2s ease; }
+.note-card h2 { margin: 0; font-size: clamp(26px, 3.4vw, 32px); line-height: 1.12; text-wrap: balance; }
+.note-card p { margin: 10px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+.note-card .meta { margin-top: 18px; color: var(--muted-2); font: 400 12.5px/1 var(--mono); }
+.note-card .meta i { display: inline-block; font-style: normal; transition: translate .45s var(--ease); }
+.note-card .note-tile { width: 112px; height: 112px; }
+.note-card .note-tile-bg { border-radius: 24px; }
+.note-card .note-tile-bg img { width: 84px; }
+.note-card .note-tile .env { width: 46px; right: -14px; }
+@media (hover: hover) {
+  .note-card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -40px rgba(17, 19, 24, .45); border-color: var(--line-2); }
+  .note-card:hover .meta i { translate: 4px 0; }
+}
+@media (max-width: 600px) {
+  .note-card { grid-template-columns: minmax(0, 1fr); padding: 24px 22px 26px; }
+  .note-card .note-tile { order: -1; margin: 0 0 4px 4px; }
+}
+
+/* A note: the start */
+.note-page { max-width: 1120px; padding-top: 56px; }
+.note-head { max-width: 640px; margin: 0 auto; text-align: center; }
+.note-head .back { margin-bottom: 44px; }
+.note-head .note-tile { margin-bottom: 30px; }
+.note-head h1 { font-size: clamp(38px, 5.6vw, 54px); line-height: 1.06; text-wrap: balance; }
+.note-head .lede { max-width: 54ch; margin: 18px auto 0; font-size: 18px; line-height: 1.6; text-wrap: pretty; }
+.note-head .note-meta { margin-top: 20px; }
+
+/* A note: the text */
+.prose { max-width: 640px; margin: 56px auto 0; color: var(--ink-2); font-size: 17.5px; line-height: 1.72; }
+.prose p { margin: 0 0 20px; text-wrap: pretty; }
+.prose h2 { margin: 60px 0 16px; color: var(--ink); font-size: clamp(27px, 3.4vw, 32px); line-height: 1.15; }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose a { color: var(--accent); font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.sign { margin-top: 28px !important; color: var(--ink); font-family: var(--serif); font-size: 22px; }
+
+/* The four recommendations */
+.recs { margin: 24px 0 28px; padding: 0; list-style: none; counter-reset: rec; }
+.recs li { position: relative; margin: 0 0 22px; padding-left: 50px; counter-increment: rec; }
+.recs li::before { content: counter(rec); position: absolute; left: 0; top: 1px; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 50%; background: var(--surface); color: var(--ink); font: 500 16px/1 var(--serif); }
+
+/* The example email, with a note and an arrow beside each part */
+.anno { --notes-w: 250px; max-width: 1000px; margin: 36px auto 40px; padding: clamp(22px, 4vw, 48px) clamp(16px, 4vw, 48px); border-radius: 26px; background: var(--warm); }
+.anno-rows { position: relative; max-width: 880px; margin: 0 auto; padding: 20px 0; }
+.anno-rows::before { content: ""; position: absolute; inset: 0 var(--notes-w) 0 0; border-radius: 18px; background: var(--surface); box-shadow: 0 1px 0 var(--line-2), 0 24px 50px -34px rgba(17, 19, 24, .4); }
+.anno-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--notes-w); align-items: center; }
+.anno-part { margin: 0 12px; padding: 7px 22px; border-radius: 10px; color: var(--ink-2); font-size: 15.5px; line-height: 1.62; transition: background-color .2s ease; }
+.anno-part p { margin: 0; }
+.anno-part p + p { margin-top: 12px; }
+.anno-gap { margin-top: 8px; }
+.anno-note { order: 2; position: relative; margin: 0; padding: 4px 0 4px 56px; color: var(--muted); font-size: 15px; line-height: 1.45; transition: color .2s ease; }
+.anno-note::before { content: ""; position: absolute; left: 8px; top: 50%; width: 38px; height: 14px; translate: 0 -50%; background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 14'%3E%3Cpath d='M37 7.5C26 6 15 7.5 3 7M8 1.5L2.5 7l6 5.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 14'%3E%3Cpath d='M37 7.5C26 6 15 7.5 3 7M8 1.5L2.5 7l6 5.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.anno-row:hover .anno-part { background: var(--mark); }
+.anno-row:hover .anno-note { color: var(--ink); }
+.anno-cap { max-width: 880px; margin: 18px auto 0; color: var(--muted-2); font: 400 12.5px/1.5 var(--mono); }
+@media (max-width: 760px) {
+  .anno-rows::before { right: 0; }
+  .anno-row { grid-template-columns: minmax(0, 1fr); }
+  .anno-note { order: 0; padding: 12px 24px 2px; color: var(--accent); font: 500 12.5px/1.4 var(--mono); }
+  .anno-note::before { content: "↓ "; position: static; width: auto; height: auto; translate: none; background: none; -webkit-mask: none; mask: none; }
+  .anno-row:first-child .anno-note { padding-top: 4px; }
+  .anno-part { margin: 0 6px; padding: 4px 18px 8px; font-size: 15px; }
+  .anno-row:hover .anno-part { background: none; }
+}
+
+/* His answer, as a little chat bubble */
+.reply { max-width: 460px; margin: 4px 0 26px; padding: 14px 20px 16px; border: 1px solid var(--line); border-radius: 18px 18px 18px 6px; background: var(--surface); }
+.reply-from { margin: 0 0 6px !important; color: var(--muted-2); font: 400 12px/1.4 var(--mono); }
+.reply p:last-child { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.6; }
+
+.note-end { max-width: 640px; margin: 56px auto 0; padding-top: 28px; border-top: 1px solid var(--line); }
+.note-end .end { margin-top: 0; flex-wrap: wrap; }
+.note-end .end a + a { margin-left: 4px; }
+
+@media (max-width: 600px) {
+  .note-page { padding-top: 36px; }
+  .prose { font-size: 17px; margin-top: 44px; }
+  .anno { margin-left: -8px; margin-right: -8px; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .note-card, .note-card .meta i, .anno-part, .anno-note { transition: none; }
+  .note-card:hover { transform: none; }
+}
+.prose-cont { margin-top: 0; }
+.notes .foot { max-width: 760px; }
+.notes .foot--note { max-width: 704px; }
