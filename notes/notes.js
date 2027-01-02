@@ -32,9 +32,10 @@
     setTimeout(() => { btn.textContent = label; }, 1600);
   }));
 
-  // A paper sound when you open a note: two quick rustles of filtered noise
-  // (Web Audio, nothing to download), as loud as the sounds on the main page.
-  // A plain click waits a moment before leaving, so the sound is heard.
+  // A paper sound when you open a note: a letter sliding out of its envelope,
+  // low noise that opens up as it slides (Web Audio, nothing to download), as
+  // loud as the sounds on the main page. A plain click waits a moment before
+  // leaving, so the sound is heard.
   const AC = window.AudioContext || window.webkitAudioContext;
   let ctx = null, out = null, grain = null;
   const wake = () => {
@@ -45,7 +46,7 @@
         out = ctx.createGain();
         out.gain.value = 0.25;
         out.connect(ctx.destination);
-        grain = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.3), ctx.sampleRate);
+        grain = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.5), ctx.sampleRate);
         const d = grain.getChannelData(0);
         for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       }
@@ -53,27 +54,23 @@
       return true;
     } catch (e) { return false; }
   };
-  const rustle = (at, from, to, q, peak, dur) => {
-    const t = ctx.currentTime + 0.005 + at;
-    const src = ctx.createBufferSource();
-    src.buffer = grain;
-    const band = ctx.createBiquadFilter();
-    band.type = 'bandpass';
-    band.Q.value = q;
-    band.frequency.setValueAtTime(from, t);
-    band.frequency.exponentialRampToValueAtTime(to, t + dur);
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(peak, t + 0.006);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.006 + dur);
-    src.connect(band).connect(g).connect(out);
-    src.start(t, Math.random() * 0.15, dur + 0.03);
-  };
   const paper = () => {
     if (!wake()) return false;
     try {
-      rustle(0, 1800, 3600, 0.8, 0.5, 0.07);
-      rustle(0.055, 2600, 5200, 1.1, 0.34, 0.1);
+      const t = ctx.currentTime + 0.005;
+      const src = ctx.createBufferSource();
+      src.buffer = grain;
+      const low = ctx.createBiquadFilter();
+      low.type = 'lowpass';
+      low.Q.value = 0.7;
+      low.frequency.setValueAtTime(700, t);
+      low.frequency.exponentialRampToValueAtTime(1900, t + 0.21);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.31, t + 0.09);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.21);
+      src.connect(low).connect(g).connect(out);
+      src.start(t, Math.random() * 0.2, 0.24);
       return true;
     } catch (e) { return false; }
   };
@@ -81,7 +78,7 @@
     const played = paper();
     if (!played || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    setTimeout(() => { window.location.href = a.href; }, 150);
+    setTimeout(() => { window.location.href = a.href; }, 190);
   }));
 
   // Email links: a mailto does nothing without a mail app, so also copy the address.
