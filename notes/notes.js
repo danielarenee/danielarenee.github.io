@@ -2,6 +2,12 @@
    (same saved choice). The agenda's Google booking page follows it too. First visit: English; ?lang=es or ?lang=en wins. */
 (() => {
   const root = document.documentElement;
+  // What the main page's cursor (js/cursor.js, loaded after this) needs.
+  const Site = (window.Site = window.Site || {});
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  Site.reduced = motion.matches;
+  if (motion.addEventListener) motion.addEventListener('change', (e) => { Site.reduced = e.matches; document.dispatchEvent(new Event('site:motion')); });
+  Site.t = (en, es) => (root.lang === 'es' ? es : en);
   const KEY = 'lang';
   const param = new URLSearchParams(location.search).get('lang');
   let saved = null;
@@ -11,6 +17,7 @@
     root.lang = lang;
     document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
     try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode */ }
+    document.dispatchEvent(new Event('site:lang'));
     // Embedded booking page (agenda): load it in the same language.
     document.querySelectorAll('iframe[data-src]').forEach((f) => {
       const url = new URL(f.dataset.src);

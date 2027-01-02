@@ -196,3 +196,57 @@ html[data-show="en"] [data-lang="es"], html[data-show="es"] [data-lang="en"] { d
 .prose-cont { margin-top: 0; }
 .notes .foot { max-width: 760px; }
 .notes .foot--note { max-width: 784px; }
+
+/* Cursor: the same as the main page (copied from css/site.css §13; js/cursor.js) */
+html.has-cursor:not(.viewer-open), html.has-cursor:not(.viewer-open) *,
+html.has-cursor.cursor-top, html.has-cursor.cursor-top * { cursor: none !important; }
+/* The cursor's own layer (a popover, so it stays above open dialogs): invisible, full screen, never in the way. */
+.cursor-layer { position: fixed; inset: 0; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; pointer-events: none; }
+/* Without that layer an open <dialog> would cover the custom cursor: keep the normal one there. */
+html.viewer-open:not(.cursor-top) .cursor-dot, html.viewer-open:not(.cursor-top) .cursor-ring, html.viewer-open:not(.cursor-top) .cursor-ripple { display: none; }
+.cursor-dot, .cursor-ring, .cursor-ripple { position: fixed; top: 0; left: 0; z-index: 300; border-radius: 50%; pointer-events: none; }
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #fff;
+  mix-blend-mode: difference; /* dark on paper, light on the black pills */
+  opacity: 0;
+  transition: opacity .2s ease, scale .25s var(--ease);
+}
+.cursor-ring { width: 26px; height: 26px; margin: -13px 0 0 -13px; opacity: 0; transition: opacity .2s ease; }
+.cursor-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  opacity: .4;
+  transition: scale .35s var(--ease), background-color .3s ease, border-color .3s ease, opacity .3s ease;
+}
+html.cursor-visible .cursor-dot, html.cursor-visible .cursor-ring { opacity: 1; }
+html.cursor-hover .cursor-dot { scale: .6; }
+html.cursor-hover .cursor-ring::before { scale: 1.7; border-color: var(--blue); background: rgba(36, 72, 201, .1); opacity: 1; }
+html.cursor-drag .cursor-ring::before { scale: 1.9; border-style: dashed; border-color: var(--blue); opacity: 1; }
+html.cursor-down .cursor-ring::before { scale: .75; }
+html.cursor-hover.cursor-down .cursor-ring::before { scale: 1.35; }
+.cursor-ripple { width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 1.5px solid var(--blue); animation: cursor-ripple .55s var(--ease) forwards; }
+/* Research cards and side quest pictures: "click me" hugging the ring, slowly turning */
+.cursor-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  max-width: none;
+  height: 80px;
+  margin: -40px 0 0 -40px;
+  overflow: visible;
+  opacity: 0;
+  scale: .7;
+  transition: opacity .25s ease, scale .35s var(--ease);
+  animation: cursor-label-spin 9s linear infinite;
+}
+.cursor-label text { fill: var(--blue); font: 500 10px var(--mono); letter-spacing: .08em; text-rendering: geometricPrecision; }
+html.cursor-card .cursor-label { opacity: 1; scale: 1; }
+@keyframes cursor-label-spin { to { rotate: 360deg; } }
+@keyframes cursor-ripple { from { scale: .4; opacity: .9; } to { scale: 2.4; opacity: 0; } }

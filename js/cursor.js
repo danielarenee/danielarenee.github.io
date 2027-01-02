@@ -5,6 +5,7 @@
    ring and slowly turns.
    Only for a real mouse (hover + fine pointer) and only without reduced
    motion; touch screens and reduced motion keep the normal cursor.
+   The notes pages use it too (notes.js sets Site.reduced and Site.t first).
    An open <dialog> (the story viewer, the zoom) sits in the browser's top layer,
    above everything else. So the cursor lives in a popover, which is in the top
    layer too, and goes back on top each time a dialog opens. Browsers without
@@ -15,11 +16,11 @@
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const HOVER = 'a[href], button:not([disabled]), [role="tab"], label, select, summary, input[type="range"], .row:not(.row--soon), .quest--open, .mx-nodes circle';
   const DRAG = '.globe-canvas, .lens-viewport';
-  const CARD = '.row:not(.row--soon), .quest--open';
+  const CARD = '.row:not(.row--soon), .quest--open, .note-card';
   // links inside a side quest card get the plain hover ring, not "click me"
   const INNER = '.quest--open a[href], .quest--open .link-btn';
   // one "click me" on a circle of r = 27 around the ring
-  const LABEL = '<svg class="cursor-label" viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +
+  const LABEL = () => '<svg class="cursor-label" viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +
     '<path id="cursor-label-path" d="M13 40a27 27 0 1 1 54 0a27 27 0 1 1-54 0" fill="none"/>' +
     `<text><textPath href="#cursor-label-path">${Site.t ? Site.t('click me', 'haz clic', 'clique ici') : 'click me'}</textPath></text></svg>`;
 
@@ -78,7 +79,7 @@
     dot.className = 'cursor-dot';
     ring = document.createElement('span');
     ring.className = 'cursor-ring';
-    ring.innerHTML = LABEL;
+    ring.innerHTML = LABEL();
     [dot, ring].forEach((n) => n.setAttribute('aria-hidden', 'true'));
     if (TOP) {
       layer = document.createElement('div');
@@ -126,5 +127,7 @@
 
   if (fine.addEventListener) fine.addEventListener('change', update);
   document.addEventListener('site:motion', update);
+  // The notes switch language without reloading: say "click me" in the new one.
+  document.addEventListener('site:lang', () => { if (ring) ring.innerHTML = LABEL(); });
   update();
 })();
