@@ -36,7 +36,7 @@
   // Made here with Web Audio, no files. Used for: changing the language or the
   // tab (tic), a doodle's next line (pop), a place on the globe (its own note),
   // copying the email (three notes), opening and closing a story or a research
-  // sheet (a soft bubble with a wood note). Nothing plays on hover, scroll or load.
+  // sheet (a small bubble). Nothing plays on hover, scroll or load.
   // Site.sound.play(name, i) returns true if it played; wake() starts the audio
   // inside the click when the sound comes a moment later (after a copy).
   Site.sound = (() => {
@@ -48,7 +48,7 @@
         if (!ctx) {
           ctx = new AC();
           out = ctx.createGain();
-          out.gain.value = 0.36;
+          out.gain.value = 0.25;
           out.connect(ctx.destination);
           grain = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.25), ctx.sampleRate);
           const d = grain.getChannelData(0);
@@ -93,9 +93,9 @@
       pop() { tone(vary(420, 0.04), { to: 1100, glide: 0.056, peak: 0.3, attack: 0.003, dur: 0.08 }); },
       place(i) { mallet(NOTES[i % NOTES.length], 0.3); },
       copy() { mallet(1047, 0.24); mallet(1319, 0.22, 0.07); mallet(1568, 0.24, 0.14); },
-      // the bubble ends an octave above the wood note; quieter than the rest, it's heard a lot
-      open() { tone(vary(340, 0.03), { to: 784, glide: 0.08, peak: 0.09, attack: 0.004, dur: 0.11 }); mallet(392, 0.067); },
-      close() { tone(660, { to: 330, glide: 0.07, peak: 0.067, attack: 0.004, dur: 0.09 }); mallet(330, 0.049); }
+      // a small bubble, up to open and down to close; quieter than the rest, it's heard a lot
+      open() { tone(vary(480, 0.03), { to: 1040, glide: 0.08, peak: 0.12, attack: 0.004, dur: 0.11 }); },
+      close() { tone(880, { to: 440, glide: 0.07, peak: 0.09, attack: 0.004, dur: 0.09 }); }
     };
     const play = (name, i = 0) => {
       if (!SOUNDS[name] || !wake()) return false;
